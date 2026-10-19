@@ -1,0 +1,207 @@
+{
+  "commitSha": "668370810aa710169bf9cc6ff406ca92cb45c9f2",
+  "shortSha": "6683708",
+  "branch": "design/roxy-ui-ux-redesign",
+  "capturedAt": "2026-10-19T15:44:41.661Z",
+  "timezone": "Asia/Karachi",
+  "browser": "Chromium (Playwright E2E Engine)",
+  "testedViewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "name": "desktop-fhd-1920"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "desktop-standard-1440"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "tablet-portrait-768"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "mobile-iphone-390"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "name": "mobile-iphone-375"
+    }
+  ],
+  "isMocked": true,
+  "authMethod": "Test-Isolated Deterministic JWT Mock (Bearer Authorization)",
+  "skippedSurfaces": [],
+  "testCommand": "RUN_SHA=6683708 npx playwright test tests/e2e/capture_redesign_screens.spec.ts --project=desktop-standard",
+  "testStatus": "PASSED",
+  "captures": [
+    {
+      "filename": "11-desktop-1440-new-task-modal.png",
+      "surface": "New Task Configuration Modal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".new-task-modal__window",
+      "capturedAt": "2026-10-19T15:44:21.962Z",
+      "status": "captured"
+    },
+    {
+      "filename": "12-desktop-1440-settings-modal.png",
+      "surface": "Settings & System Preferences Modal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".settings-card",
+      "capturedAt": "2026-10-19T15:44:23.824Z",
+      "status": "captured"
+    },
+    {
+      "filename": "13-desktop-1440-code-studio.png",
+      "surface": "Code Studio (IDE)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".code-studio-root",
+      "capturedAt": "2026-10-19T15:44:27.681Z",
+      "status": "captured"
+    },
+    {
+      "filename": "14-desktop-1440-cowork.png",
+      "surface": "Cowork Pair Agent Workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".cowork-workspace",
+      "capturedAt": "2026-10-19T15:44:30.331Z",
+      "status": "captured"
+    },
+    {
+      "filename": "15-desktop-1440-browser-studio.png",
+      "surface": "Autonomous Browser Studio",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".browser-studio",
+      "capturedAt": "2026-10-19T15:44:31.792Z",
+      "status": "captured"
+    },
+    {
+      "filename": "16-desktop-1440-device-hub.png",
+      "surface": "Universal App Control & Device Hub",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".device-hub",
+      "capturedAt": "2026-10-19T15:44:32.873Z",
+      "status": "captured"
+    },
+    {
+      "filename": "17-desktop-1440-deep-research.png",
+      "surface": "Deep Research Hub",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".research-hub",
+      "capturedAt": "2026-10-19T15:44:33.631Z",
+      "status": "captured"
+    },
+    {
+      "filename": "18-desktop-1440-knowledge-vault.png",
+      "surface": "Knowledge Vault & Document Base",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".knowledge-vault",
+      "capturedAt": "2026-10-19T15:44:34.417Z",
+      "status": "captured"
+    },
+    {
+      "filename": "19-desktop-1440-finance-dashboard.png",
+      "surface": "Finance & Banking Dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".fin-view",
+      "capturedAt": "2026-10-19T15:44:35.062Z",
+      "status": "captured"
+    },
+    {
+      "filename": "20-desktop-1440-billing-plans.png",
+      "surface": "Billing & Plans Dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".billing-view",
+      "capturedAt": "2026-10-19T15:44:35.736Z",
+      "status": "captured"
+    },
+    {
+      "filename": "21-desktop-1440-image-studio.png",
+      "surface": "Image Studio Creative Workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".image-studio",
+      "capturedAt": "2026-10-19T15:44:36.509Z",
+      "status": "captured"
+    },
+    {
+      "filename": "22-desktop-1440-conversation-menu.png",
+      "surface": "Conversation Context Three-Dot Menu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__dropdown",
+      "capturedAt": "2026-10-19T15:44:37.303Z",
+      "status": "captured"
+    },
+    {
+      "filename": "23-desktop-1440-chat-empty-state.png",
+      "surface": "Chat Empty State with Suggestion Cards",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".chat-window__hero",
+      "capturedAt": "2026-10-19T15:44:39.225Z",
+      "status": "captured"
+    },
+    {
+      "filename": "24-desktop-1440-chat-streaming-state.png",
+      "surface": "Chat Streaming & Agent Timeline Activity State",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".chat-window__messages",
+      "capturedAt": "2026-10-19T15:44:39.812Z",
+      "status": "captured"
+    },
+    {
+      "filename": "25-desktop-1440-chat-error-state.png",
+      "surface": "Chat Generation Error Card with Retry Turn",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".chat-window__error-card",
+      "capturedAt": "2026-10-19T15:44:41.627Z",
+      "status": "captured"
+    }
+  ]
+}
