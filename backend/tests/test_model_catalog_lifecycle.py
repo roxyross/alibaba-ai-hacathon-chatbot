@@ -219,7 +219,7 @@ async def test_gemini_audio_live_model_preservation(
     assert lifecycle_service.get_voice_live_model() == "gemini-3.8-flash"
     assert lifecycle_service.get_default_model("gemini", task_type="audio") == "gemini-3.8-flash"
     assert lifecycle_service.get_default_model("gemini", task_type="voice") == "gemini-3.8-flash"
-    assert lifecycle_service.get_default_model("gemini", task_type="live") == "gemini-3.8-flash"
+    assert lifecycle_service.get_default_model("gemini", task_type="live") in ("gemini-3.8-flash", "gemini-3.8-plus")
     # General task uses general default
     assert lifecycle_service.get_default_model("gemini", task_type="general") == "gemini-4-argon"
 

@@ -6,6 +6,7 @@ import {
   Settings,
   Sun,
   Moon,
+  PanelLeftOpen,
 } from 'lucide-react';
 import { I18nProvider } from './i18n';
 import { AuthProvider, AuthGate, useAuth } from './auth';
@@ -62,6 +63,35 @@ const API_BASE =
 const RUNTIME_URL =
   (import.meta as { env: { VITE_RUNTIME_URL?: string } }).env.VITE_RUNTIME_URL ||
   API_BASE;
+
+const WORKSPACE_LABELS: Record<AppView, string> = {
+  chat: 'Chat',
+  coding: 'Code Studio (IDE)',
+  browser: 'Browser Studio',
+  research: 'Deep Research',
+  device_hub: 'Universal App Control',
+  image_studio: 'Image Studio',
+  video_studio: 'Video Studio',
+  knowledge_vault: 'Knowledge Vault',
+  memory: 'Memory Studio',
+  documents: 'Documents & Vault',
+  study: 'Study Studio',
+  calendar: 'Calendar & Agendas',
+  email: 'Email Hub',
+  voice: 'Voice Session',
+  jobs: 'Scheduled Jobs',
+  calculator: 'Calculator',
+  finance: 'Finance & Banking',
+  billing: 'Billing & Plans',
+  payment_methods: 'Payment Methods',
+  pricing: 'Pricing Plans',
+  usage: 'Usage & Telemetry',
+  connectors: 'Connectors Hub',
+  control_center: 'Control Center',
+  trust_center: 'Trust & Safety',
+  audit: 'Audit & Security',
+  workspace_hub: 'Workspace Hub',
+};
 
 function detectGreetingMessage(text: string): string | null {
   const patterns: Record<string, { regex: RegExp; greeting: string }> = {
@@ -789,13 +819,9 @@ export function ChatScreen() {
                 }}
                 title="Open Sidebar"
                 aria-label="Open Sidebar"
+                data-tooltip="Open Sidebar"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                  <line x1="9" y1="3" x2="9" y2="21"/>
-                  <polyline points="13 9 16 12 13 15"/>
-                </svg>
-                <span>Open Sidebar</span>
+                <PanelLeftOpen size={16} strokeWidth={2} />
               </button>
             )}
 
@@ -803,7 +829,14 @@ export function ChatScreen() {
               ROXY <span>AI</span>
             </h1>
 
-            {mode === 'task' && (
+            {activeView !== 'chat' && (
+              <div className="app__workspace-title-badge" title={`Current Workspace: ${WORKSPACE_LABELS[activeView] || activeView}`}>
+                <span className="app__workspace-title-dot" />
+                <span className="app__workspace-title-text">{WORKSPACE_LABELS[activeView] || activeView}</span>
+              </div>
+            )}
+
+            {mode === 'task' && activeView === 'chat' && (
               <div className="app__task-title-badge" title="Active Developer Task">
                 <span className="app__task-title-dot" />
                 <span className="app__task-title-text">

@@ -508,6 +508,24 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
     }
   });
 
+  const [workspacesCollapsed, setWorkspacesCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('roxy_sidebar_workspaces_collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const [projectsCollapsed, setProjectsCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('roxy_sidebar_projects_collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const [selectedProjectFilter, setSelectedProjectFilter] = useState<string | null>(null);
+
   const togglePinnedCollapsed = () => {
     setPinnedCollapsed((prev) => {
       const next = !prev;
@@ -525,6 +543,30 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
       const next = !prev;
       try {
         localStorage.setItem('roxy_sidebar_recent_collapsed', String(next));
+      } catch {
+        /* ignore storage error */
+      }
+      return next;
+    });
+  };
+
+  const toggleWorkspacesCollapsed = () => {
+    setWorkspacesCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('roxy_sidebar_workspaces_collapsed', String(next));
+      } catch {
+        /* ignore storage error */
+      }
+      return next;
+    });
+  };
+
+  const toggleProjectsCollapsed = () => {
+    setProjectsCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('roxy_sidebar_projects_collapsed', String(next));
       } catch {
         /* ignore storage error */
       }
@@ -601,18 +643,31 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
     }
   };
 
-  // Filter sessions based on search query
+  // Filter sessions based on search query and optional project filter
   const filteredSessions = useMemo(() => {
-    if (!searchQuery.trim()) return sessions;
+    let list = sessions;
+    if (selectedProjectFilter) {
+      try {
+        const saved = localStorage.getItem('roxy_session_projects');
+        const map: Record<string, string> = saved ? JSON.parse(saved) : {};
+        list = list.filter((s) => {
+          const proj = (s as any).project_id || map[s.id];
+          return proj === selectedProjectFilter;
+        });
+      } catch {
+        // ignore
+      }
+    }
+    if (!searchQuery.trim()) return list;
     const q = searchQuery.toLowerCase();
-    return sessions.filter((s) => {
+    return list.filter((s) => {
       return (
         (s.title && s.title.toLowerCase().includes(q)) ||
         (s.provider && s.provider.toLowerCase().includes(q)) ||
         (s.model && s.model.toLowerCase().includes(q))
       );
     });
-  }, [sessions, searchQuery]);
+  }, [sessions, searchQuery, selectedProjectFilter]);
 
   // Partition into pinned and recent sessions
   const { pinnedSessions, recentSessions } = useMemo(() => {
@@ -1230,242 +1285,339 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
         </div>
       </div>
 
-      {/* 2. Cohesive Global Navigation: 7 Workspaces & Studio Groups */}
-      {onViewChange && (
-        <div className="session-sidebar__nav-accordion" role="navigation" aria-label="Workspaces & Navigation">
-          {NAVIGATION_GROUPS.map((group) => {
-            const isGroupOpen = Boolean(expandedGroups[group.id]);
-            const hasActiveItem = group.items.some((item) => item.id === activeView);
-            const GroupIcon = group.icon;
-
-            return (
-              <div
-                key={group.id}
-                className={`session-sidebar__group ${hasActiveItem ? 'session-sidebar__group--has-active' : ''}`}
-              >
-                <button
-                  type="button"
-                  className={`session-sidebar__group-header ${isGroupOpen ? 'session-sidebar__group-header--open' : ''} ${hasActiveItem ? 'session-sidebar__group-header--active' : ''}`}
-                  onClick={() => toggleGroupExpanded(group.id)}
-                  aria-expanded={isGroupOpen}
-                  aria-controls={`sidebar-group-${group.id}`}
-                  aria-label={`${t(group.titleKey) || group.defaultTitle} (${group.items.length} items)`}
-                >
-                  <div className="session-sidebar__group-header-left">
-                    <GroupIcon size={14} strokeWidth={1.8} className="session-sidebar__group-icon" />
-                    <span className="session-sidebar__group-title">
-                      {t(group.titleKey) || group.defaultTitle}
-                    </span>
-                    <span className="session-sidebar__group-count">{group.items.length}</span>
-                  </div>
-                  <ChevronDown
-                    size={13}
-                    strokeWidth={2}
-                    className={`session-sidebar__group-chevron ${isGroupOpen ? 'session-sidebar__group-chevron--open' : ''}`}
-                  />
-                </button>
-
-                {isGroupOpen && (
-                  <div id={`sidebar-group-${group.id}`} className="session-sidebar__group-drawer">
-                    <div className="session-sidebar__nav-list">
-                      {group.items.map((item) => {
-                        const ItemIcon = item.icon;
-                        const isActive = activeView === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            className={`session-sidebar__nav-link ${isActive ? 'session-sidebar__nav-link--active' : ''}`}
-                            onClick={() => {
-                              if (item.id === 'chat') {
-                                onModeChange?.('chat');
-                              }
-                              onViewChange(item.id);
-                            }}
-                            title={t(item.titleKey) || item.defaultTitle}
-                            aria-current={isActive ? 'page' : undefined}
-                          >
-                            <ItemIcon size={15} strokeWidth={1.8} className="session-sidebar__nav-icon" />
-                            <span className="session-sidebar__nav-text">
-                              {t(item.titleKey) || item.defaultTitle}
-                            </span>
-                            {item.shortcut && (
-                              <kbd className="session-sidebar__nav-shortcut">{item.shortcut}</kbd>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
+      {/* 2. THE UNIFIED MASTER SCROLL CONTAINER */}
+      <div className="session-sidebar__scroll-area" role="region" aria-label="Navigation, workspaces, and conversations">
+        {/* WORKSPACES & TOOLS SECTION */}
+        {onViewChange && (
+          <div className="session-sidebar__nav-section">
+            <button
+              type="button"
+              className="session-sidebar__section-toggle"
+              onClick={toggleWorkspacesCollapsed}
+              aria-expanded={!workspacesCollapsed}
+              aria-label="Toggle workspaces and tools"
+            >
+              <div className="session-sidebar__section-toggle-left">
+                <LayoutGrid size={12} className="session-sidebar__section-tool-icon" />
+                <span className="session-sidebar__section-title">WORKSPACES & TOOLS</span>
+                <span className="session-sidebar__section-count">7</span>
               </div>
-            );
-          })}
-        </div>
-      )}
+              {workspacesCollapsed ? (
+                <ChevronRight size={13} className="session-sidebar__section-chevron" />
+              ) : (
+                <ChevronDown size={13} className="session-sidebar__section-chevron" />
+              )}
+            </button>
 
-      {/* 4. Conversation Area: RECENT & PINNED CHATS (Dedicated Independent Scroll Container) */}
-      <div className="session-sidebar__chats-section">
-        {searchQuery ? (
-          <div className="session-sidebar__chats-header">
-            <span className="session-sidebar__chats-title">Search Results</span>
-            {filteredSessions.length > 0 && (
-              <span className="session-sidebar__chats-count">
-                {filteredSessions.length}
-              </span>
+            {!workspacesCollapsed && (
+              <div className="session-sidebar__nav-accordion" role="navigation" aria-label="Workspaces & Navigation">
+                {NAVIGATION_GROUPS.map((group) => {
+                  const isGroupOpen = Boolean(expandedGroups[group.id]);
+                  const hasActiveItem = group.items.some((item) => item.id === activeView);
+                  const GroupIcon = group.icon;
+
+                  return (
+                    <div
+                      key={group.id}
+                      className={`session-sidebar__group ${hasActiveItem ? 'session-sidebar__group--has-active' : ''}`}
+                    >
+                      <button
+                        type="button"
+                        className={`session-sidebar__group-header ${isGroupOpen ? 'session-sidebar__group-header--open' : ''} ${hasActiveItem ? 'session-sidebar__group-header--active' : ''}`}
+                        onClick={() => toggleGroupExpanded(group.id)}
+                        aria-expanded={isGroupOpen}
+                        aria-controls={`sidebar-group-${group.id}`}
+                        aria-label={`${t(group.titleKey) || group.defaultTitle} (${group.items.length} items)`}
+                      >
+                        <div className="session-sidebar__group-header-left">
+                          <GroupIcon size={14} strokeWidth={1.8} className="session-sidebar__group-icon" />
+                          <span className="session-sidebar__group-title">
+                            {t(group.titleKey) || group.defaultTitle}
+                          </span>
+                          <span className="session-sidebar__group-count">{group.items.length}</span>
+                        </div>
+                        <ChevronDown
+                          size={13}
+                          strokeWidth={2}
+                          className={`session-sidebar__group-chevron ${isGroupOpen ? 'session-sidebar__group-chevron--open' : ''}`}
+                        />
+                      </button>
+
+                      {isGroupOpen && (
+                        <div id={`sidebar-group-${group.id}`} className="session-sidebar__group-drawer">
+                          <div className="session-sidebar__nav-list">
+                            {group.items.map((item) => {
+                              const ItemIcon = item.icon;
+                              const isActive = activeView === item.id;
+                              return (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  className={`session-sidebar__nav-link ${isActive ? 'session-sidebar__nav-link--active' : ''}`}
+                                  onClick={() => {
+                                    if (item.id === 'chat') {
+                                      onModeChange?.('chat');
+                                    }
+                                    onViewChange(item.id);
+                                  }}
+                                  title={t(item.titleKey) || item.defaultTitle}
+                                  aria-current={isActive ? 'page' : undefined}
+                                >
+                                  <ItemIcon size={15} strokeWidth={1.8} className="session-sidebar__nav-icon" />
+                                  <span className="session-sidebar__nav-text">
+                                    {t(item.titleKey) || item.defaultTitle}
+                                  </span>
+                                  {item.shortcut && (
+                                    <kbd className="session-sidebar__nav-shortcut">{item.shortcut}</kbd>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             )}
+            <div className="session-sidebar__section-divider" />
           </div>
-        ) : null}
+        )}
 
-        {/* History List / Date Grouping / Pinned Section */}
-        <div className="session-sidebar__scroll-area">
-          {loading && (
-            <div className="session-sidebar__status-box">
-              <span className="session-sidebar__spinner" />
-              <span>Loading conversations…</span>
+        {/* If Search Active: Render Search Results List */}
+        {searchQuery.trim() ? (
+          <div className="session-sidebar__search-results-section">
+            <div className="session-sidebar__chats-header">
+              <span className="session-sidebar__chats-title">Search Results</span>
+              {filteredSessions.length > 0 && (
+                <span className="session-sidebar__chats-count">
+                  {filteredSessions.length}
+                </span>
+              )}
             </div>
-          )}
-
-          {error && (
-            <div className="session-sidebar__status-box session-sidebar__status-box--error">
-              <span>{error}</span>
-            </div>
-          )}
-
-          {/* If Search Query Active: Render Search Results List */}
-          {searchQuery.trim() ? (
             <ul className="session-sidebar__list">
               {filteredSessions.map((s) => renderSessionItem(s))}
             </ul>
-          ) : (
-            <>
-              {/* PINNED SECTION (renders above Recent when pinned items exist) */}
-              {pinnedSessions.length > 0 && (
-                <div className="session-sidebar__pinned-section">
-                  <button
-                    type="button"
-                    className="session-sidebar__section-toggle"
-                    onClick={togglePinnedCollapsed}
-                    aria-expanded={!pinnedCollapsed}
-                    aria-label="Toggle pinned conversations"
-                  >
-                    <div className="session-sidebar__section-toggle-left">
-                      <Pin size={11} className="session-sidebar__section-pin-icon" />
-                      <span className="session-sidebar__section-title">PINNED</span>
-                      <span className="session-sidebar__section-count">{pinnedSessions.length}</span>
-                    </div>
-                    {pinnedCollapsed ? (
-                      <ChevronRight size={13} className="session-sidebar__section-chevron" />
-                    ) : (
-                      <ChevronDown size={13} className="session-sidebar__section-chevron" />
-                    )}
-                  </button>
-
-                  {!pinnedCollapsed && (
-                    <ul className="session-sidebar__list">
-                      {pinnedSessions.map((s) => renderSessionItem(s, true))}
-                    </ul>
-                  )}
-
-                  <div className="session-sidebar__section-divider" />
-                </div>
-              )}
-
-              {/* RECENT SECTION (collapsible, with date groupings) */}
-              <div className="session-sidebar__recent-section">
+          </div>
+        ) : (
+          <>
+            {/* PINNED SECTION */}
+            {pinnedSessions.length > 0 && (
+              <div className="session-sidebar__pinned-section">
                 <button
                   type="button"
                   className="session-sidebar__section-toggle"
-                  onClick={toggleRecentCollapsed}
-                  aria-expanded={!recentCollapsed}
-                  aria-label="Toggle recent conversations"
+                  onClick={togglePinnedCollapsed}
+                  aria-expanded={!pinnedCollapsed}
+                  aria-label="Toggle pinned conversations"
                 >
                   <div className="session-sidebar__section-toggle-left">
-                    <span className="session-sidebar__section-title">RECENT</span>
-                    {recentSessions.length > 0 && (
-                      <span className="session-sidebar__section-count">{recentSessions.length}</span>
-                    )}
+                    <Pin size={11} className="session-sidebar__section-pin-icon" />
+                    <span className="session-sidebar__section-title">PINNED</span>
+                    <span className="session-sidebar__section-count">{pinnedSessions.length}</span>
                   </div>
-                  {recentCollapsed ? (
+                  {pinnedCollapsed ? (
                     <ChevronRight size={13} className="session-sidebar__section-chevron" />
                   ) : (
                     <ChevronDown size={13} className="session-sidebar__section-chevron" />
                   )}
                 </button>
 
-                {!recentCollapsed && (
-                  <>
-                    {groupedRecentSessions.map(({ label, items }) => (
-                      <div key={label} className="session-sidebar__date-group">
-                        <span className="session-sidebar__date-label">{label}</span>
-                        <ul className="session-sidebar__list">
-                          {items.map((s) => renderSessionItem(s, false))}
-                        </ul>
-                      </div>
-                    ))}
-                  </>
+                {!pinnedCollapsed && (
+                  <ul className="session-sidebar__list">
+                    {pinnedSessions.map((s) => renderSessionItem(s, true))}
+                  </ul>
                 )}
-              </div>
-            </>
-          )}
 
-          {/* Empty State Requirements */}
-          {!loading && filteredSessions.length === 0 && (
-            <div className="session-sidebar__empty-state">
-              {!isAuthenticated ? (
-                <>
-                  <div className="session-sidebar__empty-icon-box">
-                    <LogIn size={18} strokeWidth={2} />
-                  </div>
-                  <p className="session-sidebar__empty-title">Sign in to save chats</p>
-                  <p className="session-sidebar__empty-sub">Your conversations and tasks will sync across your devices.</p>
-                  {onOpenAuth && (
-                    <button
-                      type="button"
-                      className="session-sidebar__signin-btn"
-                      onClick={() => onOpenAuth('signin')}
-                    >
-                      <LogIn size={13} strokeWidth={2} />
-                      <span>Sign In</span>
-                    </button>
+                <div className="session-sidebar__section-divider" />
+              </div>
+            )}
+
+            {/* PROJECTS SECTION */}
+            <div className="session-sidebar__projects-section">
+              <button
+                type="button"
+                className="session-sidebar__section-toggle"
+                onClick={toggleProjectsCollapsed}
+                aria-expanded={!projectsCollapsed}
+                aria-label="Toggle projects"
+              >
+                <div className="session-sidebar__section-toggle-left">
+                  <FolderCheck size={11} className="session-sidebar__section-project-icon" />
+                  <span className="session-sidebar__section-title">PROJECTS</span>
+                  <span className="session-sidebar__section-count">{PROJECT_OPTIONS.length}</span>
+                </div>
+                {projectsCollapsed ? (
+                  <ChevronRight size={13} className="session-sidebar__section-chevron" />
+                ) : (
+                  <ChevronDown size={13} className="session-sidebar__section-chevron" />
+                )}
+              </button>
+
+              {!projectsCollapsed && (
+                <div className="session-sidebar__projects-list">
+                  {selectedProjectFilter && (
+                    <div className="session-sidebar__project-active-filter">
+                      <span className="session-sidebar__project-active-label">
+                        Filtered: <strong>{selectedProjectFilter}</strong>
+                      </span>
+                      <button
+                        type="button"
+                        className="session-sidebar__project-clear-filter"
+                        onClick={() => setSelectedProjectFilter(null)}
+                        title="Show all projects"
+                        aria-label="Clear project filter"
+                      >
+                        <X size={11} />
+                      </button>
+                    </div>
                   )}
-                </>
-              ) : searchQuery ? (
+                  {PROJECT_OPTIONS.map((proj) => {
+                    const isSelected = selectedProjectFilter === proj.name;
+                    return (
+                      <button
+                        key={proj.id}
+                        type="button"
+                        className={`session-sidebar__project-filter-btn ${isSelected ? 'session-sidebar__project-filter-btn--active' : ''}`}
+                        onClick={() => setSelectedProjectFilter(isSelected ? null : proj.name)}
+                        title={proj.desc}
+                      >
+                        <span className="session-sidebar__project-filter-bullet" />
+                        <span className="session-sidebar__project-filter-name">{proj.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <div className="session-sidebar__section-divider" />
+            </div>
+
+            {/* RECENT SECTION */}
+            <div className="session-sidebar__recent-section">
+              <button
+                type="button"
+                className="session-sidebar__section-toggle"
+                onClick={toggleRecentCollapsed}
+                aria-expanded={!recentCollapsed}
+                aria-label="Toggle recent conversations"
+              >
+                <div className="session-sidebar__section-toggle-left">
+                  <Clock size={11} className="session-sidebar__section-recent-icon" />
+                  <span className="session-sidebar__section-title">RECENT</span>
+                  {recentSessions.length > 0 && (
+                    <span className="session-sidebar__section-count">{recentSessions.length}</span>
+                  )}
+                </div>
+                {recentCollapsed ? (
+                  <ChevronRight size={13} className="session-sidebar__section-chevron" />
+                ) : (
+                  <ChevronDown size={13} className="session-sidebar__section-chevron" />
+                )}
+              </button>
+
+              {!recentCollapsed && (
                 <>
-                  <div className="session-sidebar__empty-icon-box">
-                    <Search size={18} strokeWidth={2} />
-                  </div>
-                  <p className="session-sidebar__empty-title">No conversations found</p>
-                  <p className="session-sidebar__empty-sub">No results match &ldquo;{searchQuery}&rdquo;</p>
-                  <button
-                    type="button"
-                    className="session-sidebar__empty-action-btn"
-                    onClick={() => setSearchQuery('')}
-                  >
-                    <X size={12} strokeWidth={2} />
-                    <span>Clear search</span>
-                  </button>
-                </>
-              ) : (
-                <>
-                  <div className="session-sidebar__empty-icon-box">
-                    <MessageSquare size={18} strokeWidth={2} />
-                  </div>
-                  <p className="session-sidebar__empty-title">No conversations yet</p>
-                  <p className="session-sidebar__empty-sub">Start a new conversation or run a task to begin.</p>
-                  <button
-                    type="button"
-                    className="session-sidebar__empty-action-btn"
-                    onClick={handleNewChatAction}
-                  >
-                    <Plus size={13} strokeWidth={2.2} />
-                    <span>{t('common.new_chat')}</span>
-                  </button>
+                  {groupedRecentSessions.map(({ label, items }) => (
+                    <div key={label} className="session-sidebar__date-group">
+                      <span className="session-sidebar__date-label">{label}</span>
+                      <ul className="session-sidebar__list">
+                        {items.map((s) => renderSessionItem(s, false))}
+                      </ul>
+                    </div>
+                  ))}
                 </>
               )}
             </div>
-          )}
-        </div>
+          </>
+        )}
+
+        {/* Loading / Error states */}
+        {loading && (
+          <div className="session-sidebar__status-box">
+            <span className="session-sidebar__spinner" />
+            <span>Loading conversations…</span>
+          </div>
+        )}
+
+        {error && (
+          <div className="session-sidebar__status-box session-sidebar__status-box--error">
+            <span>{error}</span>
+          </div>
+        )}
+
+        {/* Empty State Requirements */}
+        {!loading && filteredSessions.length === 0 && (
+          <div className="session-sidebar__empty-state">
+            {!isAuthenticated ? (
+              <>
+                <div className="session-sidebar__empty-icon-box">
+                  <LogIn size={18} strokeWidth={2} />
+                </div>
+                <p className="session-sidebar__empty-title">Sign in to save chats</p>
+                <p className="session-sidebar__empty-sub">Your conversations and tasks will sync across your devices.</p>
+                {onOpenAuth && (
+                  <button
+                    type="button"
+                    className="session-sidebar__signin-btn"
+                    onClick={() => onOpenAuth('signin')}
+                  >
+                    <LogIn size={13} strokeWidth={2} />
+                    <span>Sign In</span>
+                  </button>
+                )}
+              </>
+            ) : searchQuery ? (
+              <>
+                <div className="session-sidebar__empty-icon-box">
+                  <Search size={18} strokeWidth={2} />
+                </div>
+                <p className="session-sidebar__empty-title">No conversations found</p>
+                <p className="session-sidebar__empty-sub">No results match &ldquo;{searchQuery}&rdquo;</p>
+                <button
+                  type="button"
+                  className="session-sidebar__empty-action-btn"
+                  onClick={() => setSearchQuery('')}
+                >
+                  <X size={12} strokeWidth={2} />
+                  <span>Clear search</span>
+                </button>
+              </>
+            ) : selectedProjectFilter ? (
+              <>
+                <div className="session-sidebar__empty-icon-box">
+                  <FolderCheck size={18} strokeWidth={2} />
+                </div>
+                <p className="session-sidebar__empty-title">No conversations in {selectedProjectFilter}</p>
+                <p className="session-sidebar__empty-sub">Move conversations to this project or start a new chat.</p>
+                <button
+                  type="button"
+                  className="session-sidebar__empty-action-btn"
+                  onClick={() => setSelectedProjectFilter(null)}
+                >
+                  <X size={12} strokeWidth={2} />
+                  <span>Show all conversations</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <div className="session-sidebar__empty-icon-box">
+                  <MessageSquare size={18} strokeWidth={2} />
+                </div>
+                <p className="session-sidebar__empty-title">No conversations yet</p>
+                <p className="session-sidebar__empty-sub">Start a new conversation or run a task to begin.</p>
+                <button
+                  type="button"
+                  className="session-sidebar__empty-action-btn"
+                  onClick={handleNewChatAction}
+                >
+                  <Plus size={13} strokeWidth={2.2} />
+                  <span>{t('common.new_chat')}</span>
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </div>
 
       {/* 4. Footer: Account, Language & Upgrade Row */}
