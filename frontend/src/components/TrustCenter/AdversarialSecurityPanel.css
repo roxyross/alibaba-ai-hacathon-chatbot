@@ -62,6 +62,16 @@
   border: 1px solid rgba(239, 68, 68, 0.4);
 }
 
+.posture-badge.unknown {
+  background: rgba(100, 116, 139, 0.16);
+  color: #475569;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+}
+
+[data-theme="dark"] .posture-badge.unknown {
+  color: #cbd5e1;
+}
+
 .sec-desc {
   font-size: 13px;
   color: #94a3b8;

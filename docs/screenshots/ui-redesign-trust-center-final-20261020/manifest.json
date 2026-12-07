@@ -1,0 +1,129 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "generated_utc":  "2026-10-20T18:02:05.1172752Z",
+    "browser":  "Playwright desktop-standard Chromium",
+    "evidence_count":  12,
+    "notes":  "Screenshots show Trust Center Risk Matrix page, all eight tabs exercised; API responses mocked. No live backend/provider behavior verified.",
+    "screenshots":  [
+                        {
+                            "file":  "trust-desktop-1440-dark.png",
+                            "sha256":  "14e7735265fe03ea6fb50528475de4d37399796539a9ab538e083208952af3e7",
+                            "route":  "trust_center",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-desktop-1440-light.png",
+                            "sha256":  "37a8d074ca2ab51cfac99953e375848c2b4851723a6cd7dc137e2bfc845168b9",
+                            "route":  "trust_center",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-desktop-1920-dark.png",
+                            "sha256":  "cb8c4c9c4ac6c047c7ce102fe02a5d998a7264cd49a6ec1956fac05ac2fa8008",
+                            "route":  "trust_center",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-desktop-1920-light.png",
+                            "sha256":  "d1dd71ab0860c7ab797a0da17d725c54310f096316d7581b738eac73b1549681",
+                            "route":  "trust_center",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-laptop-1024-dark.png",
+                            "sha256":  "571f44d4a24f646068254ca51893b21dad7251700f8ed12f2588c4fbc61e7103",
+                            "route":  "trust_center",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-laptop-1024-light.png",
+                            "sha256":  "3a928add98ac3c38724fe605888746a3f8c9c0fb6a02f14dae9ae580139346dd",
+                            "route":  "trust_center",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-mobile-360-dark.png",
+                            "sha256":  "f74623fe5257b6df8ea04b0a25834988eb726b627eab1f67414662c9117e8776",
+                            "route":  "trust_center",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-mobile-360-light.png",
+                            "sha256":  "fd1c88973b24741d97506c3ed944e9cbde7c0fe8c80736d00d54bac90d341dd3",
+                            "route":  "trust_center",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-mobile-390-dark.png",
+                            "sha256":  "78a0c56cb2cf41fe46565936c7327021a0371e45b91fae1804b23aad71c77b5c",
+                            "route":  "trust_center",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-mobile-390-light.png",
+                            "sha256":  "6391c2d475a00ed5141ade700311f9a259afc68188efa6d0e42a9823554063aa",
+                            "route":  "trust_center",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-tablet-768-dark.png",
+                            "sha256":  "4bdfe58cf8f26faaa5afb3a1780c2f99945672c67ba019dc2767429162d97aaa",
+                            "route":  "trust_center",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        },
+                        {
+                            "file":  "trust-tablet-768-light.png",
+                            "sha256":  "ff32b655d1b324ceb8a6549259bfb6dcc16331795a3ab6e53a7eda6270598d66",
+                            "route":  "trust_center",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "trust_center_redesign.spec.ts",
+                            "api":  "mocked"
+                        }
+                    ]
+}

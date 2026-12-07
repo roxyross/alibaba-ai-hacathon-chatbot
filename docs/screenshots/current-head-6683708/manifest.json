@@ -2,7 +2,7 @@
   "commitSha": "668370810aa710169bf9cc6ff406ca92cb45c9f2",
   "shortSha": "6683708",
   "branch": "design/roxy-ui-ux-redesign",
-  "capturedAt": "2026-10-19T15:44:41.661Z",
+  "capturedAt": "2026-11-26T18:14:27.184Z",
   "timezone": "Asia/Karachi",
   "browser": "Chromium (Playwright E2E Engine)",
   "testedViewports": [
@@ -39,6 +39,116 @@
   "testStatus": "PASSED",
   "captures": [
     {
+      "filename": "01-desktop-1440-chat-light.png",
+      "surface": "Desktop Chat (Light Mode)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-11-26T18:13:57.122Z",
+      "status": "captured"
+    },
+    {
+      "filename": "02-desktop-1440-chat-dark.png",
+      "surface": "Desktop Chat (Dark Mode)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": "html[data-theme=\"dark\"]",
+      "capturedAt": "2026-11-26T18:13:57.724Z",
+      "status": "captured"
+    },
+    {
+      "filename": "03-desktop-1440-sidebar-expanded-long-history.png",
+      "surface": "Expanded Sidebar (Top of Long History)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__scroll-area",
+      "capturedAt": "2026-11-26T18:13:59.357Z",
+      "status": "captured"
+    },
+    {
+      "filename": "04-desktop-1440-sidebar-scrolled-middle.png",
+      "surface": "Sidebar Scrolled (Middle Position)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__scroll-area",
+      "capturedAt": "2026-11-26T18:13:59.755Z",
+      "status": "captured"
+    },
+    {
+      "filename": "05-desktop-1440-sidebar-scrolled-bottom.png",
+      "surface": "Sidebar Scrolled (Bottom, Legacy Archives)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__scroll-area",
+      "capturedAt": "2026-11-26T18:14:00.150Z",
+      "status": "captured"
+    },
+    {
+      "filename": "06-desktop-1440-sidebar-tool-groups-collapsed.png",
+      "surface": "Sidebar Tool Groups Collapsed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__section-toggle",
+      "capturedAt": "2026-11-26T18:14:00.798Z",
+      "status": "captured"
+    },
+    {
+      "filename": "07-desktop-1440-sidebar-projects-filtered.png",
+      "surface": "Sidebar Project Filter Active (AI Engineering)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__project-active-filter",
+      "capturedAt": "2026-11-26T18:14:01.498Z",
+      "status": "captured"
+    },
+    {
+      "filename": "08-desktop-1440-search-tooltip.png",
+      "surface": "Search Conversations Input & Shortcut Hint",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__search-box",
+      "capturedAt": "2026-11-26T18:14:03.030Z",
+      "status": "captured"
+    },
+    {
+      "filename": "09-desktop-1440-sidebar-toggle-tooltip.png",
+      "surface": "Sidebar Toggle Collapse Tooltip",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__collapse-btn",
+      "capturedAt": "2026-11-26T18:14:03.575Z",
+      "status": "captured"
+    },
+    {
+      "filename": "10-desktop-1440-collapsed-rail.png",
+      "surface": "Collapsed Sidebar Icon Rail",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar--collapsed",
+      "capturedAt": "2026-11-26T18:14:04.115Z",
+      "status": "captured"
+    },
+    {
       "filename": "11-desktop-1440-new-task-modal.png",
       "surface": "New Task Configuration Modal",
       "viewport": {
@@ -46,7 +156,7 @@
         "height": 900
       },
       "assertedLocator": ".new-task-modal__window",
-      "capturedAt": "2026-10-19T15:44:21.962Z",
+      "capturedAt": "2026-11-26T18:14:05.767Z",
       "status": "captured"
     },
     {
@@ -57,7 +167,7 @@
         "height": 900
       },
       "assertedLocator": ".settings-card",
-      "capturedAt": "2026-10-19T15:44:23.824Z",
+      "capturedAt": "2026-11-26T18:14:06.986Z",
       "status": "captured"
     },
     {
@@ -68,7 +178,7 @@
         "height": 900
       },
       "assertedLocator": ".code-studio-root",
-      "capturedAt": "2026-10-19T15:44:27.681Z",
+      "capturedAt": "2026-11-26T18:14:09.069Z",
       "status": "captured"
     },
     {
@@ -79,7 +189,7 @@
         "height": 900
       },
       "assertedLocator": ".cowork-workspace",
-      "capturedAt": "2026-10-19T15:44:30.331Z",
+      "capturedAt": "2026-11-26T18:14:10.416Z",
       "status": "captured"
     },
     {
@@ -90,7 +200,7 @@
         "height": 900
       },
       "assertedLocator": ".browser-studio",
-      "capturedAt": "2026-10-19T15:44:31.792Z",
+      "capturedAt": "2026-11-26T18:14:11.375Z",
       "status": "captured"
     },
     {
@@ -101,7 +211,7 @@
         "height": 900
       },
       "assertedLocator": ".device-hub",
-      "capturedAt": "2026-10-19T15:44:32.873Z",
+      "capturedAt": "2026-11-26T18:14:11.987Z",
       "status": "captured"
     },
     {
@@ -112,7 +222,7 @@
         "height": 900
       },
       "assertedLocator": ".research-hub",
-      "capturedAt": "2026-10-19T15:44:33.631Z",
+      "capturedAt": "2026-11-26T18:14:12.612Z",
       "status": "captured"
     },
     {
@@ -123,7 +233,7 @@
         "height": 900
       },
       "assertedLocator": ".knowledge-vault",
-      "capturedAt": "2026-10-19T15:44:34.417Z",
+      "capturedAt": "2026-11-26T18:14:13.269Z",
       "status": "captured"
     },
     {
@@ -134,7 +244,7 @@
         "height": 900
       },
       "assertedLocator": ".fin-view",
-      "capturedAt": "2026-10-19T15:44:35.062Z",
+      "capturedAt": "2026-11-26T18:14:13.972Z",
       "status": "captured"
     },
     {
@@ -145,7 +255,7 @@
         "height": 900
       },
       "assertedLocator": ".billing-view",
-      "capturedAt": "2026-10-19T15:44:35.736Z",
+      "capturedAt": "2026-11-26T18:14:14.678Z",
       "status": "captured"
     },
     {
@@ -156,7 +266,7 @@
         "height": 900
       },
       "assertedLocator": ".image-studio",
-      "capturedAt": "2026-10-19T15:44:36.509Z",
+      "capturedAt": "2026-11-26T18:14:15.310Z",
       "status": "captured"
     },
     {
@@ -167,7 +277,7 @@
         "height": 900
       },
       "assertedLocator": ".session-sidebar__dropdown",
-      "capturedAt": "2026-10-19T15:44:37.303Z",
+      "capturedAt": "2026-11-26T18:14:15.932Z",
       "status": "captured"
     },
     {
@@ -178,7 +288,7 @@
         "height": 900
       },
       "assertedLocator": ".chat-window__hero",
-      "capturedAt": "2026-10-19T15:44:39.225Z",
+      "capturedAt": "2026-11-26T18:14:17.267Z",
       "status": "captured"
     },
     {
@@ -189,7 +299,7 @@
         "height": 900
       },
       "assertedLocator": ".chat-window__messages",
-      "capturedAt": "2026-10-19T15:44:39.812Z",
+      "capturedAt": "2026-11-26T18:14:17.746Z",
       "status": "captured"
     },
     {
@@ -200,7 +310,106 @@
         "height": 900
       },
       "assertedLocator": ".chat-window__error-card",
-      "capturedAt": "2026-10-19T15:44:41.627Z",
+      "capturedAt": "2026-11-26T18:14:19.467Z",
+      "status": "captured"
+    },
+    {
+      "filename": "26-desktop-1920-chat-expanded.png",
+      "surface": "Desktop Full HD 1920x1080 Chat Workspace",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-11-26T18:14:20.979Z",
+      "status": "captured"
+    },
+    {
+      "filename": "27-desktop-1920-sidebar-full-hierarchy.png",
+      "surface": "Desktop Full HD 1920x1080 Full Sidebar Hierarchy",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "assertedLocator": ".session-sidebar",
+      "capturedAt": "2026-11-26T18:14:21.068Z",
+      "status": "captured"
+    },
+    {
+      "filename": "28-tablet-768-chat-portrait.png",
+      "surface": "Tablet Portrait Chat (768x1024)",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-11-26T18:14:22.454Z",
+      "status": "captured"
+    },
+    {
+      "filename": "29-tablet-768-drawer-open.png",
+      "surface": "Tablet Navigation Drawer Open (768x1024)",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "assertedLocator": ".app--sidebar-open .session-sidebar",
+      "capturedAt": "2026-11-26T18:14:23.034Z",
+      "status": "captured"
+    },
+    {
+      "filename": "30-mobile-375-chat.png",
+      "surface": "Mobile Chat View (375x812)",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-11-26T18:14:24.645Z",
+      "status": "captured"
+    },
+    {
+      "filename": "31-mobile-375-drawer-open.png",
+      "surface": "Mobile Navigation Drawer Open (375x812)",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "assertedLocator": ".app--sidebar-open .session-sidebar",
+      "capturedAt": "2026-11-26T18:14:25.223Z",
+      "status": "captured"
+    },
+    {
+      "filename": "32-mobile-375-drawer-scrolled.png",
+      "surface": "Mobile Navigation Drawer Scrolled (375x812)",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "assertedLocator": ".session-sidebar__scroll-area",
+      "capturedAt": "2026-11-26T18:14:25.649Z",
+      "status": "captured"
+    },
+    {
+      "filename": "33-mobile-390-chat.png",
+      "surface": "Mobile Chat View (390x844)",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-11-26T18:14:26.589Z",
+      "status": "captured"
+    },
+    {
+      "filename": "34-mobile-390-drawer-open.png",
+      "surface": "Mobile Navigation Drawer Open (390x844)",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "assertedLocator": ".app--sidebar-open .session-sidebar",
+      "capturedAt": "2026-11-26T18:14:27.162Z",
       "status": "captured"
     }
   ]

@@ -1,0 +1,118 @@
+﻿{
+    "generated_at":  "2026-10-20",
+    "branch":  "design/roxy-ui-ux-redesign",
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "worktree":  "modified; evidence applies to tested working tree",
+    "test_command":  "npx playwright test tests/e2e/calendar_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/calendar-redesign-final-20261020",
+    "result":  "6 passed",
+    "api":  "Calendar GET/POST mocked deterministically; no live calendar service",
+    "states":  [
+                   "empty agenda",
+                   "mocked event creation and populated agenda",
+                   "light and dark theme",
+                   "Escape closes event dialog and restores focus",
+                   "event dialog viewport bounds",
+                   "mobile agenda scroll access",
+                   "horizontal overflow and primary action contrast"
+               ],
+    "screenshots":  [
+                        {
+                            "file":  "calendar-tablet-768-dark.png",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "created event; dark theme",
+                            "sha256":  "051FEBE63E65CCB7AE4DEC2047EE8948CBF4882270E72E670A1D0F670ADCED2A"
+                        },
+                        {
+                            "file":  "calendar-tablet-768-light.png",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "empty calendar; light theme",
+                            "sha256":  "8CD4674A6FDCC171D09D86B946EDBBB4CC207CA9319583EFCD8427AFF7610D46"
+                        },
+                        {
+                            "file":  "calendar-mobile-390-agenda-light.png",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "agenda after scrolling",
+                            "sha256":  "E84F9A7D2847A791AE9EDF8D81F59EA06AAE141DA3F7E8FF5F6B5DEA1E35491D"
+                        },
+                        {
+                            "file":  "calendar-mobile-390-dark.png",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "created event; dark theme",
+                            "sha256":  "8FD944CD78311BB6295CD3EA5C8327332944386BF032813B679D5C02CE275B8A"
+                        },
+                        {
+                            "file":  "calendar-mobile-390-light.png",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "empty calendar; light theme",
+                            "sha256":  "2D59A652D0334EA4FCD335267D1F94508C7BCFCD59C6EE5ECBF56F62D56A6AD3"
+                        },
+                        {
+                            "file":  "calendar-desktop-1920-dark.png",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "created event; dark theme",
+                            "sha256":  "DFF7FBC2D76A94E7DAE0540AE77BDC2B256339960F2BA6DBA4C1624B9E10E356"
+                        },
+                        {
+                            "file":  "calendar-desktop-1920-light.png",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "empty calendar; light theme",
+                            "sha256":  "88532DF57868ADD0B6B4C08E7C4C979D07421F92683B96ABAA5E103442A950BA"
+                        },
+                        {
+                            "file":  "calendar-laptop-1024-dark.png",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "created event; dark theme",
+                            "sha256":  "D74CF931E89D02026AA1FF2672276F9601B4E578D3F6AF261660969F7DCD8FB4"
+                        },
+                        {
+                            "file":  "calendar-laptop-1024-light.png",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "empty calendar; light theme",
+                            "sha256":  "B002A537ACEE8AF9120B9198D180D6C7607E2007521B1F2F2EBB2C9CE724C513"
+                        },
+                        {
+                            "file":  "calendar-desktop-1440-dark.png",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "created event; dark theme",
+                            "sha256":  "6C509E39C987C9F947E5020057C6C7BAEF6AD4093D755FCBE25D2EE618A7126E"
+                        },
+                        {
+                            "file":  "calendar-desktop-1440-light.png",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "empty calendar; light theme",
+                            "sha256":  "C480A011D943D6FAE0BA354DF1FAB2B7938BF0EC0C37AD8F8971086E7F77840D"
+                        },
+                        {
+                            "file":  "calendar-mobile-360-agenda-light.png",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "agenda after scrolling",
+                            "sha256":  "A0409343DD1583439AE9C2A7ACF37789DFDA14773101733BE776D452EDED30F3"
+                        },
+                        {
+                            "file":  "calendar-mobile-360-dark.png",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "created event; dark theme",
+                            "sha256":  "66506DB5CDCB602F039E2F8E2A6F89E6E9F734F0C3EC8E3E0AEFD75D204CF016"
+                        },
+                        {
+                            "file":  "calendar-mobile-360-light.png",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "empty calendar; light theme",
+                            "sha256":  "1003AE1B79EBF2E84FB27B7530173AFC0EA9B71C2C5C5CB10D1C7475AF1DF189"
+                        }
+                    ]
+}

@@ -1,0 +1,118 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Workspace Hub",
+    "command":  "npx playwright test tests/e2e/workspace_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/workspace-hub-continuation-20261127-r1",
+    "result":  "15 passed",
+    "environment":  "Playwright Chromium; project/task/document APIs are fixtures; no live workspace mutation",
+    "inspected":  [
+                      "mobile-360 populated project details",
+                      "mobile-360 create dialog"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "workspace-hub-create-project-mobile-360.png",
+                            "sha256":  "1B0ABA65CEC4266B6F36047E614ED8F588AE2BCD2B5FA02DB37C074762C0BADE",
+                            "bytes":  48219
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1440-empty-dark.png",
+                            "sha256":  "5546684D1C13E0CC768681BB6746CCDC6970CF399DB9ED8713999D81ED6A77AB",
+                            "bytes":  95319
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1440-empty-light.png",
+                            "sha256":  "2D6F288A9EA9D239A4D52CB06399AC4E5B71F3A0F7E562A908AF0D7F50812D87",
+                            "bytes":  100669
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1440-project.png",
+                            "sha256":  "A29DB214CD654BC6D10D701C8B43D8C41F6C999704E2838B1788BCCDEBC5D193",
+                            "bytes":  100795
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1920-empty-dark.png",
+                            "sha256":  "74BE11084F6459F1989D79EB9AF070E38CF7F64284C2E23A2882D7B781E897F4",
+                            "bytes":  104949
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1920-empty-light.png",
+                            "sha256":  "06DEECCC3A35409802CFC9B0F57D0E47DAAE65FE403BEF0092746B18E250F7E8",
+                            "bytes":  109858
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1920-project.png",
+                            "sha256":  "1C41EA9CD52A3BB5197B8417B402D8F2743B56BDCEA6E6659CFC22D28CB104A1",
+                            "bytes":  110032
+                        },
+                        {
+                            "file":  "workspace-hub-laptop-1024-empty-dark.png",
+                            "sha256":  "98C3E90B783A1D9FDC83C6FA2F34B0ACD85CEBB4F736BAA3FB917413D6202F4F",
+                            "bytes":  87766
+                        },
+                        {
+                            "file":  "workspace-hub-laptop-1024-empty-light.png",
+                            "sha256":  "7C9C179C725EF2CD3B7965E1AF2453AF8A2A459B1A245BCB1631D87AE47C002B",
+                            "bytes":  91235
+                        },
+                        {
+                            "file":  "workspace-hub-laptop-1024-project.png",
+                            "sha256":  "F353EE5E5A07C9E2B14663BA58607261F63FA33708544A7AC87B2B86974EB7C1",
+                            "bytes":  90589
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-360-empty-dark.png",
+                            "sha256":  "3EB575C5123FB117074893D771F2AF6B7EB5FC8FFD461955A7B351CB67F3739A",
+                            "bytes":  40808
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-360-empty-light.png",
+                            "sha256":  "7990FA2BB25B0761934769E40A57F2461DDB7B5E80E32AE81BC29A672FC37AC4",
+                            "bytes":  41952
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-360-project.png",
+                            "sha256":  "E5D9C6F26D5F9C86FFDEDEF8FC62C845374293331A344C2D3969F3E05BFFC44E",
+                            "bytes":  43287
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-390-empty-dark.png",
+                            "sha256":  "F8A911FFDB64B2E36AD7158B6EDB9CFB169CCBDEE716A1642A3387B55226E4C2",
+                            "bytes":  41546
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-390-empty-light.png",
+                            "sha256":  "50C62955E76895511509B70F982A4844C82A655299908FF618F871FEDDED624B",
+                            "bytes":  44547
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-390-project.png",
+                            "sha256":  "E7E20F4188C99538F45DAE4FE3BB8BF1B2227630E6EE7EE872F65AAF58D7400F",
+                            "bytes":  44009
+                        },
+                        {
+                            "file":  "workspace-hub-project-details-mobile-360.png",
+                            "sha256":  "B584AB5F3955D095FD0A3A62DB5AC975412A133858AC490120AFDEB90A06D140",
+                            "bytes":  36259
+                        },
+                        {
+                            "file":  "workspace-hub-project-load-error-desktop-1440.png",
+                            "sha256":  "3813B7717C844B8FF5685E5DCD97ADDA2856DFC9341B3C55F70F5D074839EB16",
+                            "bytes":  99810
+                        },
+                        {
+                            "file":  "workspace-hub-tablet-768-empty-dark.png",
+                            "sha256":  "249933520A9212B68CCD00289DCF588DE0FA244BFA0D551BD4843370D60C37D1",
+                            "bytes":  49559
+                        },
+                        {
+                            "file":  "workspace-hub-tablet-768-empty-light.png",
+                            "sha256":  "FF53696D0EC0CFD3EA5822AD3A5B3A4619E6B53522E379F9BD8ACC5F2423FCC8",
+                            "bytes":  60657
+                        },
+                        {
+                            "file":  "workspace-hub-tablet-768-project.png",
+                            "sha256":  "E22EEB5315E3E42491C921CB893B14F78DE6307AF5854B134D193EA8BC184854",
+                            "bytes":  58296
+                        }
+                    ]
+}

@@ -66,6 +66,7 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
   const [selectedSubsystem, setSelectedSubsystem] = useState<SubsystemHealth | null>(null);
   const [proposals, setProposals] = useState<PersonalizationProposal[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [healthError, setHealthError] = useState<string | null>(null);
   const [exporting, setExporting] = useState<boolean>(false);
   const [exportUrl, setExportUrl] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
@@ -79,10 +80,12 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
 
   const loadData = async () => {
     setLoading(true);
+    setHealthError(null);
     try {
       // 1. Health
       const hRes = await fetch('/api/v1/diagnostics/health-center');
       if (hRes.ok) setHealthData(await hRes.json());
+      else setHealthError(`System health could not be loaded (${hRes.status}).`);
 
       // 2. Personalization proposals
       if (accessToken) {
@@ -93,6 +96,7 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
       }
     } catch (err) {
       console.error('Failed to load control center data', err);
+      setHealthError('System health could not be loaded. Check the connection and retry.');
     } finally {
       setLoading(false);
     }
@@ -101,6 +105,25 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
   useEffect(() => {
     loadData();
   }, [accessToken]);
+
+  useEffect(() => {
+    if (!selectedSubsystem && !showDeleteModal) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const initialFocus = showDeleteModal
+      ? document.querySelector<HTMLElement>('.confirm-input')
+      : document.querySelector<HTMLElement>('.diagnostic-modal .close-btn');
+    initialFocus?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setSelectedSubsystem(null);
+      setShowDeleteModal(false);
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      previousFocus?.focus();
+    };
+  }, [selectedSubsystem, showDeleteModal]);
 
   const handleResolveProposal = async (id: string, approve: boolean) => {
     if (!accessToken) return;
@@ -226,7 +249,7 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
 
   return (
     <div className="control-center" role="region" aria-label="Roxy Control Center">
-      {toastMessage && <div className="control-toast">{toastMessage}</div>}
+      {toastMessage && <div className="control-toast" role="status">{toastMessage}</div>}
 
       <div className="control-header">
         <div className="control-header__title-row">
@@ -270,15 +293,25 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
           Live telemetry matrix across all core components. Click any item for human-readable diagnostic analysis.
         </p>
 
+        {loading && !healthData && <div className="control-feedback" role="status">Loading system health…</div>}
+        {healthError && (
+          <div className="control-feedback control-feedback--error" role="alert">
+            <span>{healthError}</span>
+            <button type="button" className="btn-secondary" onClick={loadData}>Retry</button>
+          </div>
+        )}
+
         {healthData && (
           <div className="subsystems-grid">
             {healthData.subsystems.map((sub) => {
               const isHealthy = sub.status === 'Healthy';
               const isDegraded = sub.status === 'Degraded' || sub.status === 'Configuration Required';
               return (
-                <div
+                <button
+                  type="button"
                   key={sub.name}
                   className={`subsystem-tile ${isHealthy ? 'tile-healthy' : isDegraded ? 'tile-degraded' : 'tile-error'}`}
+                  aria-label={`${sub.name}: ${sub.status}. Open diagnostics`}
                   onClick={() => setSelectedSubsystem(sub)}
                 >
                   <div className="subsystem-tile-top">
@@ -288,7 +321,7 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
                     {!isHealthy && !isDegraded && <XCircle size={15} className="text-red" />}
                   </div>
                   <div className="sub-status-label">{sub.status}</div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -297,10 +330,10 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
         {/* Selected Subsystem Detail Modal / Drawer */}
         {selectedSubsystem && (
           <div className="diagnostic-modal-backdrop" onClick={() => setSelectedSubsystem(null)}>
-            <div className="diagnostic-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="diagnostic-modal" role="dialog" aria-modal="true" aria-labelledby="subsystem-dialog-title" onClick={(e) => e.stopPropagation()}>
               <div className="diag-header">
-                <h3>{selectedSubsystem.name} Diagnostics</h3>
-                <button className="close-btn" onClick={() => setSelectedSubsystem(null)}>
+                <h3 id="subsystem-dialog-title">{selectedSubsystem.name} Diagnostics</h3>
+                <button type="button" className="close-btn" aria-label="Close diagnostics" onClick={() => setSelectedSubsystem(null)}>
                   ✕
                 </button>
               </div>
@@ -480,13 +513,13 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({ accessToken: propT
       {/* Account Deletion Confirmation Modal */}
       {showDeleteModal && (
         <div className="diagnostic-modal-backdrop" onClick={() => setShowDeleteModal(false)}>
-          <div className="diagnostic-modal danger-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="diagnostic-modal danger-modal" role="dialog" aria-modal="true" aria-labelledby="delete-account-title" onClick={(e) => e.stopPropagation()}>
             <div className="diag-header">
               <div className="danger-title">
                 <ShieldAlert size={20} className="text-red" />
-                <h3>Confirm Permanent Account Deletion</h3>
+                <h3 id="delete-account-title">Confirm Permanent Account Deletion</h3>
               </div>
-              <button className="close-btn" onClick={() => setShowDeleteModal(false)}>
+              <button type="button" className="close-btn" aria-label="Close account deletion dialog" onClick={() => setShowDeleteModal(false)}>
                 ✕
               </button>
             </div>

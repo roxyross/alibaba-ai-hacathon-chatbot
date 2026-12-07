@@ -132,6 +132,16 @@
   gap: 1rem;
 }
 
+.new-task-modal__submit-error {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-error) 35%, transparent);
+  border-radius: var(--radius-md, 0.625rem);
+  background: color-mix(in srgb, var(--color-error) 9%, var(--color-surface));
+  color: var(--color-error);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
 .new-task-modal__form-group {
   display: flex;
   flex-direction: column;

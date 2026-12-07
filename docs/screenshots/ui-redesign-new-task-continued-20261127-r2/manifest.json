@@ -1,0 +1,93 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current New Task UI",
+    "route":  "New Task",
+    "command":  "npx playwright test tests/e2e/new_task_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/new-task-continuation-20261127-r6",
+    "result":  "8 passed",
+    "viewports":  [
+                      "1920x1080",
+                      "1440x900",
+                      "1024x768",
+                      "768x1024",
+                      "390x844",
+                      "360x800"
+                  ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "coverage":  "Modal accessibility and responsive layouts, explicit Host default when device list empty, delayed task-session creation, dismissal prevention while pending, one coding-scoped stream on success, failed creation retains form and permits retry. API responses mocked.",
+    "screenshot_count":  14,
+    "images":  [
+                   {
+                       "file":  "new_task_redesign-New-Task-259fa-sive-behavior-at-tablet-768-desktop-standard--task-tablet-768-dark.png",
+                       "sha256":  "BE7CBB9D5BED2CA5323C7627318F289429A62DB9F72FF0BA6CF258C089142346",
+                       "bytes":  193020
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-259fa-sive-behavior-at-tablet-768-desktop-standard--task-tablet-768-light.png",
+                       "sha256":  "B79660B4BBA7E5A7E0D7E616E761790318A54B9ACCE3287ACB19677AFBA5306C",
+                       "bytes":  112687
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-4a336--and-starts-one-task-stream-desktop-standard--task-session-creating-mobile.png",
+                       "sha256":  "FD89C6141A6C244275291552806B6422AABA4F766F1B89F292A0425D12223A85",
+                       "bytes":  167989
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-7fc7a-sive-behavior-at-mobile-390-desktop-standard--task-mobile-390-dark.png",
+                       "sha256":  "761EE4B23397A8E495279E47C65364227A378C9A92390812DD1BC9838E9C4A35",
+                       "bytes":  143257
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-7fc7a-sive-behavior-at-mobile-390-desktop-standard--task-mobile-390-light.png",
+                       "sha256":  "9CB3A88BA3FA61EC6B9FC9027ED47E7AB710546207FA9D96ACDFF79734D2FDFF",
+                       "bytes":  83182
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-82620-on-fails-and-allows-a-retry-desktop-standard--task-session-failure-mobile.png",
+                       "sha256":  "885F382EB821BA79B1C72FD83CCAD24B4DB8B2FB55A263F1C684C74184E1F6D7",
+                       "bytes":  171450
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-8efec-ve-behavior-at-desktop-1440-desktop-standard--task-desktop-1440-dark.png",
+                       "sha256":  "53A0C4C51E31E2E3D3530098D6B98053BC8AEB6A9EA92B3CFE469D4597C11DF8",
+                       "bytes":  254520
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-8efec-ve-behavior-at-desktop-1440-desktop-standard--task-desktop-1440-light.png",
+                       "sha256":  "54387A1524541A15E4DC10EB9F80827018EDE4B0A915C7EAE884EF6AA6723906",
+                       "bytes":  171198
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-96546-ive-behavior-at-laptop-1024-desktop-standard--task-laptop-1024-dark.png",
+                       "sha256":  "D884F9D72A289494D71508BEB479ACA45C10AB312573DECFA0547DCA9AC08440",
+                       "bytes":  272630
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-96546-ive-behavior-at-laptop-1024-desktop-standard--task-laptop-1024-light.png",
+                       "sha256":  "F262B2ACF83A5790ADAE4D227930FD4B74B9C4B5C38AC864185B542130DC7F03",
+                       "bytes":  140698
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-ecbf6-sive-behavior-at-mobile-360-desktop-standard--task-mobile-360-dark.png",
+                       "sha256":  "53B1F811D5213CE7EFBBF01FC5DFB6391D4AD85E71E836DF5D5DD191391E4ECC",
+                       "bytes":  110039
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-ecbf6-sive-behavior-at-mobile-360-desktop-standard--task-mobile-360-light.png",
+                       "sha256":  "FA5393D4683BE51312596744E312F71CC3AADA201019420AA3DB552D0E0526F5",
+                       "bytes":  92303
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-efc67-ve-behavior-at-desktop-1920-desktop-standard--task-desktop-1920-dark.png",
+                       "sha256":  "B46627E452BF6A623D71B2E19AC43F826FD1B69206EFEF553135DDEC3DE95422",
+                       "bytes":  173898
+                   },
+                   {
+                       "file":  "new_task_redesign-New-Task-efc67-ve-behavior-at-desktop-1920-desktop-standard--task-desktop-1920-light.png",
+                       "sha256":  "ABD4CD086D6B0911F1BEBA1D0AB8AC650C54FDC9FBE40A9FA12D156EDBFB3519",
+                       "bytes":  183232
+                   }
+               ]
+}

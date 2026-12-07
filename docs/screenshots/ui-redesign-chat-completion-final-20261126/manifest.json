@@ -1,0 +1,309 @@
+﻿{
+    "testedRevision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted changes",
+    "capturedAt":  "2026-11-26",
+    "command":  "npx playwright test tests/e2e/chat_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/chat-redesign-complete-20261126",
+    "outcome":  "27 passed",
+    "apis":  "Mocked API/session/runtime fixtures; no live AI provider, microphone, or external integrations",
+    "screenshots":  [
+                        {
+                            "file":  "chat-mobile-390-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "021430FCBA3CA9AE20630C9B93334417116C84C7AB769922F77A87C6A58E5722"
+                        },
+                        {
+                            "file":  "chat-mobile-390-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "DCEA0A34F633DF0529F653715B1BED6E7DE8F39710CEEF4A54934D0DDDDA5281"
+                        },
+                        {
+                            "file":  "chat-mobile-360-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "210FC7E4D597E3FABAFD0AC13A8D33022A1DC426639B566A5E401F9FEC22CDBD"
+                        },
+                        {
+                            "file":  "chat-mobile-360-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "56094121FE644D383A8DD0C632CAF30CF1D46E87D79375C4B28687FCBBBE3ED7"
+                        },
+                        {
+                            "file":  "chat-laptop-1024-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "127C0C04F75A7B44A23BA9FC7474DE6733F4551974879058E0E14BF0E59D6DC8"
+                        },
+                        {
+                            "file":  "chat-laptop-1024-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B6F844A4D4D992FD1432DD78E59456CE9124D0374988449B930E783D3EC43A0E"
+                        },
+                        {
+                            "file":  "chat-desktop-1920-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "D2A29BABB637296B497A1D8CE51C237EFABDE2E00163E1507A7078FC94FA089F"
+                        },
+                        {
+                            "file":  "chat-desktop-1920-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "38E769B561E5E9B586E22625950058E25BEFA5A0BD3C9CA1110EA11FDE860C1F"
+                        },
+                        {
+                            "file":  "chat-tablet-768-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B36F21FB69FAB8BA0CA423A57EB93B4A1FF315488B93FF131330756DBAF42E71"
+                        },
+                        {
+                            "file":  "chat-tablet-768-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "01E0F42402352C3ED4B519A593301DEA3BC87F2ABAADF30E0E0005A3494DC665"
+                        },
+                        {
+                            "file":  "chat-desktop-1440-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B75A0D9D5DC4FF2CB99FF280A1887C3F06871213A7EC9FB4C564EE59F988D578"
+                        },
+                        {
+                            "file":  "chat-desktop-1440-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "3DCA3406B257FD23EF31DFBD9417BAC2772A04E56580B8D08841E7B034AF1863"
+                        },
+                        {
+                            "file":  "chat-history-retry-error.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "History request failure with retry action",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "973672F1C6114647C5701974D80C92A63EF5682F1F6E2E10130504209EAA946E"
+                        },
+                        {
+                            "file":  "chat-history-retry-recovered.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "History retry recovered",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "38A9B70BB5999718BD11EDD1C2D321021D35E5B3BFF589D9DA33258765DB0675"
+                        },
+                        {
+                            "file":  "chat-long-history-mobile-code.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "Long Markdown message after scrolling to code end",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B3C03868AEEB8B4769705A0FBFBB8AD5FB62A027371AA366692D6A603DA46532"
+                        },
+                        {
+                            "file":  "chat-long-history-mobile.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "Long Markdown message with table and code",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "91EEAEE4E088596461E7C6D9AC9AB17740132DD9E63EA5AACF1B87EB80E534B7"
+                        },
+                        {
+                            "file":  "chat-retry-failure-visible.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Chat stream failure and retry",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "8DEC96879A45C6194BED3483CC186E2FDE2D5CA0B6456EE0C07EF85E81478822"
+                        },
+                        {
+                            "file":  "chat-retry-recovered.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Chat stream recovered",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "936968E9A2CAC8BC8EC1CD57BFEB7993AC0524D00BB4582BD8902CC4143909C3"
+                        },
+                        {
+                            "file":  "chat-task-workspace-laptop-1024-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "FB6863F19281DF7B8C3037B7334485419970692FB217FFE1C2D7CB4CE02CEE88"
+                        },
+                        {
+                            "file":  "chat-task-workspace-desktop-1440-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "E99A6F0747CADF110F69DB246F4DF15534E65D42C9BAAC6AAE5D910165C2611E"
+                        },
+                        {
+                            "file":  "chat-task-workspace-tablet-768-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "F8CE50E7755DB11D1592B6D283F519706C2287E3B52D939731595A3A191D4288"
+                        },
+                        {
+                            "file":  "chat-task-workspace-desktop-1440-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "270C95967A3816B0876CC28F73065E26430E7B9F1986BDDA64D1DD52CB2FC42C"
+                        },
+                        {
+                            "file":  "chat-task-workspace-mobile-360-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "E01DC0F256F2C9E59A49A0B4AFAAD2E2F845BA75CDCA4C4D8D9D007F5DB21412"
+                        },
+                        {
+                            "file":  "chat-task-workspace-desktop-1920-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "3B38AE50EB1DFF8642AA05664A3D1E16E956D831DCAB00D5F2BCBE9A109ECCDD"
+                        },
+                        {
+                            "file":  "chat-task-workspace-tablet-768-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B307501961F48FD042EEE95EC6F041EDD22F7188253F7FC27F936BD9C69A695B"
+                        },
+                        {
+                            "file":  "chat-task-workspace-mobile-390-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "530CCC55517D646D95C1C7FB86AE403B407BCAA43C986A33AC37E0D72BE4815E"
+                        },
+                        {
+                            "file":  "chat-task-workspace-mobile-390-light.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "E46A03FD29C25492AC6866E9885C819A6C3ED4A808D4B6804DFBB50B783921E8"
+                        },
+                        {
+                            "file":  "chat-task-workspace-laptop-1024-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "F21C06E3D26057ACB45F19ADC1DA2151ADC0CA653F855B430EA6A48E62DD3135"
+                        },
+                        {
+                            "file":  "chat-task-workspace-desktop-1920-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "A9C39275BA358355B0E848240DBE1A107AEDE8A698638BBAE24B787FD417A548"
+                        },
+                        {
+                            "file":  "chat-task-workspace-mobile-360-dark.png",
+                            "route":  "/ (Vite SPA Chat)",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with developer workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "2A51503A631E54148DE36777F039D2A906CB0BF1D2DF12EAC6891C663EBE4CD4"
+                        }
+                    ]
+}

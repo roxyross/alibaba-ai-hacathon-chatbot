@@ -1,0 +1,99 @@
+﻿{
+    "testedRevision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "branch":  "design/roxy-ui-ux-redesign",
+    "suite":  "Memory Studio Playwright (API-fixture-backed)",
+    "command":  "npx playwright test tests/e2e/memory_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/memory-continuation-20261127-r4",
+    "result":  "9 passed",
+    "screenshots":  [
+                        {
+                            "file":  "memory-curator-failure.png",
+                            "testOutput":  "memory_redesign-Curator-po-5642c-comes-without-false-success-desktop-standard\\memory-curator-failure.png",
+                            "sha256":  "12EEBC653F78BA2174045D7914187486112D20ECB2206CF1E81B2B446DBC89EE",
+                            "bytes":  95703
+                        },
+                        {
+                            "file":  "memory-archive-failure-rollback.png",
+                            "testOutput":  "memory_redesign-Memory-arc-58e46-ete-use-the-correct-actions-desktop-standard\\memory-archive-failure-rollback.png",
+                            "sha256":  "8B5934E9308B2687B403F9F4C15DF69CA3CEBB5186C51C41B244EEE607C8B5D1",
+                            "bytes":  118568
+                        },
+                        {
+                            "file":  "memory-laptop-1024-dark.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-450d3-nsive-layout-at-laptop-1024-desktop-standard\\memory-laptop-1024-dark.png",
+                            "sha256":  "990CC7DB2AE824230CABD3CFEA8AE1AF9EB9AA8B3A6B96BA6C7D9F176B6CDD5C",
+                            "bytes":  99140
+                        },
+                        {
+                            "file":  "memory-laptop-1024-light.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-450d3-nsive-layout-at-laptop-1024-desktop-standard\\memory-laptop-1024-light.png",
+                            "sha256":  "C9F1FB6954892213907BE0924B4DE75D8CA8AD6A8FD325DCC0E68B57086EA2DA",
+                            "bytes":  104817
+                        },
+                        {
+                            "file":  "memory-mobile-390-dark.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-50202-onsive-layout-at-mobile-390-desktop-standard\\memory-mobile-390-dark.png",
+                            "sha256":  "B757FC70A4C6C00C952207C4381C70D1932D9685112FD2CAB6BB7F9210BA3CD7",
+                            "bytes":  50344
+                        },
+                        {
+                            "file":  "memory-mobile-390-light.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-50202-onsive-layout-at-mobile-390-desktop-standard\\memory-mobile-390-light.png",
+                            "sha256":  "09ABB56C074DD807AA56621BF5C28EB663A7584DB035CCF25E574654CFCAC97B",
+                            "bytes":  50561
+                        },
+                        {
+                            "file":  "memory-desktop-1440-dark.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-5cd0e-sive-layout-at-desktop-1440-desktop-standard\\memory-desktop-1440-dark.png",
+                            "sha256":  "EE2AF4B1E7233A38089C71B1DEBD96669E5164CACA69A4FFFDB59B334B6CA856",
+                            "bytes":  123437
+                        },
+                        {
+                            "file":  "memory-desktop-1440-light.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-5cd0e-sive-layout-at-desktop-1440-desktop-standard\\memory-desktop-1440-light.png",
+                            "sha256":  "1A0CF77A0DA36AD969B178FD75B514BDAB716BD233AB7D4076F0E9A8BAF6C4B4",
+                            "bytes":  123405
+                        },
+                        {
+                            "file":  "memory-mobile-360-dark.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-acebe-onsive-layout-at-mobile-360-desktop-standard\\memory-mobile-360-dark.png",
+                            "sha256":  "86D960414621D8316FA2AE5BE50C5229E69D6311A7EBE6F5859B66959E26F508",
+                            "bytes":  43310
+                        },
+                        {
+                            "file":  "memory-mobile-360-light.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-acebe-onsive-layout-at-mobile-360-desktop-standard\\memory-mobile-360-light.png",
+                            "sha256":  "F9D6C7F9F50FEC9850DCD9C001110C363056E0B483CCB4F69FDC14AAA46ADA99",
+                            "bytes":  48698
+                        },
+                        {
+                            "file":  "memory-tablet-768-dark.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-b3ece-onsive-layout-at-tablet-768-desktop-standard\\memory-tablet-768-dark.png",
+                            "sha256":  "0B55CCB36DCD0A753C320758B05DA4D78FB648F17636D94132DDDC6A5E6BE624",
+                            "bytes":  74963
+                        },
+                        {
+                            "file":  "memory-tablet-768-light.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-b3ece-onsive-layout-at-tablet-768-desktop-standard\\memory-tablet-768-light.png",
+                            "sha256":  "380950306B939EB825E12B70C74DB20A6B938EC9C13E3662547BFA6D1B50C8ED",
+                            "bytes":  70980
+                        },
+                        {
+                            "file":  "memory-desktop-1920-dark.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-b5f13-sive-layout-at-desktop-1920-desktop-standard\\memory-desktop-1920-dark.png",
+                            "sha256":  "A23DBF8028B9906A04ABC349357909DB09DA9755BD9DA34A2BE5B28938229FAE",
+                            "bytes":  134448
+                        },
+                        {
+                            "file":  "memory-desktop-1920-light.png",
+                            "testOutput":  "memory_redesign-Memory-Stu-b5f13-sive-layout-at-desktop-1920-desktop-standard\\memory-desktop-1920-light.png",
+                            "sha256":  "109A139CA005F338C9147A09ADF72D2AC0DCEBE58442D94957891BF5C1A1138A",
+                            "bytes":  132550
+                        },
+                        {
+                            "file":  "memory-purge-retry-ready.png",
+                            "testOutput":  "memory_redesign-Privacy-pu-e226d-a-completed-server-response-desktop-standard\\memory-purge-retry-ready.png",
+                            "sha256":  "2805C26520916288340F0A4B4CDA26D7C9FE9F39122189238B5A80272C5BA9A5",
+                            "bytes":  37266
+                        }
+                    ]
+}

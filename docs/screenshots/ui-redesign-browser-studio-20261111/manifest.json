@@ -1,0 +1,119 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "tested_worktree":  "dirty; preserves pre-existing user changes plus this UI/CSS/test work",
+    "run_date":  "2026-11-11",
+    "command":  "npx playwright test tests/e2e/browser_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/browser-studio-redesign-final2-20261111",
+    "result":  "6 passed",
+    "api_behavior":  "Mocked task list, auth/session/model responses and a deliberate 503 browser-runtime response; no live website was inspected or automation run",
+    "contrast":  "The enabled Inspect Page button foreground/background pair was computed in-browser and calculated at \u003e= 4.5:1 in both themes",
+    "screenshots":  [
+                        {
+                            "file":  "browser-studio-desktop-1440-dark.png",
+                            "sha256":  "AD00072EB942D5415B142F15B3FEC936D284E7A21133EC61A286EC26FB38FDF3",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector service failure state; APIs mocked",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1440-light.png",
+                            "sha256":  "3A7B74E4A9C424E6E4751BDB07DDA372EB5BE141CCDBB447119DD4EE5673021C",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector empty state",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1920-dark.png",
+                            "sha256":  "A3A2060C5FB2DCB3FA267A5933565793D06F0CFCBB447F6A296ED308FFC12DB9",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector service failure state; APIs mocked",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1920-light.png",
+                            "sha256":  "0E6F6592B20411F81EA11EF424B48A577629DD83B98E419AD23E29E4C2CBC349",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector empty state",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-laptop-1024-dark.png",
+                            "sha256":  "211C85827D3E10425345F97D46B41DCB874426FCAECF03F67173D3C7AF9DDD7A",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector service failure state; APIs mocked",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-laptop-1024-light.png",
+                            "sha256":  "1B6A67209DEE3B6F866196DF5807EBDDB7DA231495F6F39134BAA20982DBCF12",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector empty state",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-mobile-360-dark.png",
+                            "sha256":  "687CAA19179BEB70D9752172974FADD531C12216856A941D7F2118EE524674AD",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector service failure state; APIs mocked",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-mobile-360-light.png",
+                            "sha256":  "5C69B0B0041F1A38505F252C6FA8874F012ED263E65B0B79F173311040057D64",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector empty state",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-mobile-390-dark.png",
+                            "sha256":  "56D9AD0C624F07D9F2800564A4B7BE8696F1364DEEFB5EFCDD8218F4EF56B2C7",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector service failure state; APIs mocked",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-mobile-390-light.png",
+                            "sha256":  "9F26EF390B908DE7DFC8B6F399F01AE2BE1BA17EAF01042CFF29D59DEA1DC672",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector empty state",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-tablet-768-dark.png",
+                            "sha256":  "1674B7892038AE3C350D7DEDC43908F452CC681D57ED1F9C3E264E38C6ED20F6",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector service failure state; APIs mocked",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "browser-studio-tablet-768-light.png",
+                            "sha256":  "763DBF227E91F5C2816F0C928A9DD34A281470BB88AD7DF0E90162403FFCB895",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "SPA Browser Studio view",
+                            "state":  "Inspector empty state",
+                            "result":  "PASS"
+                        }
+                    ]
+}

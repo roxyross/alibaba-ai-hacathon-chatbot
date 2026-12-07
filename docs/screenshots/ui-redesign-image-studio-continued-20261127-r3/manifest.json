@@ -1,0 +1,88 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Image Studio",
+    "command":  "npx playwright test tests/e2e/image_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/image-studio-continuation-20261127-r1",
+    "result":  "9 passed",
+    "environment":  "Playwright Chromium; generation/uploads/models mocked; fixture-only image upload, no model provider call",
+    "inspected":  [
+                      "mobile-390 empty/error",
+                      "mobile-390 upload success/failure"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "image-studio-desktop-1440-dark.png",
+                            "sha256":  "8E462625D9CA7A9B91612C76A2DE12CAF5A80490C7E3DAF6BDE467D640333734",
+                            "bytes":  113897
+                        },
+                        {
+                            "file":  "image-studio-desktop-1440-light.png",
+                            "sha256":  "00C9B2B52DF12AFB6D1D591A09EC777BD708BA59D1065D457089434D1A2DFDFC",
+                            "bytes":  115956
+                        },
+                        {
+                            "file":  "image-studio-desktop-1920-dark.png",
+                            "sha256":  "BF3649817AF2BEAFB1C6BC37067522C4812A8027BC6D49C8007AB7C07386DC52",
+                            "bytes":  126559
+                        },
+                        {
+                            "file":  "image-studio-desktop-1920-light.png",
+                            "sha256":  "9E48F694A9177C5EBBEDD3B0ED083C60577B90772CCF2CD5E8E6EFABAE2A427A",
+                            "bytes":  127804
+                        },
+                        {
+                            "file":  "image-studio-laptop-1024-dark.png",
+                            "sha256":  "C0ECB9E058B6EBBFB879C29C3BDB39C72DAD2E480856D76CA76914FEB6965C52",
+                            "bytes":  102743
+                        },
+                        {
+                            "file":  "image-studio-laptop-1024-light.png",
+                            "sha256":  "6D230B3348CDD348565FBE260275E30ADCA86484AEBFDCCA4CAEEAAE25CD117C",
+                            "bytes":  100847
+                        },
+                        {
+                            "file":  "image-studio-mobile-360-dark.png",
+                            "sha256":  "F1CD92ED34DBAE0C5978B1B17911AE1687D31610EA692167C768925F241FBA58",
+                            "bytes":  48283
+                        },
+                        {
+                            "file":  "image-studio-mobile-360-light.png",
+                            "sha256":  "9B757DB26539E375ED5573421BF9C8945B7E0906495B326B668F6E808CCE59AB",
+                            "bytes":  51198
+                        },
+                        {
+                            "file":  "image-studio-mobile-390-dark.png",
+                            "sha256":  "31BD16052200EA80FAA580DE9DF7CE31031851780CCF20E9DA8B9B231BF32BD7",
+                            "bytes":  53006
+                        },
+                        {
+                            "file":  "image-studio-mobile-390-light.png",
+                            "sha256":  "3202250AE85CDABB2ADE68D3B14A701B75F623C8B5A3BA065828173347144E19",
+                            "bytes":  54532
+                        },
+                        {
+                            "file":  "image-studio-tablet-768-dark.png",
+                            "sha256":  "2F113724F84C0418F40EAEAD16FE9EB0BAD0CD353543942E3BD800B356FA5343",
+                            "bytes":  67557
+                        },
+                        {
+                            "file":  "image-studio-tablet-768-light.png",
+                            "sha256":  "1BC2F476F60622C9EB0FD88BA36FBE24A41DEB5FB2353656986CAF52284021DF",
+                            "bytes":  68344
+                        },
+                        {
+                            "file":  "image-studio-upload-failure-mobile.png",
+                            "sha256":  "8EF281F4DECB83EAEEB08599E3B19BC48F051ECF3C319F832B256232C0FF313F",
+                            "bytes":  53490
+                        },
+                        {
+                            "file":  "image-studio-upload-success-mobile.png",
+                            "sha256":  "5A0E1E479C9F716ED7E77AD83C488F8D00EEB5BEC80FE5D1DDD5F36ECD290D57",
+                            "bytes":  53304
+                        },
+                        {
+                            "file":  "image-studio-uploads-unavailable-mobile.png",
+                            "sha256":  "7BB01D471C620FBB98D328696E7E801CE00F7969F05EFAEF98EEC4E6E92CDA3E",
+                            "bytes":  54358
+                        }
+                    ]
+}

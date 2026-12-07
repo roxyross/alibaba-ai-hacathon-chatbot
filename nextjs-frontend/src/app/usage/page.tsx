@@ -19,7 +19,7 @@ export default function UsagePage() {
   const [balanceUSD, setBalanceUSD] = useState(0.0);
   const [usedThisMonthUSD, setUsedThisMonthUSD] = useState(0.0);
   const [estimatedCostPKR, setEstimatedCostPKR] = useState(0.0);
-  const [timelinePoints, setTimelinePoints] = useState<number[]>(new Array(16).fill(0));
+  const [, setTimelinePoints] = useState<number[]>(new Array(16).fill(0));
   const [recentActivity, setRecentActivity] = useState<ActivityItem[]>([]);
   const [topUpSuccess, setTopUpSuccess] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -42,12 +42,13 @@ export default function UsagePage() {
         setEstimatedCostPKR(data.estimated_cost_pkr ?? 0.0);
 
         if (Array.isArray(data.timeline) && data.timeline.length > 0) {
-          setTimelinePoints(data.timeline.map((t: any) => t.tokens || 0));
+          setTimelinePoints((data.timeline as Array<{ tokens?: number }>).map((t) => t.tokens || 0));
         }
 
         if (Array.isArray(data.recent_activity)) {
+          type RawUsageActivity = { id: string; model?: string; feature?: string; time?: string; tokens?: number; cost_usd?: number; cost_pkr?: number };
           setRecentActivity(
-            data.recent_activity.map((a: any) => ({
+            (data.recent_activity as RawUsageActivity[]).map((a) => ({
               id: a.id,
               model: a.model || a.feature || "AI Inference",
               date: a.time ? (a.time.includes("T") ? new Date(a.time).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : a.time) : "Recent",
@@ -66,7 +67,10 @@ export default function UsagePage() {
   }, []);
 
   useEffect(() => {
-    fetchUsageData();
+    const t = window.setTimeout(() => {
+      void fetchUsageData();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [fetchUsageData]);
 
   const handleTopUp = async (packId: string, amountUSD: number) => {

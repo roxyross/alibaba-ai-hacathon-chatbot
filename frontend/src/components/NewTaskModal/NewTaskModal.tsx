@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Sparkles,
   Zap,
@@ -24,7 +24,7 @@ export interface NewTaskModalProps {
   isOpen: boolean;
   onClose: () => void;
   devices: DeviceInfo[];
-  onSubmitTask: (task: NewTaskConfig) => void;
+  onSubmitTask: (task: NewTaskConfig) => void | Promise<void>;
 }
 
 export const NewTaskModal: React.FC<NewTaskModalProps> = ({
@@ -42,17 +42,44 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
   const [targetApp, setTargetApp] = useState('');
   const [initialPrompt, setInitialPrompt] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const isSubmittingRef = useRef(false);
+  const titleInputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   // Close on Escape key press
   useEffect(() => {
     if (!isOpen) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusFrame = window.requestAnimationFrame(() => titleInputRef.current?.focus());
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        e.preventDefault();
+        if (!isSubmittingRef.current) onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        ));
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      window.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused?.focus();
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -95,14 +122,16 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
     setInitialPrompt(tpl.prompt);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
     if (!title.trim() && !initialPrompt.trim()) return;
 
     setIsSubmitting(true);
+    isSubmittingRef.current = true;
+    setSubmitError(null);
     try {
-      onSubmitTask({
+      await onSubmitTask({
         title: title.trim() || initialPrompt.slice(0, 40) + '...',
         category,
         mode,
@@ -111,19 +140,24 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
         initialPrompt: initialPrompt.trim() || title.trim(),
       });
       onClose();
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Could not launch this task. Please try again.');
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="new-task-modal__backdrop" onClick={onClose}>
+    <div className="new-task-modal__backdrop" onClick={() => { if (!isSubmitting) onClose(); }}>
       <div
         className="new-task-modal__window"
+        ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="new-task-title"
+        tabIndex={-1}
       >
         {/* Header */}
         <div className="new-task-modal__header">
@@ -142,11 +176,14 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
             type="button"
             className="new-task-modal__close-btn"
             onClick={onClose}
+            disabled={isSubmitting}
             aria-label="Close"
           >
             <X size={18} />
           </button>
         </div>
+
+        {submitError && <div className="new-task-modal__submit-error" role="alert">{submitError}</div>}
 
         {/* Quick Templates Ribbon */}
         <div className="new-task-modal__templates-section">
@@ -172,6 +209,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
             <label htmlFor="task-title">Task Title / Goal *</label>
             <input
               id="task-title"
+              ref={titleInputRef}
               type="text"
               required
               placeholder="e.g. Build and verify payment reconciliation report"
@@ -206,6 +244,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                 onChange={(e) => setSelectedDeviceId(e.target.value)}
                 className="new-task-modal__select"
               >
+                {devices.length === 0 && <option value="">Host (default)</option>}
                 {devices.map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.device_name} ({d.os_platform.toUpperCase()})
@@ -235,10 +274,19 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                 type="button"
                 role="radio"
                 aria-checked={mode === 'autonomous'}
+                tabIndex={mode === 'autonomous' ? 0 : -1}
                 className={`new-task-modal__mode-card ${
                   mode === 'autonomous' ? 'new-task-modal__mode-card--active' : ''
                 }`}
                 onClick={() => setMode('autonomous')}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    setMode('guided');
+                    event.currentTarget.parentElement?.querySelector<HTMLElement>('[role="radio"][aria-label="Supervised / Guided"]')?.focus();
+                  }
+                }}
+                aria-label="Autonomous Operator"
               >
                 <div className="new-task-modal__mode-header">
                   <Sparkles size={16} className="new-task-modal__mode-icon" />
@@ -254,10 +302,19 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                 type="button"
                 role="radio"
                 aria-checked={mode === 'guided'}
+                tabIndex={mode === 'guided' ? 0 : -1}
                 className={`new-task-modal__mode-card ${
                   mode === 'guided' ? 'new-task-modal__mode-card--active' : ''
                 }`}
                 onClick={() => setMode('guided')}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    setMode('autonomous');
+                    event.currentTarget.parentElement?.querySelector<HTMLElement>('[role="radio"][aria-label="Autonomous Operator"]')?.focus();
+                  }
+                }}
+                aria-label="Supervised / Guided"
               >
                 <div className="new-task-modal__mode-header">
                   <Shield size={16} className="new-task-modal__mode-icon" />

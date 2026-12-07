@@ -1,0 +1,105 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/usage_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/usage-continuation-20261127-r1",
+    "result":  "8 passed",
+    "api_fixtures":  "Usage and checkout APIs mocked; no payment provider call/charge",
+    "images":  [
+                   {
+                       "file":  "usage-desktop-1440-populated-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "93E84B433DC231ABEDC2B6D0A196773B59BB86781899FDECDDC4C4EFDF0F8954"
+                   },
+                   {
+                       "file":  "usage-desktop-1440-populated-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "1D9B42D644861151676695C4E1BF5B6997E98A47B72E38679D6D17E7B070B8B9"
+                   },
+                   {
+                       "file":  "usage-desktop-1920-populated-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "1483A2CE2F2B4F51102D7FE02181DC4636A2A147439EC64CC7570826EAE7679F"
+                   },
+                   {
+                       "file":  "usage-desktop-1920-populated-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0605748660501076F6878B46E45E53C9D2FCA868586BCBDF0CB8300691F24D31"
+                   },
+                   {
+                       "file":  "usage-laptop-1024-populated-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "C8BE0C235BE2391268FEAFA263F5D52B4275048CF959D890011695BA91B40255"
+                   },
+                   {
+                       "file":  "usage-laptop-1024-populated-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F651C3AA4B9A9549D2D9B24C1074E0B8743521241063227C6F8DC2B905D17161"
+                   },
+                   {
+                       "file":  "usage-mobile-360-populated-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "749A6421CD4AEB0908EC363614B946D0A4B5098E9AE17B83E5C49946EB7DCE78"
+                   },
+                   {
+                       "file":  "usage-mobile-360-populated-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "6E3A26AFB410988DF777A67655C53E3EABF75004271E330234331F300D68D4E5"
+                   },
+                   {
+                       "file":  "usage-mobile-390-populated-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "C9811CE8D96E335B6828913E70E46954D0D4A6811C2B1A231E0B8F40EC000AA9"
+                   },
+                   {
+                       "file":  "usage-mobile-390-populated-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "67BD88DE540F5E58B3D86D2CD417B508A4B1AB27D50A8BB74350B9C3E9B0FAA1"
+                   },
+                   {
+                       "file":  "usage-tablet-768-populated-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "5193F625292464A0651EF431945F149A82DE8606360AB5EE388251AC7DDDA951"
+                   },
+                   {
+                       "file":  "usage-tablet-768-populated-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Usage",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "84E33514EC54E6311FB1BD0B45C9FE341DC65CC1EE7C2414716BADBA47650E3D"
+                   }
+               ]
+}

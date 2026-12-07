@@ -287,8 +287,8 @@ export const AdversarialSecurityPanel: React.FC<AdversarialSecurityPanelProps> =
           <div className="sec-title-row">
             <ShieldAlert size={28} className="sec-icon" />
             <h2>Adversarial Security Defense Suite</h2>
-            <span className={`posture-badge ${report?.overall_posture || 'hardened'}`}>
-              {report?.overall_posture ? report.overall_posture.toUpperCase() : 'HARDENED'}
+            <span className={`posture-badge ${report?.overall_posture || 'unknown'}`} role="status" aria-label={report?.overall_posture ? `Security posture: ${report.overall_posture}` : 'Security posture has not been evaluated'}>
+              {report?.overall_posture ? report.overall_posture.toUpperCase() : loading ? 'CHECKING' : 'NOT EVALUATED'}
             </span>
           </div>
           <p className="sec-desc">

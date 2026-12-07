@@ -1,0 +1,225 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/knowledge_vault_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/knowledge-vault-continuation-20261127-r1",
+    "result":  "15 passed",
+    "api_fixtures":  "Document API responses and upload/query/delete behavior mocked; no live storage/vector service",
+    "images":  [
+                   {
+                       "file":  "knowledge-vault-desktop-1440-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E4AB5F89B121CD778DB747A53C08D071A1B3F871C3022B0A8FA8E1AE35049E05"
+                   },
+                   {
+                       "file":  "knowledge-vault-desktop-1440-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "EB3C409CA6FEF2A5C879A9453D7CC008432E00EC887ABC08270E1EED24411FB0"
+                   },
+                   {
+                       "file":  "knowledge-vault-desktop-1920-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F20E290BFB6FE0A578C351A944540D4FABFF37B011D576A398FDE8A197049930"
+                   },
+                   {
+                       "file":  "knowledge-vault-desktop-1920-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "418D1540B68DF2C794682C31E957A74108D39CCF5B1FA4B7A72C620E1AD114DA"
+                   },
+                   {
+                       "file":  "knowledge-vault-laptop-1024-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "54CF1A40E2A98A46522B67C350AA8C39905918B977ED8F5253747178168CDB6F"
+                   },
+                   {
+                       "file":  "knowledge-vault-laptop-1024-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0DAF9DDF1B60D8FDC4BB64D60F933445132471F1773BC961FF3FEE0C865EFC2B"
+                   },
+                   {
+                       "file":  "knowledge-vault-mobile-360-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "AA321005C79089208BCE2F282145FBEE8FE63250D6B20248517965F4A4AE8375"
+                   },
+                   {
+                       "file":  "knowledge-vault-mobile-360-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "25075EF8EA22725507A1257820736BD59F5C96BC49CF5B1282BFCE2F5F99A1D8"
+                   },
+                   {
+                       "file":  "knowledge-vault-mobile-390-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "6FD84FAC0E84BD6B12DA03BD8156CCC7504CCE94AE4B68D91110A8B3B442ACE5"
+                   },
+                   {
+                       "file":  "knowledge-vault-mobile-390-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D693F34973F9E3F6AAF92F3C03B6B185A444713C10C5BA78DE0C2B7303E130D8"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-desktop-1440-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "ABF85731B6556D7DE35F2B1CB65C5472C6F6840787521FA6F5994C8593536961"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-desktop-1440-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "78DBA092C9A231BD03D66C66C8BB6818CB890BB790CD901C1E7F5DCE5C76A681"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-desktop-1920-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "CBC9809B4487606F83A8E0A30622785F5996C677BDEFBB212BAE5E1BCAF0C93B"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-desktop-1920-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "A3614698690F13BAAA76472C9644A6EE237389E85477C8378242810AFFF4B9EC"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-laptop-1024-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0C4566ED90491DBE0E009192F0F3A46981673C85974A74C1CCCFE57A34D138B3"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-laptop-1024-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F00637A145549EC5B5ECBC9EC7A87A265B049C16EE7D5121126C9B5DBB383049"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-mobile-360-chat-input.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "634D4AC05C059546F03C75EE0B1E987EB1DD69803700C6A30D765BC8529E7545"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-mobile-360-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "551E644764A1B4D829A09BF44E07E9D528844309CA36E87B777FE868BD08F634"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-mobile-360-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "DEE5A030C66F375ECFCC76DC0E460EAD965B37CEA86376A9CD4FA83A7CC6172F"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-mobile-390-chat-input.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0D14E1BDEB52D9A9C57D70AE0C97FC8D081A27E9BDFAE530C24927B86BA339F9"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-mobile-390-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D4D81B364425F395C132072FB093E11113E160AC5C3D545670EF0D3E55A1C4E9"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-mobile-390-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "6CAF4BB32D21528C84893114480899C8D268AE1137ACF3FE2D86D34F8229DFCB"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-tablet-768-chat-input.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "A02B98DDEB4A56456E7311B7480E3EC27492211138A040DD3CAB814D37D65DBE"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-tablet-768-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F0AB370D530588AC51FE35E471E12EBDBC34AC9EEE43CBF97A4359C7FD477859"
+                   },
+                   {
+                       "file":  "knowledge-vault-populated-tablet-768-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F125AE749F93D7AF4DE5A19F5B2DDAE16F93A7EF296BFA7EF9B03A966175A7DF"
+                   },
+                   {
+                       "file":  "knowledge-vault-tablet-768-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "142F8EEA249E42E85D39F5CBB61C8F507965D707B56DFB37E3557809C0E77206"
+                   },
+                   {
+                       "file":  "knowledge-vault-tablet-768-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Knowledge Vault",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E842748D841C81804B5600922AF4AAC52C6E19DFA069D40973B0C1C831029C37"
+                   }
+               ]
+}

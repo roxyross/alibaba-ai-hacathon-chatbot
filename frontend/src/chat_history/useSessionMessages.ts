@@ -18,19 +18,23 @@ export function useSessionMessages(sessionId: string | null) {
   const [messages, setMessages] = useState<ChatMessageRecord[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadedSessionId, setLoadedSessionId] = useState<string | null>(null);
 
   const reload = useCallback(async () => {
     if (!sessionId) {
       setMessages([]);
+      setLoadedSessionId(null);
       return;
     }
     setLoading(true);
     setError(null);
+    setLoadedSessionId(null);
     try {
       const data = await authedFetch<{ messages: ChatMessageRecord[] }>(
         `/sessions/${sessionId}/messages`,
       );
       setMessages(data.messages);
+      setLoadedSessionId(sessionId);
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -61,5 +65,5 @@ export function useSessionMessages(sessionId: string | null) {
     [authedFetch, sessionId, reload],
   );
 
-  return { messages, loading, error, reload, setMessages, deleteMessage };
+  return { messages, loading, error, reload, setMessages, deleteMessage, loadedSessionId };
 }

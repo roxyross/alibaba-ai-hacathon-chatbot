@@ -1,0 +1,174 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "branch":  "design/roxy-ui-ux-redesign",
+    "test_command":  "npx playwright test tests/e2e/scheduled_jobs_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/scheduled-jobs-resume-20261126",
+    "result":  "17 passed",
+    "note":  "API behavior mocked; no live scheduler/provider execution. Browser screenshots are from the current tested working tree at this HEAD.",
+    "screenshots":  [
+                        {
+                            "file":  "scheduled-jobs-mobile-360-populated-dark.png",
+                            "sha256":  "A53572D4CED5B2B1257A93BA64CB19A980BB0336FF5B19C9F803953BDD406C5C",
+                            "bytes":  45728
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-populated-light.png",
+                            "sha256":  "72B230AB8B367C3A7F940E12F049309E19E96E029A3175646B7BAE4F60EB186E",
+                            "bytes":  48931
+                        },
+                        {
+                            "file":  "scheduled-jobs-tools-menu-mobile-390.png",
+                            "sha256":  "3BA15EF3A8F6509CD7BC5F41FF479F924924B260E28486285A6C8C70B6894C33",
+                            "bytes":  46456
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-empty-dark.png",
+                            "sha256":  "26AA465B9C8A3D518BEDA590B5AAAFA11563E1DA2A4D2CD811BF018330E01CB6",
+                            "bytes":  43165
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-empty-light.png",
+                            "sha256":  "FC59674CABFE8D897B3D096EE4CBB7DE4DA673AE977D890DBCA7CFECB9046CD1",
+                            "bytes":  45892
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-loading.png",
+                            "sha256":  "4E796CA6704285BF665B57B60714CF0E31BD88D4148896BE82DBAECB2D1C1FF1",
+                            "bytes":  43615
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-populated-dark.png",
+                            "sha256":  "B021E19CAB7F27A5768A5D3B950CD5C586E9E383CDA450CCD14483DC388DA84C",
+                            "bytes":  110237
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-populated-light.png",
+                            "sha256":  "7462AC049A1A0172F0001F5598A0BFE0B677B278CD6D167530E6D68C5C971C78",
+                            "bytes":  111705
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-empty-dark.png",
+                            "sha256":  "2D2703F5B1524D248B25DCEB52FC65D8A85B5ED719E09660CF484D4B459C161A",
+                            "bytes":  110870
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-empty-light.png",
+                            "sha256":  "833DFF35227B8D3227996C89D6FBEADBAAD7297EE168F7A1251B9B5BD737EFD9",
+                            "bytes":  115423
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-loading.png",
+                            "sha256":  "4F4C50DBB1F4FBFD0DA5D2F22A9DC21B4F7318E5E3F9CF0F57D47CBB109E1F09",
+                            "bytes":  105676
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-populated-dark.png",
+                            "sha256":  "2CEE01BF4AAAAF97A6D082321BA87F4FC2318DA0CE7FEAD694DBC654829EB44C",
+                            "bytes":  66071
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-populated-light.png",
+                            "sha256":  "78C014D163E0207D979D23E55CA13F2A26541E44A5B5F060DC6F8FD8ABACE10A",
+                            "bytes":  65278
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-populated-dark.png",
+                            "sha256":  "8F6E5C1034C2080DA57D27234D0812571E25828CC22D0C654F6C7012185952DE",
+                            "bytes":  50207
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-populated-light.png",
+                            "sha256":  "0D51F2257A41A2F087C0F6E942E2E1C1DD21B24DF10D1995A9D0FDB833892805",
+                            "bytes":  54309
+                        },
+                        {
+                            "file":  "scheduled-jobs-load-error-desktop-1440.png",
+                            "sha256":  "D7E0042BE8B68F5A077206CA2468C4BDE58080E6241782BA6DC0CC8BED331D93",
+                            "bytes":  101361
+                        },
+                        {
+                            "file":  "scheduled-jobs-history-mobile-360.png",
+                            "sha256":  "B961F18A915B9D37C7CC6674DFEAC07B7EC97374B76B6CF8A5A853E2E85E61EB",
+                            "bytes":  50611
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-empty-dark.png",
+                            "sha256":  "69F47D48403C46B8DCEFEAD1B69C749C0442F49C2391F0D8543542794DEAB438",
+                            "bytes":  103181
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-empty-light.png",
+                            "sha256":  "405731018454174BF89318E6961CBA956E4246CAA19637EF42D431DDDCAE36DC",
+                            "bytes":  107465
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-loading.png",
+                            "sha256":  "4564771E97DC0C180D43027293FA58431CF3A22C277741C7734B8900AED74F5C",
+                            "bytes":  98405
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-empty-dark.png",
+                            "sha256":  "2D3052F55B33C88A86F42B15D958D32F1410E32FD41FE2196A13BFB06922A74A",
+                            "bytes":  92891
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-empty-light.png",
+                            "sha256":  "3E340885BE196846A89D4D4C6D2FB4FF9286DB8FAD207E21000D8712CE4E870D",
+                            "bytes":  96091
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-loading.png",
+                            "sha256":  "AA6AB281E13B13FD0C725BC39D4CD937D7753EAF12BBF4CADD50A8869CF989B0",
+                            "bytes":  88562
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-populated-dark.png",
+                            "sha256":  "EECAE6979EA355C6160BF3D844F1D48F0E55EA5BCE9E0B8A1E62E90EB8F938EA",
+                            "bytes":  117739
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-populated-light.png",
+                            "sha256":  "A69FEDB7B5A19C7F26EB1BAA3CEF14330543EAD9F99FCE0838F5962D7DA0FC67",
+                            "bytes":  119864
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-empty-dark.png",
+                            "sha256":  "1798BEC008DA40B8C85A0F627EEBC5C756813BD128CDC28B7FCAB70988995185",
+                            "bytes":  57053
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-empty-light.png",
+                            "sha256":  "00FFE1D38C9F782A7FAA926F190BA437DA9158F2E15F282091E3C293F937D4F0",
+                            "bytes":  59806
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-loading.png",
+                            "sha256":  "79337CD49F1C0AA9810376C7AA086EBED3277A3EDBB6FA1ABFC70D5F5A4D57C2",
+                            "bytes":  51596
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-populated-dark.png",
+                            "sha256":  "F5BB6733C0A38B1226416C19609F8F76A4A2AD9CF3390E1DCD5080BDE24F332F",
+                            "bytes":  102248
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-populated-light.png",
+                            "sha256":  "6ECDC36C958F36E04C834EBC47C05DD37A5D5F6946BDE8BFA2148358124D5162",
+                            "bytes":  101725
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-empty-dark.png",
+                            "sha256":  "54A2D27CBCE30767F13FD59BC84D47C291E43ABF3DA758A863939E133E038BE4",
+                            "bytes":  48255
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-empty-light.png",
+                            "sha256":  "A326B15E360E2FD64190204412C67C77FDDEFDB503D34E40BBAD8B0FF7805C47",
+                            "bytes":  49981
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-loading.png",
+                            "sha256":  "31CD966E4EE358E98F6022840941515CBE17D2D85834B64FCA8B3A91F9177DF8",
+                            "bytes":  44096
+                        }
+                    ]
+}

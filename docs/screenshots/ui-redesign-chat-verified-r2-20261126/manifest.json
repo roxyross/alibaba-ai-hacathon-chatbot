@@ -1,0 +1,310 @@
+﻿{
+    "testedRevision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted working-tree changes",
+    "capturedAt":  "2026-11-26",
+    "testCommand":  "npx playwright test tests/e2e/chat_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/chat-redesign-final-copy-20261126",
+    "testOutcome":  "27 passed",
+    "browser":  "Playwright desktop-standard Chromium; real Vite UI with mocked route/session/runtime fixtures",
+    "limits":  "No live AI provider, physical microphone, binary upload service, or production backend.",
+    "screenshots":  [
+                        {
+                            "file":  "chat-mobile-390-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "021430FCBA3CA9AE20630C9B93334417116C84C7AB769922F77A87C6A58E5722"
+                        },
+                        {
+                            "file":  "chat-mobile-390-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "D26A91BAEA55CDECE7FD57E0D7425AB301435C9F491AF3E349FDB45DC877F346"
+                        },
+                        {
+                            "file":  "chat-mobile-360-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "210FC7E4D597E3FABAFD0AC13A8D33022A1DC426639B566A5E401F9FEC22CDBD"
+                        },
+                        {
+                            "file":  "chat-mobile-360-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "4879713D02F58F9D1976590A004084DDB470E5CDF9180753BBC5F91A9A86FFF8"
+                        },
+                        {
+                            "file":  "chat-laptop-1024-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "A2E4A43B78A8AC132DDCAA9B517DE17317FD83C08E94026C60739A0ABDCF1C17"
+                        },
+                        {
+                            "file":  "chat-laptop-1024-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B97F796C1ED20AF1EBBA8A89562941511FBA04A06A6790E1CA4635FEBB1D5180"
+                        },
+                        {
+                            "file":  "chat-desktop-1920-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "D2A29BABB637296B497A1D8CE51C237EFABDE2E00163E1507A7078FC94FA089F"
+                        },
+                        {
+                            "file":  "chat-desktop-1920-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "6E6B54F085C2EFED0C08D6DD4A724A3EF663A62ED80F3F4B78586DA1842D05B3"
+                        },
+                        {
+                            "file":  "chat-tablet-768-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "716B451A7F8689389A5B552AFAAE87A41E10D66AB74ED9D1E8FF6E8C79FC76A5"
+                        },
+                        {
+                            "file":  "chat-tablet-768-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "E8A677EEF372F9C3E8954D10FEAEFFCAF350178EAF581F5B26CF559B511A1BD3"
+                        },
+                        {
+                            "file":  "chat-desktop-1440-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "4D0B7E24A8C02E4C849525FE88A72BDE99403EBCAA0169B6723E064FE9554ED0"
+                        },
+                        {
+                            "file":  "chat-desktop-1440-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Chat empty state and suggested prompts",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "7E14503240E70D5B60D9A3D56711FF95F5CD143AD8E67FEF0DD4FE2795DF42FD"
+                        },
+                        {
+                            "file":  "chat-history-retry-error.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "History load error and retry action",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "1FD6BB6424A0E9ED9891B99C0780363485C39371421B1E764C2E0BD0D5CE62DB"
+                        },
+                        {
+                            "file":  "chat-history-retry-recovered.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "History recovered after retry",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "5D13C060E2460C0715FF43CECBEF643732879C289BEC1D6D25770BD48D363520"
+                        },
+                        {
+                            "file":  "chat-long-history-mobile-code.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "Long code message scrolled to final lines and citation",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B3C03868AEEB8B4769705A0FBFBB8AD5FB62A027371AA366692D6A603DA46532"
+                        },
+                        {
+                            "file":  "chat-long-history-mobile.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "Long Markdown answer with table, lists and code",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "4CE2BCB384643E52FC4D84BB7DF439C7B48EECD31669D0314112A2B08294F73C"
+                        },
+                        {
+                            "file":  "chat-retry-failure-visible.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Chat stream error with retry",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "868204C4742CF45F602085D527A04C2BA238D69D28B0EBFB89A9A8FF1554CD33"
+                        },
+                        {
+                            "file":  "chat-retry-recovered.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Chat stream recovered",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B74445497708F4647F0D795F99C3D3133CEFF725C3CF6033DF250133124F3F4A"
+                        },
+                        {
+                            "file":  "chat-task-workspace-laptop-1024-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "2983E1C4E1E720FB9CD025DB613AFF5EE5E3888281E4FFEF6405527536223E4E"
+                        },
+                        {
+                            "file":  "chat-task-workspace-desktop-1440-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "D2DE9FCAED5810DAF476EF6B3A2BA6F58F5536696620E7FF3923DF84F091A085"
+                        },
+                        {
+                            "file":  "chat-task-workspace-tablet-768-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "7E1063315AE5C4DFBF500F468C5A29857E668C86DDA12439AE630DF5CD6581C6"
+                        },
+                        {
+                            "file":  "chat-task-workspace-desktop-1440-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "A6626D6B719741BE55A398E5604D1E470E249E93223A664F8D4F4926CD212F8C"
+                        },
+                        {
+                            "file":  "chat-task-workspace-mobile-360-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "2B571813E81C211DFF4C2A5EF26291CF40D916594B6C974BF8D94DF9F4361039"
+                        },
+                        {
+                            "file":  "chat-task-workspace-desktop-1920-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "08DA9BE096C11F24AE3404377FEBC5B2A16B1D1A3375B4BA41EA80B3D2858D15"
+                        },
+                        {
+                            "file":  "chat-task-workspace-tablet-768-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "4955E4DC641BA8714850C287616FA652D68C64F7A047D28075A9979D957F9C0B"
+                        },
+                        {
+                            "file":  "chat-task-workspace-mobile-390-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "2E5A7D5F652A8FD725FE9614CAA4E0CF91565235361E242B650120135C7F7708"
+                        },
+                        {
+                            "file":  "chat-task-workspace-mobile-390-light.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "5F5A32033E3D24770564CF1D2870A513D1B6A7162835BCE468DD6DF7E896065E"
+                        },
+                        {
+                            "file":  "chat-task-workspace-laptop-1024-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "182B4430BB7B89B055C8234C523DB0FE0264C8733DC1C8167F3B50F91B13E1A4"
+                        },
+                        {
+                            "file":  "chat-task-workspace-desktop-1920-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "9913B31394AC0728710A6EB71AD69ABF3CFCDDAA63BF990B8B57907BE626D0CA"
+                        },
+                        {
+                            "file":  "chat-task-workspace-mobile-360-dark.png",
+                            "route":  "/ (Chat SPA)",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "Existing task conversation with workspace open",
+                            "test":  "frontend/tests/e2e/chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "C4E37DE3DC59D4DBF3C0A62AACACC8E1B06AF1224AE168A252446A0BCAED5D49"
+                        }
+                    ]
+}

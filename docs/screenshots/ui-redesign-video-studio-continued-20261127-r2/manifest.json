@@ -1,0 +1,88 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Video Studio",
+    "command":  "npx playwright test tests/e2e/video_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/video-studio-continuation-20261127-r1",
+    "result":  "8 passed",
+    "environment":  "Playwright Chromium; media generation/library APIs are fixtures; no provider or physical media used",
+    "inspected":  [
+                      "mobile-390 empty/error timeline",
+                      "desktop populated clip added to timeline"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "video-library-clip-on-timeline-desktop.png",
+                            "sha256":  "7C0FC876FFA171F63DAF0A3BAE07B2D3C1C46856D9C4089CE89CEF0037141B1B",
+                            "bytes":  117414
+                        },
+                        {
+                            "file":  "video-library-empty-mobile.png",
+                            "sha256":  "58441892F7BFCA07390555B0A91045BEDBC03999CA121A4BFF52E8DDEFA820A0",
+                            "bytes":  45324
+                        },
+                        {
+                            "file":  "video-library-unavailable-mobile.png",
+                            "sha256":  "661C8E0B9BA80EBC7B085D1FCBC961634D3703350060DB67926CA428FDFB9FC7",
+                            "bytes":  45805
+                        },
+                        {
+                            "file":  "video-studio-desktop-1440-dark.png",
+                            "sha256":  "1A1C92E694D25A42E664B7B46FEDC8E9006434FA3164F730349A628630162230",
+                            "bytes":  122886
+                        },
+                        {
+                            "file":  "video-studio-desktop-1440-light.png",
+                            "sha256":  "BBC0B07DCBA2785167F2C4221F453E24BA1FA44155E5FB59B7898973A85401C5",
+                            "bytes":  124373
+                        },
+                        {
+                            "file":  "video-studio-desktop-1920-dark.png",
+                            "sha256":  "7A7A80E15AC7BF73539D7D3CD075A46850AF050160CEA82C4C77D27FB65E7889",
+                            "bytes":  132682
+                        },
+                        {
+                            "file":  "video-studio-desktop-1920-light.png",
+                            "sha256":  "D55D1191CF049096B5BAF83CED3BF90723C106A91BBC07ED5E4F1E046C0AF18F",
+                            "bytes":  134341
+                        },
+                        {
+                            "file":  "video-studio-laptop-1024-dark.png",
+                            "sha256":  "8AE4B8233E33A6D3B25A6BC3DCEA9F485C3C77BAD4A6E96D221DFB4DE30298C8",
+                            "bytes":  111905
+                        },
+                        {
+                            "file":  "video-studio-laptop-1024-light.png",
+                            "sha256":  "9EA1506CC165E582D93103ADF33CB5B1D941798FFB202AE520B10C8B473CCE35",
+                            "bytes":  111452
+                        },
+                        {
+                            "file":  "video-studio-mobile-360-dark.png",
+                            "sha256":  "8E808F9F18AA0C30989D19251DE517972C6CD078E2628E5745965E01D7003B0C",
+                            "bytes":  44332
+                        },
+                        {
+                            "file":  "video-studio-mobile-360-light.png",
+                            "sha256":  "5AF5767B6447ECE3E7DAFE27FDAAD7E6A1C2D660D1F49D0CA2772DB77F7A41AF",
+                            "bytes":  44449
+                        },
+                        {
+                            "file":  "video-studio-mobile-390-dark.png",
+                            "sha256":  "02041AC78572C98E942D1F4DE63054DF88F668E4F5BC6432E86E8D825B4F3344",
+                            "bytes":  48467
+                        },
+                        {
+                            "file":  "video-studio-mobile-390-light.png",
+                            "sha256":  "9EE140C361E3741659A8B52B4D9CA27E3D01E32275359DC942D882762AEF07B1",
+                            "bytes":  45464
+                        },
+                        {
+                            "file":  "video-studio-tablet-768-dark.png",
+                            "sha256":  "60D8214015E33288C682ACFF90A1571A9BFEE4D435F9EE7A83B0F84A70889B63",
+                            "bytes":  62474
+                        },
+                        {
+                            "file":  "video-studio-tablet-768-light.png",
+                            "sha256":  "CB03D041631E60E7446AC767F08A0599EB62403D18FFA323E54580E6A47D5D30",
+                            "bytes":  64650
+                        }
+                    ]
+}

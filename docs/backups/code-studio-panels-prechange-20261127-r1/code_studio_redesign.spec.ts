@@ -1,0 +1,92 @@
+import { expect, test } from '@playwright/test';
+
+const viewports = [
+  { name: 'desktop-1920', width: 1920, height: 1080 },
+  { name: 'desktop-1440', width: 1440, height: 900 },
+  { name: 'laptop-1024', width: 1024, height: 768 },
+  { name: 'tablet-768', width: 768, height: 1024 },
+  { name: 'mobile-390', width: 390, height: 844 },
+  { name: 'mobile-360', width: 360, height: 800 },
+];
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/v1/**', (route) => route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ detail: 'Mocked endpoint unavailable in this UI test.' }) }));
+  await page.route('**/api/v1/sessions**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+  await page.route('**/api/v1/ai/providers/health', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ providers: [] }) }));
+  await page.route('**/api/v1/models**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ providers: [] }) }));
+  await page.route('**/api/v1/auth/me', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'ide-ui-test', email: 'ide@example.test', is_active: true }) }));
+  await page.route('**/api/v1/coding/workspace/tree**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tree: { name: 'ROXY Workspace', path: '.', is_directory: true, children: [{ name: 'README.md', path: 'README.md', is_directory: false }] } }) }));
+  await page.route('**/api/v1/coding/git/status**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ branch: 'design/roxy-ui-ux-redesign', staged: [], unstaged: [], untracked: [], clean: true }) }));
+  await page.route('**/api/v1/coding/workspace/file**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ content: '# ROXY workspace\n\nSample workspace README for layout verification.' }) }));
+  await page.addInitScript(() => {
+    localStorage.setItem('roxy.access_token', 'ide-ui-test-token');
+    localStorage.setItem('roxy_guest_prompt_count', '0');
+    localStorage.setItem('roxy-theme', 'light');
+  });
+});
+
+for (const viewport of viewports) {
+  test(`Code Studio route renders and remains in bounds at ${viewport.name}`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto('/code-studio');
+    await expect(page.getByText('Code Studio', { exact: true }).first()).toBeVisible();
+    const ide = page.locator('.code-studio-root');
+    await expect(page.locator('.session-sidebar')).toBeHidden();
+    await expect(page.locator('.app__header')).toBeHidden();
+    const ideBounds = await ide.boundingBox();
+    expect(ideBounds).not.toBeNull();
+    expect(ideBounds!.x).toBe(0);
+    expect(ideBounds!.y).toBe(0);
+    expect(ideBounds!.width).toBe(viewport.width);
+    expect(ideBounds!.height).toBe(viewport.height);
+    const agentToggle = page.getByRole('button', { name: 'ROXY Agent' });
+    if (viewport.width <= 768) {
+      await expect(page.locator('.ide-agent-panel')).toBeHidden();
+      const mobileAgent = page.getByRole('button', { name: 'Agent', exact: true });
+      await page.getByRole('button', { name: 'Files', exact: true }).click();
+      await expect(page.locator('.ide-sidebar')).toBeVisible();
+      await expect(page.locator('.ide-editor-container')).toBeHidden();
+      await page.getByRole('button', { name: 'Editor', exact: true }).click();
+      await expect(page.locator('.ide-sidebar')).toBeHidden();
+      await mobileAgent.click();
+      await expect(page.locator('.ide-agent-panel')).toBeVisible();
+      await page.screenshot({ path: testInfo.outputPath(`code-studio-${viewport.name}-agent.png`) });
+      await page.getByRole('button', { name: 'Editor', exact: true }).click();
+      await expect(page.locator('.ide-editor-container')).toBeVisible();
+      await expect(page.locator('.ide-agent-panel')).toBeHidden();
+      await expect(page.getByRole('textbox', { name: 'Editor' }).or(page.locator('.code-textarea'))).toBeVisible();
+      await page.getByRole('button', { name: 'Terminal', exact: true }).click();
+      await expect(page.locator('.ide-bottom-panel')).toBeVisible();
+      await page.getByRole('button', { name: 'Editor', exact: true }).click();
+      await expect(page.locator('.ide-bottom-panel')).toBeHidden();
+    } else {
+      await expect(agentToggle).toBeVisible();
+      await agentToggle.click();
+      await expect(page.locator('.ide-agent-panel')).toBeHidden();
+      await agentToggle.click();
+      await expect(page.locator('.ide-agent-panel')).toBeVisible();
+    }
+    await expect(page.locator('.editor-tab .tab-title').first()).toHaveText('README.md');
+    await expect(page.locator('.editor-tab')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+    await page.screenshot({ path: testInfo.outputPath(`code-studio-${viewport.name}-light.png`) });
+
+    // The standalone /code-studio shell has no global theme toggle; apply the
+    // same root theme attribute the shared application shell uses for this UI check.
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('.code-studio-root')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+    await page.screenshot({ path: testInfo.outputPath(`code-studio-${viewport.name}-dark.png`) });
+  });
+}
+
+test('Code Studio Back to Roxy restores the main application shell', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/code-studio');
+  await expect(page.locator('.session-sidebar')).toBeHidden();
+  await page.getByTitle('Back to Roxy').click();
+  await expect(page.locator('.session-sidebar')).toBeVisible();
+  await expect(page.locator('.app__header')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What would you like to accomplish?' })).toBeVisible();
+});

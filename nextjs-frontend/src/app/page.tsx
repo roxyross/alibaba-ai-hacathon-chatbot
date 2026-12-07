@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 
 interface Message {
@@ -8,52 +8,106 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   timestamp: string;
+  isError?: boolean;
 }
 
+interface SessionSummary {
+  id: string;
+  title?: string;
+  updated_at?: string;
+}
+
+interface SpeechRecResult {
+  results: { [index: number]: { [index: number]: { transcript: string } } };
+}
+
+interface SpeechRecInstance {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onstart: (() => void) | null;
+  onend: (() => void) | null;
+  onerror: (() => void) | null;
+  onresult: ((event: SpeechRecResult) => void) | null;
+  start: () => void;
+}
+
+type SpeechRecConstructor = new () => SpeechRecInstance;
+
+const rawApiBase = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000/api/v1";
+const API_BASE = rawApiBase.endsWith("/api/v1") ? rawApiBase : `${rawApiBase.replace(/\/+$/, "")}/api/v1`;
+
 const GREETINGS_MAP: Record<string, string> = {
-  "hello": "Hello! Welcome to Roxy AI. How can I assist you today?",
-  "hi": "Hi there! Great to see you. What are we creating or solving today?",
+  hello: "Hello! Welcome to Roxy AI. How can I assist you today?",
+  hi: "Hi there! Great to see you. What are we creating or solving today?",
   "assalam o alaikum": "Assalam o Alaikum! Welcome back to Roxy AI. How may I be of service today?",
-  "salam": "Walaikum Assalam! Roxy is ready when you are. What's on your mind?",
-  "hola": "¡Hola! Bienvenido a Roxy AI. ¿En qué puedo ayudarte hoy?",
-  "bonjour": "Bonjour! Bienvenue sur Roxy AI. Comment puis-je vous aider aujourd'hui?",
-  "namaste": "Namaste! Welcome to Roxy AI. How can I assist you today?",
-  "marhaba": "Marhaba! Welcome to Roxy AI. How can I assist you today?",
-  "ciao": "Ciao! Benvenuto in Roxy AI. Come posso aiutarti oggi?"
+  salam: "Walaikum Assalam! Roxy is ready when you are. What's on your mind?",
+  hola: "¡Hola! Bienvenido a Roxy AI. ¿En qué puedo ayudarte hoy?",
+  bonjour: "Bonjour! Bienvenue sur Roxy AI. Comment puis-je vous aider aujourd'hui?",
+  namaste: "Namaste! Welcome to Roxy AI. How can I assist you today?",
+  marhaba: "Marhaba! Welcome to Roxy AI. How can I assist you today?",
+  ciao: "Ciao! Benvenuto in Roxy AI. Come posso aiutarti oggi?",
 };
 
 export default function ChatPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [greetingBanner, setGreetingBanner] = useState<string | null>(null);
   const [inputPrompt, setInputPrompt] = useState("");
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "1",
-      role: "assistant",
-      content: "Ready when you are. I can manage your workspace, schedule jobs, track finances across Plaid & Raast, generate images, and ground intelligence in your Knowledge Vault.",
-      timestamp: "Just now"
-    }
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [sessions, setSessions] = useState<SessionSummary[]>([]);
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [plusMenuOpen, setPlusMenuOpen] = useState(false);
   const [selectedModel, setSelectedModel] = useState("gemini-2.5-flash");
-  
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
+
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
-  // Auto-scroll when messages update
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isGenerating]);
 
-  // Speech to text toggle
+  const loadSessions = useCallback(async () => {
+    if (typeof window === "undefined") return;
+    const token =
+      localStorage.getItem("roxy.access_token") ||
+      localStorage.getItem("roxy_access_token") ||
+      localStorage.getItem("access_token");
+    if (!token) return;
+    try {
+      const res = await fetch(`${API_BASE}/sessions`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const data = (await res.json()) as SessionSummary[] | { sessions?: SessionSummary[] };
+        setSessions(Array.isArray(data) ? data : data.sessions || []);
+      }
+    } catch {
+      // Offline preview state leaves sessions empty honestly
+    }
+  }, []);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      if (window.innerWidth >= 1024) setSidebarOpen(true);
+      void loadSessions();
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [loadSessions]);
+
   const toggleVoiceInput = () => {
-    const SpeechRec = (typeof window !== "undefined" && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition));
+    const win = window as unknown as {
+      SpeechRecognition?: SpeechRecConstructor;
+      webkitSpeechRecognition?: SpeechRecConstructor;
+    };
+    const SpeechRec = typeof window !== "undefined" ? win.SpeechRecognition || win.webkitSpeechRecognition : undefined;
 
     if (!SpeechRec) {
-      alert("Speech recognition is not supported in this browser. Please use Google Chrome or Edge.");
+      setStatusNotice("Speech recognition is not supported in this browser. Type your prompt below instead.");
       return;
     }
 
@@ -67,26 +121,25 @@ export default function ChatPage() {
       recognition.continuous = false;
       recognition.interimResults = false;
       recognition.lang = "en-US";
-
       recognition.onstart = () => setIsListening(true);
       recognition.onend = () => setIsListening(false);
       recognition.onerror = () => setIsListening(false);
-      recognition.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript;
-        setInputPrompt(prev => prev ? `${prev} ${transcript}` : transcript);
+      recognition.onresult = (event: SpeechRecResult) => {
+        const transcript = event.results[0]?.[0]?.transcript || "";
+        if (transcript) {
+          setInputPrompt((prev) => (prev ? `${prev} ${transcript}` : transcript));
+        }
       };
-
       recognition.start();
     } catch {
       setIsListening(false);
     }
   };
 
-  const handleSend = () => {
+  const handleSend = async () => {
     const text = inputPrompt.trim();
     if (!text || isGenerating) return;
 
-    // Detect greeting in user message
     const lower = text.toLowerCase();
     for (const [key, greetingText] of Object.entries(GREETINGS_MAP)) {
       if (lower.startsWith(key) || lower.includes(key)) {
@@ -96,30 +149,97 @@ export default function ChatPage() {
     }
 
     const userMsg: Message = {
-      id: Date.now().toString(),
+      id: `u-${Date.now()}`,
       role: "user",
       content: text,
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     };
 
-    setMessages(prev => [...prev, userMsg]);
+    setMessages((prev) => [...prev, userMsg]);
     setInputPrompt("");
+    setStatusNotice(null);
     setIsGenerating(true);
 
-    // Simulate fast streaming response
-    setTimeout(() => {
-      const assistantMsg: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: `I've analyzed your request: "${text}". All systems are operational across the AI Gateway, NeonDB, and active tools. You can also view Scheduled Jobs, Finance telemetry, or Document Vault from the top bar.`,
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      };
-      setMessages(prev => [...prev, assistantMsg]);
+    const token =
+      typeof window !== "undefined"
+        ? localStorage.getItem("roxy.access_token") ||
+          localStorage.getItem("roxy_access_token") ||
+          localStorage.getItem("access_token")
+        : null;
+
+    if (!token) {
       setIsGenerating(false);
-    }, 1200);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `err-${Date.now()}`,
+          role: "assistant",
+          content: "Sign in via the header Session dialog to send messages to the live ROXY AI backend.",
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          isError: true,
+        },
+      ]);
+      return;
+    }
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    try {
+      const res = await fetch(`${API_BASE}/chat/send`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          message: text,
+          model: selectedModel,
+          session_id: activeSessionId,
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`ROXY chat service returned HTTP ${res.status}.`);
+      }
+
+      const data = (await res.json()) as { reply?: string; content?: string; session_id?: string };
+      if (data.session_id) setActiveSessionId(data.session_id);
+      const replyText = data.reply || data.content || "Received empty response from server.";
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          content: replyText,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        },
+      ]);
+    } catch (err: unknown) {
+      const aborted = err instanceof Error && err.name === "AbortError";
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `err-${Date.now()}`,
+          role: "assistant",
+          content: aborted
+            ? "Generation stopped."
+            : err instanceof Error
+              ? err.message
+              : "Unable to reach ROXY chat backend.",
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          isError: true,
+        },
+      ]);
+    } finally {
+      abortControllerRef.current = null;
+      setIsGenerating(false);
+    }
   };
 
   const handleStop = () => {
+    abortControllerRef.current?.abort();
     setIsGenerating(false);
   };
 
@@ -128,168 +248,223 @@ export default function ChatPage() {
     textareaRef.current?.focus();
   };
 
-  const previousConversations = [
-    { title: "Raast PISP Mode settlement setup", date: "Today" },
-    { title: "Q3 financial forecast & invoices", date: "Yesterday" },
-    { title: "Weekly cron schedule for report emails", date: "3 days ago" },
-    { title: "Logo concepts & marketing variations", date: "Last week" }
-  ].filter(c => c.title.toLowerCase().includes(searchQuery.toLowerCase()));
+  const filteredSessions = sessions.filter((c) =>
+    (c.title || "Untitled conversation").toLowerCase().includes(searchQuery.toLowerCase()),
+  );
 
   return (
-    <div className="flex-1 flex h-[calc(100vh-4rem)] overflow-hidden bg-[#f8faf9]">
-      {/* Collapsible Left Sidebar */}
+    <div className="flex-1 flex min-h-[calc(100dvh-4rem)] relative bg-[var(--background)] text-[var(--foreground)]">
+      {/* Collapsible Responsive Sidebar Drawer */}
       {sidebarOpen ? (
-        <aside className="w-64 border-r border-slate-200 bg-white/70 backdrop-blur-sm flex flex-col transition-all duration-300">
-          <div className="p-3 border-b border-slate-100 flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">Conversations</span>
+        <aside
+          aria-label="Conversation history sidebar"
+          className="fixed md:static inset-y-16 left-0 z-40 w-64 shrink-0 border-r border-[var(--surface-border)] bg-[var(--surface)] flex flex-col shadow-xl md:shadow-none"
+        >
+          <div className="p-3 border-b border-[var(--surface-border)] flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
+              Conversations
+            </span>
             <button
+              type="button"
               onClick={() => setSidebarOpen(false)}
-              className="text-xs text-slate-400 hover:text-slate-700 p-1 rounded hover:bg-slate-100 transition-colors"
+              className="text-xs text-[var(--muted-text)] hover:text-[var(--foreground)] px-2 py-1 rounded hover:bg-[var(--surface-muted)] transition-colors cursor-pointer"
               title="Close Sidebar"
             >
               ✕ Close
             </button>
           </div>
 
-          {/* Search bar */}
-          <div className="p-3 border-b border-slate-100">
-            <div className="relative">
-              <span className="absolute left-2.5 top-2 text-xs text-slate-400">🔍</span>
-              <input
-                type="text"
-                placeholder="Search history..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0d9488]"
-              />
-            </div>
+          <div className="p-3 border-b border-[var(--surface-border)]">
+            <input
+              type="search"
+              placeholder="Search history..."
+              aria-label="Search conversations"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-3 py-1.5 bg-[var(--surface-muted)] border border-[var(--surface-border)] rounded-lg text-xs text-[var(--foreground)] placeholder-[var(--muted-text)] focus:outline-none focus:border-[#0f766e]"
+            />
           </div>
 
-          {/* Conversation history list */}
           <div className="flex-1 overflow-y-auto p-2 space-y-1">
             <button
+              type="button"
               onClick={() => {
-                setMessages([
-                  {
-                    id: Date.now().toString(),
-                    role: "assistant",
-                    content: "Ready when you are. How can I assist you with your project today?",
-                    timestamp: "Just now"
-                  }
-                ]);
+                setActiveSessionId(null);
+                setMessages([]);
                 setGreetingBanner(null);
               }}
-              className="w-full text-left px-3 py-2 text-xs font-semibold text-[#0d9488] bg-teal-50 hover:bg-teal-100 rounded-lg transition-colors flex items-center gap-2 mb-2"
+              className="w-full text-left px-3 py-2 text-xs font-semibold text-[#0f766e] dark:text-[#2dd4bf] bg-[var(--accent-teal-subtle)] rounded-lg transition-colors flex items-center gap-2 mb-2 cursor-pointer"
             >
               <span>+</span>
               <span>New Conversation</span>
             </button>
 
-            {previousConversations.map((conv, i) => (
-              <div
-                key={i}
-                className="px-3 py-2 rounded-lg text-xs text-slate-700 hover:bg-slate-100 cursor-pointer transition-colors group flex items-center justify-between"
-              >
-                <div className="truncate flex-1">
-                  <p className="font-medium truncate">{conv.title}</p>
-                  <p className="text-[10px] text-slate-400">{conv.date}</p>
-                </div>
-              </div>
-            ))}
+            {filteredSessions.length === 0 ? (
+              <p className="px-3 py-4 text-[11px] text-[var(--muted-text)] leading-relaxed">
+                No saved conversations loaded yet.
+              </p>
+            ) : (
+              filteredSessions.map((conv) => (
+                <button
+                  type="button"
+                  key={conv.id}
+                  onClick={() => setActiveSessionId(conv.id)}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors truncate ${
+                    activeSessionId === conv.id
+                      ? "bg-[var(--accent-teal-subtle)] text-[var(--accent-teal)] font-semibold"
+                      : "text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+                  }`}
+                >
+                  <p className="font-medium truncate">{conv.title || "Untitled conversation"}</p>
+                  {conv.updated_at && (
+                    <p className="text-[10px] text-[var(--muted-text)]">{conv.updated_at}</p>
+                  )}
+                </button>
+              ))
+            )}
           </div>
 
-          {/* Sidebar footer */}
-          <div className="p-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span className="text-[11px]">Personal AI Engine</span>
-            <Link href="/usage" className="hover:text-[#0d9488] transition-colors text-[11px] font-medium">
+          <div className="p-3 border-t border-[var(--surface-border)] flex items-center justify-between text-xs text-[var(--muted-text)]">
+            <span className="text-[11px]">ROXY Companion</span>
+            <Link href="/usage" className="text-[var(--accent-teal)] font-medium text-[11px] hover:underline">
               View Stats →
             </Link>
           </div>
         </aside>
       ) : (
         <button
+          type="button"
           onClick={() => setSidebarOpen(true)}
-          className="fixed left-3 top-20 z-40 bg-white border border-slate-200 shadow-md p-2 rounded-lg text-xs text-slate-700 hover:bg-slate-50 hover:text-[#0d9488] transition-all flex items-center gap-1"
+          className="fixed left-3 top-20 z-30 bg-[var(--surface)] border border-[var(--surface-border)] shadow-md px-2.5 py-2 rounded-lg text-xs text-[var(--foreground)] hover:border-[#0f766e] transition-all flex items-center gap-1.5 cursor-pointer"
           title="Open Sidebar"
+          aria-label="Open conversations sidebar"
         >
           <span>📂</span>
-          <span className="hidden sm:inline">Open Sidebar</span>
+          <span className="hidden sm:inline">History</span>
         </button>
       )}
 
       {/* Main Chat Area */}
-      <main className="flex-1 flex flex-col overflow-hidden">
-        {/* Warm Greeting Banner if detected */}
+      <div className="flex-1 flex flex-col min-w-0">
         {greetingBanner && (
-          <div className="bg-teal-50 border-b border-teal-100 px-6 py-3 flex items-center justify-between animate-in fade-in slide-in-from-top-2">
-            <div className="flex items-center gap-2.5">
-              <span className="text-base">☀️</span>
-              <span className="text-xs font-medium text-[#0d9488]">{greetingBanner}</span>
-            </div>
+          <div className="bg-[var(--accent-teal-subtle)] border-b border-[var(--surface-border)] px-4 sm:px-6 py-3 flex items-center justify-between">
+            <span className="text-xs font-medium text-[var(--accent-teal)]">{greetingBanner}</span>
             <button
+              type="button"
               onClick={() => setGreetingBanner(null)}
-              className="text-xs text-teal-600 hover:text-teal-800 p-1"
+              aria-label="Dismiss greeting"
+              className="text-xs text-[var(--accent-teal)] p-1"
             >
               ✕
             </button>
           </div>
         )}
 
-        {/* Messages Scroll Area */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 space-y-4">
+        {statusNotice && (
+          <div role="status" className="bg-[var(--surface-muted)] border-b border-[var(--surface-border)] px-4 sm:px-6 py-2.5 flex items-center justify-between text-xs text-[var(--foreground)]">
+            <span>{statusNotice}</span>
+            <button type="button" onClick={() => setStatusNotice(null)} aria-label="Dismiss notice" className="p-1">
+              ✕
+            </button>
+          </div>
+        )}
+
+        {/* Messages or Empty Hero State */}
+        <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
           <div className="max-w-3xl mx-auto space-y-4">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-              >
-                {msg.role === "assistant" && (
-                  <div className="w-8 h-8 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-sm flex-shrink-0">
-                    ☀️
-                  </div>
-                )}
-                <div
-                  className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed ${
-                    msg.role === "user"
-                      ? "bg-[#1e292b] text-white rounded-br-sm shadow-sm"
-                      : "bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-sm"
-                  }`}
-                >
-                  <p className="whitespace-pre-wrap">{msg.content}</p>
-                  <span className={`block text-[10px] mt-1.5 text-right ${msg.role === "user" ? "text-slate-400" : "text-slate-400"}`}>
-                    {msg.timestamp}
-                  </span>
+            {messages.length === 0 ? (
+              <div className="py-10 sm:py-16 text-center space-y-6">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-teal-subtle)] text-[var(--accent-teal)] text-xs font-semibold">
+                  Next-Gen Personal AI Workbench
+                </div>
+                <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)]">
+                  What would you like to accomplish?
+                </h1>
+                <p className="text-xs sm:text-sm text-[var(--muted-text)] max-w-xl mx-auto leading-relaxed">
+                  Launch a live chat, open the dedicated Code Studio IDE, search your Knowledge Vault, or manage financial and scheduled automations.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-2xl mx-auto pt-2">
+                  <Link
+                    href="/coding"
+                    className="p-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] hover:border-[#0f766e] transition-colors"
+                  >
+                    <div className="text-xs font-bold text-[var(--accent-teal)] uppercase">Code &amp; Architecture</div>
+                    <p className="text-xs text-[var(--muted-text)] mt-1">Open standalone Code Studio IDE &amp; sandbox runner</p>
+                  </Link>
+                  <Link
+                    href="/research"
+                    className="p-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] hover:border-[#0f766e] transition-colors"
+                  >
+                    <div className="text-xs font-bold text-[var(--accent-teal)] uppercase">Deep Research</div>
+                    <p className="text-xs text-[var(--muted-text)] mt-1">Synthesize cited reports from live web sources</p>
+                  </Link>
+                  <Link
+                    href="/workspace-hub"
+                    className="p-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] hover:border-[#0f766e] transition-colors"
+                  >
+                    <div className="text-xs font-bold text-[var(--accent-teal)] uppercase">Workspace Hub</div>
+                    <p className="text-xs text-[var(--muted-text)] mt-1">Manage projects, agent task queues, and files</p>
+                  </Link>
+                  <Link
+                    href="/memory"
+                    className="p-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] hover:border-[#0f766e] transition-colors"
+                  >
+                    <div className="text-xs font-bold text-[var(--accent-teal)] uppercase">Memory Studio</div>
+                    <p className="text-xs text-[var(--muted-text)] mt-1">Inspect semantic memories and curator policies</p>
+                  </Link>
                 </div>
               </div>
-            ))}
+            ) : (
+              messages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  {msg.role === "assistant" && (
+                    <div className="w-8 h-8 rounded-full bg-[var(--accent-teal-subtle)] border border-[var(--surface-border)] flex items-center justify-center text-xs font-bold text-[var(--accent-teal)] shrink-0">
+                      R
+                    </div>
+                  )}
+                  <div
+                    className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed ${
+                      msg.role === "user"
+                        ? "bg-[#0f766e] text-white rounded-br-sm shadow-sm"
+                        : msg.isError
+                          ? "bg-amber-500/10 border border-amber-500/40 text-[var(--foreground)] rounded-bl-sm"
+                          : "bg-[var(--surface)] border border-[var(--surface-border)] text-[var(--foreground)] rounded-bl-sm shadow-sm"
+                    }`}
+                  >
+                    <p className="whitespace-pre-wrap">{msg.content}</p>
+                    <span className={`block text-[10px] mt-1.5 text-right ${msg.role === "user" ? "text-teal-100" : "text-[var(--muted-text)]"}`}>
+                      {msg.timestamp}
+                    </span>
+                  </div>
+                </div>
+              ))
+            )}
 
-            {/* Thinking / Tool Execution State */}
             {isGenerating && (
               <div className="flex gap-3 items-center">
-                <div className="w-8 h-8 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-sm animate-pulse">
-                  ☀️
+                <div className="w-8 h-8 rounded-full bg-[var(--accent-teal-subtle)] border border-[var(--surface-border)] flex items-center justify-center text-xs font-bold text-[var(--accent-teal)] animate-pulse">
+                  R
                 </div>
-                <div className="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex items-center gap-3">
-                  <div className="flex gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#0d9488] animate-bounce" style={{ animationDelay: "0ms" }} />
-                    <span className="w-2 h-2 rounded-full bg-[#0d9488] animate-bounce" style={{ animationDelay: "150ms" }} />
-                    <span className="w-2 h-2 rounded-full bg-[#0d9488] animate-bounce" style={{ animationDelay: "300ms" }} />
-                  </div>
-                  <span className="text-xs text-slate-500 font-medium">Thinking & synthesizing...</span>
-                  <div className="flex items-center gap-1.5 ml-2">
-                    <button
-                      onClick={handleStop}
-                      className="px-2 py-1 text-[11px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded border border-rose-200 transition-colors"
-                    >
-                      ■ Stop
-                    </button>
-                    <button
-                      onClick={handleReplyNow}
-                      className="px-2 py-1 text-[11px] font-semibold text-[#0d9488] bg-teal-50 hover:bg-teal-100 rounded border border-teal-200 transition-colors"
-                    >
-                      Reply now
-                    </button>
-                  </div>
+                <div className="bg-[var(--surface)] border border-[var(--surface-border)] rounded-2xl p-3 shadow-sm flex items-center gap-3">
+                  <span className="text-xs text-[var(--muted-text)] font-medium">Awaiting response...</span>
+                  <button
+                    type="button"
+                    onClick={handleStop}
+                    className="px-2 py-1 text-[11px] font-semibold text-rose-600 bg-rose-500/10 rounded border border-rose-500/30"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReplyNow}
+                    className="px-2 py-1 text-[11px] font-semibold text-[var(--accent-teal)] bg-[var(--accent-teal-subtle)] rounded"
+                  >
+                    Focus input
+                  </button>
                 </div>
               </div>
             )}
@@ -297,17 +472,19 @@ export default function ChatPage() {
           </div>
         </div>
 
-        {/* Input Bar Section */}
-        <div className="border-t border-slate-200 bg-white/80 backdrop-blur-md p-4">
+        {/* Composer */}
+        <div className="border-t border-[var(--surface-border)] bg-[var(--nav-bg)] backdrop-blur-md p-3 sm:p-4">
           <div className="max-w-3xl mx-auto space-y-2">
-            {/* Quick Actions / Model Selector */}
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-xs text-[var(--muted-text)]">
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-slate-700">Model:</span>
+                <label htmlFor="nx-chat-model" className="font-semibold text-[var(--foreground)]">
+                  Model:
+                </label>
                 <select
+                  id="nx-chat-model"
                   value={selectedModel}
                   onChange={(e) => setSelectedModel(e.target.value)}
-                  className="bg-slate-50 border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#0d9488]"
+                  className="bg-[var(--surface)] border border-[var(--surface-border)] rounded-md px-2 py-1 text-xs text-[var(--foreground)] focus:outline-none focus:border-[#0f766e]"
                 >
                   <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
                   <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
@@ -315,32 +492,31 @@ export default function ChatPage() {
                   <option value="qwen-2.5-72b">Qwen 2.5 72B</option>
                 </select>
               </div>
-              <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400">
+              <div className="hidden sm:flex items-center gap-1.5 text-[11px]">
                 <span>Enter to send</span>
                 <span>·</span>
                 <span>Shift+Enter new line</span>
               </div>
             </div>
 
-            {/* Input Box */}
-            <div className="relative flex items-center bg-white border border-slate-200 rounded-xl shadow-sm focus-within:border-[#0d9488] focus-within:ring-1 focus-within:ring-[#0d9488] transition-all">
-              {/* Plus Menu Button */}
+            <div className="relative flex items-center bg-[var(--surface)] border border-[var(--surface-border)] rounded-xl shadow-sm focus-within:border-[#0f766e] focus-within:ring-1 focus-within:ring-[#0f766e]">
               <div className="relative pl-2">
                 <button
                   type="button"
                   onClick={() => setPlusMenuOpen(!plusMenuOpen)}
-                  className="w-8 h-8 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center text-lg transition-colors"
-                  title="Attach tools or files"
+                  className="w-8 h-8 rounded-lg text-[var(--muted-text)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] flex items-center justify-center text-lg transition-colors cursor-pointer"
+                  title="Quick Studio Links"
+                  aria-label="Open tool shortcuts"
                 >
                   +
                 </button>
 
                 {plusMenuOpen && (
-                  <div className="absolute bottom-11 left-0 w-52 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50">
+                  <div className="absolute bottom-11 left-0 w-52 bg-[var(--surface)] rounded-xl shadow-xl border border-[var(--surface-border)] p-2 z-50">
                     <Link
                       href="/image-studio"
                       onClick={() => setPlusMenuOpen(false)}
-                      className="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 rounded-lg flex items-center gap-2"
+                      className="w-full text-left px-3 py-2 text-xs text-[var(--foreground)] hover:bg-[var(--surface-muted)] rounded-lg flex items-center gap-2"
                     >
                       <span>🎨</span>
                       <span>Generate Image</span>
@@ -348,7 +524,7 @@ export default function ChatPage() {
                     <Link
                       href="/knowledge-vault"
                       onClick={() => setPlusMenuOpen(false)}
-                      className="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 rounded-lg flex items-center gap-2"
+                      className="w-full text-left px-3 py-2 text-xs text-[var(--foreground)] hover:bg-[var(--surface-muted)] rounded-lg flex items-center gap-2"
                     >
                       <span>📁</span>
                       <span>Upload Document</span>
@@ -356,68 +532,65 @@ export default function ChatPage() {
                     <Link
                       href="/scheduled-jobs"
                       onClick={() => setPlusMenuOpen(false)}
-                      className="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 rounded-lg flex items-center gap-2"
+                      className="w-full text-left px-3 py-2 text-xs text-[var(--foreground)] hover:bg-[var(--surface-muted)] rounded-lg flex items-center gap-2"
                     >
                       <span>⏰</span>
-                      <span>Schedule Cron Job</span>
+                      <span>Scheduled Jobs</span>
                     </Link>
                     <Link
                       href="/finance"
                       onClick={() => setPlusMenuOpen(false)}
-                      className="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 rounded-lg flex items-center gap-2"
+                      className="w-full text-left px-3 py-2 text-xs text-[var(--foreground)] hover:bg-[var(--surface-muted)] rounded-lg flex items-center gap-2"
                     >
                       <span>💳</span>
-                      <span>Check Raast / Plaid</span>
+                      <span>Finance Hub</span>
                     </Link>
                   </div>
                 )}
               </div>
 
-              {/* Textarea */}
               <textarea
                 ref={textareaRef}
                 rows={1}
-                placeholder="Think or ask anything in any language..."
+                aria-label="Message ROXY"
+                placeholder="Ask ROXY anything..."
                 value={inputPrompt}
                 onChange={(e) => setInputPrompt(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
-                    handleSend();
+                    void handleSend();
                   }
                 }}
-                className="flex-1 py-3 px-3 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none resize-none bg-transparent"
+                className="flex-1 py-3 px-3 text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted-text)] focus:outline-none resize-none bg-transparent min-w-0"
               />
 
-              {/* Mic & Send Buttons */}
-              <div className="flex items-center gap-1.5 pr-2.5">
+              <div className="flex items-center gap-1.5 pr-2">
                 <button
                   type="button"
                   onClick={toggleVoiceInput}
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors text-sm ${
+                  aria-label="Dictate message"
+                  className={`min-w-[36px] min-h-[36px] rounded-lg flex items-center justify-center transition-all cursor-pointer ${
                     isListening
-                      ? "bg-rose-50 text-rose-600 animate-pulse border border-rose-200"
-                      : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                      ? "bg-rose-500 text-white animate-pulse"
+                      : "text-[var(--muted-text)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
                   }`}
-                  title={isListening ? "Listening... (Click to stop)" : "Speak your prompt"}
                 >
                   🎙️
                 </button>
-
                 <button
                   type="button"
-                  onClick={handleSend}
+                  onClick={() => void handleSend()}
                   disabled={!inputPrompt.trim() || isGenerating}
-                  className="w-8 h-8 rounded-full bg-[#0d9488] hover:bg-[#0f766e] disabled:opacity-40 disabled:hover:bg-[#0d9488] text-white flex items-center justify-center text-sm shadow-sm transition-all"
-                  title="Send message"
+                  className="bg-[#0f766e] hover:bg-[#0d9488] text-white font-semibold px-3.5 py-2 rounded-lg text-xs transition-colors disabled:opacity-40 cursor-pointer"
                 >
-                  ↑
+                  Send
                 </button>
               </div>
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

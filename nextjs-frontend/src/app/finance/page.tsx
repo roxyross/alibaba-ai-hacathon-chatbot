@@ -55,9 +55,10 @@ export default function FinancePage() {
       if (sumRes.ok) {
         const sumData = await sumRes.json();
         if (Array.isArray(sumData.accounts)) {
+          type RawAccount = { account_id?: string; connection_id?: string; institution?: string; name?: string; provider?: string; mask?: string; balance_usd?: number; balance_pkr?: number; balance?: number };
           setAccounts(
-            sumData.accounts.map((a: any) => ({
-              id: a.account_id || a.connection_id,
+            (sumData.accounts as RawAccount[]).map((a) => ({
+              id: a.account_id || a.connection_id || "",
               institution: a.institution || a.name || "Operating Account",
               type: a.provider === "raast" || a.institution?.includes("Raast") ? "Raast PISP Account" : "Plaid Checking",
               holder: a.name || a.institution || "Primary Holding",
@@ -78,8 +79,9 @@ export default function FinancePage() {
       if (alRes.ok) {
         const alData = await alRes.json();
         if (Array.isArray(alData.alerts)) {
+          type RawAlert = { id: string; name: string; alert_type: string; threshold_amount?: number; enabled?: boolean; status?: string };
           setAlerts(
-            alData.alerts.map((al: any) => ({
+            (alData.alerts as RawAlert[]).map((al) => ({
               id: al.id,
               title: al.name,
               condition: `${al.alert_type} threshold: $${al.threshold_amount || 0}`,
@@ -94,8 +96,9 @@ export default function FinancePage() {
       if (txRes.ok) {
         const txData = await txRes.json();
         if (Array.isArray(txData.transactions)) {
+          type RawTx = { id: string; date?: string; description: string; reason?: string; amount_usd?: number; amount?: number; amount_pkr?: number; channel?: string; is_pinned?: boolean };
           setTransactions(
-            txData.transactions.map((t: any) => ({
+            (txData.transactions as RawTx[]).map((t) => ({
               id: t.id,
               date: t.date || "Recent",
               description: t.description,
@@ -120,7 +123,10 @@ export default function FinancePage() {
   }, [periodFilter]);
 
   useEffect(() => {
-    fetchFinance();
+    const t = window.setTimeout(() => {
+      void fetchFinance();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [fetchFinance]);
 
   const handleConnectPlaid = async () => {
@@ -360,7 +366,7 @@ export default function FinancePage() {
             <span className="text-3xl block">🏦</span>
             <h4 className="text-sm font-bold text-slate-800">No bank accounts connected</h4>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              Link your institution via Plaid Open Banking or connect Pakistan's Raast PISP network.
+              Link your institution via Plaid Open Banking or connect Pakistan&apos;s Raast PISP network.
             </p>
             <div className="pt-2 flex justify-center gap-3">
               <button

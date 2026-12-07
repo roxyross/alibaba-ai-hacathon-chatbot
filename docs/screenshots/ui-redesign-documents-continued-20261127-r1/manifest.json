@@ -1,0 +1,95 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; DocumentUpload UI changes included",
+    "route":  "Documents",
+    "command":  "npx playwright test tests/e2e/documents_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/documents-continuation-20261127-r1",
+    "result":  "8 passed",
+    "backend":  "document-list/upload APIs mocked; upload retry and success are test fixtures",
+    "screenshot_count":  12,
+    "viewports":  [
+                      "1920x1080",
+                      "1440x900",
+                      "1024x768",
+                      "768x1024",
+                      "390x844",
+                      "360x800"
+                  ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "images":  [
+                   {
+                       "file":  "documents-desktop-1440-upload-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "sha256":  "23BC6B0B168D6E588303E3FB4CC69BA8B7F16E68D221C0BFE430DB2C00EAD6CB"
+                   },
+                   {
+                       "file":  "documents-desktop-1440-upload-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "sha256":  "5FDA0BBF8B37746A094EAEFEDFC03F76B8E4DF0C40A19DD65CA469B19DD7462C"
+                   },
+                   {
+                       "file":  "documents-desktop-1920-upload-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "sha256":  "52100A195F704223AC1287493A7B4D7053D86124E70A2035EEC2AD4216AF4735"
+                   },
+                   {
+                       "file":  "documents-desktop-1920-upload-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "sha256":  "69E270768AD65501FA00F4D2FF442BE73B88498568C39EEA2EB28450529EF162"
+                   },
+                   {
+                       "file":  "documents-laptop-1024-upload-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "sha256":  "A2DF5DD8ECBE9B8150FE82404452A8026A9C6B8C73A2C96F07C41D2C9C6BFD14"
+                   },
+                   {
+                       "file":  "documents-laptop-1024-upload-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "sha256":  "2A956FBDDB52865BD11308D21ED91238F121AF1DDF42D0D9D81D11742AD1B6A8"
+                   },
+                   {
+                       "file":  "documents-mobile-360-upload-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "sha256":  "06AC3D83175E4459AC0735D7760A14916428194B4B76AD1D4D6693DC166F51F6"
+                   },
+                   {
+                       "file":  "documents-mobile-360-upload-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "sha256":  "EE55D88039F718565DC84532A93EE240E04FD22DBB904A4185A8B9048D807954"
+                   },
+                   {
+                       "file":  "documents-mobile-390-upload-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "sha256":  "DA412B495368DAD855875DBA0C98C77619F217698202BD6CCDC6F584BABE1F34"
+                   },
+                   {
+                       "file":  "documents-mobile-390-upload-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "sha256":  "78C6D387805A921008513981AEF1B1BA589D0F8815637D0DD1C75E0314212DE0"
+                   },
+                   {
+                       "file":  "documents-tablet-768-upload-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "sha256":  "38523A728E3947981D665CD622E5A6402295DF71E7E2838CC2AB59070DA989F7"
+                   },
+                   {
+                       "file":  "documents-tablet-768-upload-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "sha256":  "89F1253876E1198347B7F25C7D55DD88D05620BAB6FB54CBCAEE5721C141F49A"
+                   }
+               ]
+}

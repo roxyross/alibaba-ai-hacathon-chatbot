@@ -15,7 +15,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* If the empty-state content is taller than the available chat pane, keep
+     its start edge reachable instead of centering it above the scroll area. */
+  justify-content: safe center;
   flex: 1;
   padding: 2rem 1.25rem;
   overflow-y: auto;
@@ -451,6 +453,33 @@
   flex: 1.1;
 }
 
+.chat-window__container--split .chat-input__capsule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  padding: 0.5rem 0.7rem;
+}
+
+.chat-window__container--split .chat-input__left {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.chat-window__container--split .chat-input__textarea {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+.chat-window__container--split .chat-input__right {
+  grid-column: 2;
+  grid-row: 2;
+}
+
 .chat-window__workspace-pane {
   flex: 0.9;
   min-width: 380px;
@@ -577,5 +606,29 @@
 
   .chat-window__workspace-pane {
     height: 55%;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-window__context-bar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .chat-window__context-pill {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .chat-window__context-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .chat-window__context-actions button {
+    min-height: 40px;
   }
 }

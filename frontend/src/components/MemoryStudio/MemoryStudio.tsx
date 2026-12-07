@@ -153,6 +153,20 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    document.getElementById('memory-content')?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsModalOpen(false);
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      previousFocus?.focus();
+    };
+  }, [isModalOpen]);
+
   const showToast = useCallback((type: 'success' | 'error', message: string) => {
     setToast({ type, message });
     setTimeout(() => setToast(null), 4000);
@@ -520,7 +534,7 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
             </button>
           )}
           <h1 className="memory-studio__title">
-            <Brain size={26} color="#a855f7" />
+            <Brain size={26} />
             <span>Semantic Memory & Curator Studio</span>
           </h1>
           <p className="memory-studio__desc">
@@ -574,9 +588,32 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
       )}
 
       {/* Tabs */}
-      <nav className="memory-studio__tabs" aria-label="Memory Studio Sections">
+      <nav
+        className="memory-studio__tabs"
+        role="tablist"
+        aria-label="Memory Studio Sections"
+        onKeyDown={(event) => {
+          const tabIds = ['memory-tab-vault', 'memory-tab-curator', 'memory-tab-privacy'];
+          const currentIndex = tabIds.indexOf(document.activeElement?.id ?? '');
+          let nextIndex = currentIndex;
+          if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabIds.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabIds.length) % tabIds.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabIds.length - 1;
+          else return;
+          event.preventDefault();
+          const nextTab = document.getElementById(tabIds[nextIndex]);
+          nextTab?.focus();
+          nextTab?.click();
+        }}
+      >
         <button
           type="button"
+          id="memory-tab-vault"
+          role="tab"
+          aria-selected={activeTab === 'vault'}
+          tabIndex={activeTab === 'vault' ? 0 : -1}
+          aria-controls="memory-panel-vault"
           className={`memory-studio__tab-btn ${activeTab === 'vault' ? 'memory-studio__tab-btn--active' : ''}`}
           onClick={() => setActiveTab('vault')}
         >
@@ -585,6 +622,11 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
         </button>
         <button
           type="button"
+          id="memory-tab-curator"
+          role="tab"
+          aria-selected={activeTab === 'curator'}
+          tabIndex={activeTab === 'curator' ? 0 : -1}
+          aria-controls="memory-panel-curator"
           className={`memory-studio__tab-btn ${activeTab === 'curator' ? 'memory-studio__tab-btn--active' : ''}`}
           onClick={() => setActiveTab('curator')}
         >
@@ -593,6 +635,11 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
         </button>
         <button
           type="button"
+          id="memory-tab-privacy"
+          role="tab"
+          aria-selected={activeTab === 'privacy'}
+          tabIndex={activeTab === 'privacy' ? 0 : -1}
+          aria-controls="memory-panel-privacy"
           className={`memory-studio__tab-btn ${activeTab === 'privacy' ? 'memory-studio__tab-btn--active' : ''}`}
           onClick={() => setActiveTab('privacy')}
         >
@@ -618,7 +665,7 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
 
       {/* TAB 1: MEMORY VAULT */}
       {activeTab === 'vault' && (
-        <main>
+        <main id="memory-panel-vault" role="tabpanel" aria-labelledby="memory-tab-vault" tabIndex={0}>
           {/* Controls Bar */}
           <div className="memory-studio__vault-controls">
             <div className="memory-studio__search-bar">
@@ -925,7 +972,7 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
 
       {/* TAB 2: CURATOR AUDIT & POLICY */}
       {activeTab === 'curator' && (
-        <section className="memory-studio__curator-wrap">
+        <section className="memory-studio__curator-wrap" id="memory-panel-curator" role="tabpanel" aria-labelledby="memory-tab-curator" tabIndex={0}>
           {/* Curator Agent Hero */}
           <div className="memory-studio__curator-hero">
             <div className="memory-studio__curator-hero-info">
@@ -1069,7 +1116,7 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
 
       {/* TAB 3: PRIVACY & DATA EXPORT */}
       {activeTab === 'privacy' && (
-        <section className="memory-studio__privacy-wrap">
+        <section className="memory-studio__privacy-wrap" id="memory-panel-privacy" role="tabpanel" aria-labelledby="memory-tab-privacy" tabIndex={0}>
           {/* GDPR Portability */}
           <div className="memory-studio__privacy-card">
             <h3 className="memory-studio__section-title">
@@ -1129,9 +1176,9 @@ export const MemoryStudio: React.FC<MemoryStudioProps> = ({
       {/* Modal: Add or Edit Memory */}
       {isModalOpen && (
         <div className="memory-studio__modal-overlay">
-          <div className="memory-studio__modal">
+          <div className="memory-studio__modal" role="dialog" aria-modal="true" aria-labelledby="memory-modal-title">
             <div className="memory-studio__modal-header">
-              <h3 className="memory-studio__modal-title">
+              <h3 className="memory-studio__modal-title" id="memory-modal-title">
                 {editingMemoryId ? 'Edit Semantic Memory' : 'Store New Memory'}
               </h3>
               <button

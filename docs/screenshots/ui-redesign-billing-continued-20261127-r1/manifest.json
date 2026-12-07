@@ -1,0 +1,201 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/billing_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/billing-continuation-20261127-r1",
+    "result":  "12 passed",
+    "api_fixtures":  "Billing subscription/payment-method/invoice API mocked; no checkout/provider/charge",
+    "images":  [
+                   {
+                       "file":  "billing-desktop-1440-empty-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "756C930706A1B644B03E4AFFFA41750ABF1A984C7DBF6375B5274C8EFD9D7996"
+                   },
+                   {
+                       "file":  "billing-desktop-1440-empty-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "33C8A5B2C07EEEC2FDCDF749F5701308CC702B0EF2B2398E92D51A02EF448115"
+                   },
+                   {
+                       "file":  "billing-desktop-1440-populated-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "297B2AA6F0412142FF68E16127E8E2AA535544DAABF0FEDCB5915C374455DDAF"
+                   },
+                   {
+                       "file":  "billing-desktop-1440-populated-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "315933B34A403E1995B603E805DACC8ABD5734C08C78AD789E3563C8B1CDFF1B"
+                   },
+                   {
+                       "file":  "billing-desktop-1920-empty-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "2C078D671D034AB76614C03131AD93CCE4D0FE7CBBB4DCA9DDD4D380497051E1"
+                   },
+                   {
+                       "file":  "billing-desktop-1920-empty-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "01CEE3BD762D67E8C413B74107AA0C895DC4B40A760204C53F050C02C806B228"
+                   },
+                   {
+                       "file":  "billing-desktop-1920-populated-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "87FFE3C24D4244E5CA5F5E9620D56F9F2E7120F18C55825302F1C006342C0FC4"
+                   },
+                   {
+                       "file":  "billing-desktop-1920-populated-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "5CB3BB0E229FD4CE396792297E20C1CE6C27969F76127AC59FB2AB22944B90F6"
+                   },
+                   {
+                       "file":  "billing-laptop-1024-empty-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "AA9065295508128EE1F9EBD1157A3DE0B6A9BD1E655803D5A6FB37D9D7CED063"
+                   },
+                   {
+                       "file":  "billing-laptop-1024-empty-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "DFF22B9E3F7FF655BB41BB4ED7ED6EE4B2424363760FE05CA9340A16F2C97399"
+                   },
+                   {
+                       "file":  "billing-laptop-1024-populated-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E8E844D6AB16974F3BEA8ABEDC2F859BB014DBEBAFF326E7FDB8805A96A0A622"
+                   },
+                   {
+                       "file":  "billing-laptop-1024-populated-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "DA7861678F3E1D24E9780FC732F9027C1C73119F00A0F5C538312AF67ED22AD9"
+                   },
+                   {
+                       "file":  "billing-mobile-360-empty-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E048E2F62B11DAD2F9295D3DF5314A2DDD194504173A8C16AB743E006641713B"
+                   },
+                   {
+                       "file":  "billing-mobile-360-empty-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "C7543CDC83F6BA1F832CE057DF8325438ACC3F558EBE885EB8ADEEC07AE323AF"
+                   },
+                   {
+                       "file":  "billing-mobile-360-populated-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "1697ADEDAD3786E6271E226A914652C58D361735228FB849E81E79C26C9645EC"
+                   },
+                   {
+                       "file":  "billing-mobile-360-populated-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "C75658EDA44AFB97EB6B03353C91F6F7237B69172675239FB01EFDFA1C071F4F"
+                   },
+                   {
+                       "file":  "billing-mobile-390-empty-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "B778E11146D55B0BCD7FB7803D7A9E1FF26BC9A44E784125FB61E72DFB573331"
+                   },
+                   {
+                       "file":  "billing-mobile-390-empty-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "307C2DB56DD4895FA90B364407A0E2016FFF2A282EF84805685A5EDA5C31165A"
+                   },
+                   {
+                       "file":  "billing-mobile-390-populated-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E7D3C1EAD002724CA4ECF7181CFA798BA819E5B03C0B404BF7DD4DF249BADBDB"
+                   },
+                   {
+                       "file":  "billing-mobile-390-populated-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D553037068348D324871672EE5F4753CE2B460213A37A2BDF29C3FE9BFA835C2"
+                   },
+                   {
+                       "file":  "billing-tablet-768-empty-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "AF50A95BD985A4F82594FDA5568F174E920EA8E0C69330A03FF82297F1375E89"
+                   },
+                   {
+                       "file":  "billing-tablet-768-empty-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "811EBDB7F1D9B6A194C01CC878D728DB1117EDDA4BE18333EFE3A5C161621AD1"
+                   },
+                   {
+                       "file":  "billing-tablet-768-populated-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D32A3B630863D8911D1E2199A2E3EBD7FEBA59AEDB888CD0D28DBF0C9A17F165"
+                   },
+                   {
+                       "file":  "billing-tablet-768-populated-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Billing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "DA59C7F09D3B8F0A7BBBAA7B61DE347CFA84E0211E0F5DEF3DC3442166D9F6CC"
+                   }
+               ]
+}

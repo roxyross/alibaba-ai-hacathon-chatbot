@@ -1,0 +1,88 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Browser Studio",
+    "command":  "npx playwright test tests/e2e/browser_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/browser-studio-continuation-20261127-r2",
+    "result":  "8 passed",
+    "browser":  "Playwright Chromium with API fixtures; browser provider/runtime was not called",
+    "inspected":  [
+                      "desktop-1440 light/dark",
+                      "mobile-390 flow failure/success"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "browser-flow-retryable-error-mobile.png",
+                            "sha256":  "2206C03624796CA766480835D3706DB52D1843673C0201DEDCD260F420CCD1B0",
+                            "bytes":  49048
+                        },
+                        {
+                            "file":  "browser-flow-success-mobile.png",
+                            "sha256":  "731714B31BEA507C2FF433FE453A838E098668660C3043943A2D172CC042DD50",
+                            "bytes":  49157
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1440-dark.png",
+                            "sha256":  "8A127E5955C35A1961300CE09F3B9D99E5EC8EC83EFE5E035D55DC9601359F2C",
+                            "bytes":  97888
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1440-light.png",
+                            "sha256":  "A89D82AF489A44891E7AD5127DFE4FD184147563A32801177D3C741D50FF6981",
+                            "bytes":  100913
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1920-dark.png",
+                            "sha256":  "C11824B578AB8FA652D633DE9202A0F0A54E4A29BFEF92EDB3F9EC92D4212EFF",
+                            "bytes":  106828
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1920-light.png",
+                            "sha256":  "573DAEDF08B898A4B06431B3A73368B5AECCEBE21C26DB627E7B0BD1FB845B28",
+                            "bytes":  110170
+                        },
+                        {
+                            "file":  "browser-studio-laptop-1024-dark.png",
+                            "sha256":  "EB73E3C1A47AE59ED373AD8DE3C6F69729594E3D629531DB492B0095DA962200",
+                            "bytes":  91470
+                        },
+                        {
+                            "file":  "browser-studio-laptop-1024-light.png",
+                            "sha256":  "BCF2FEE8FB83E26871B6C13CBE775188FFF98E9C1C8EF3166876AF5E180E44F0",
+                            "bytes":  92615
+                        },
+                        {
+                            "file":  "browser-studio-mobile-360-dark.png",
+                            "sha256":  "AEB8C4332C0825736D162B2975D7AC9C07E1BE19155A3F8818921B8CDAD89B67",
+                            "bytes":  42530
+                        },
+                        {
+                            "file":  "browser-studio-mobile-360-light.png",
+                            "sha256":  "2F382961A91E79914A330C9F09E095EEE0E3F76E94BC63425B34EE47C86FF9EA",
+                            "bytes":  48602
+                        },
+                        {
+                            "file":  "browser-studio-mobile-390-dark.png",
+                            "sha256":  "FE95B68FAEF32C50199677A1ACEE55AD425958506F0739640FA98BDCD7A757CA",
+                            "bytes":  45564
+                        },
+                        {
+                            "file":  "browser-studio-mobile-390-light.png",
+                            "sha256":  "7D0D21C3778E314F4BD0FA2E437EAD8CBA8E2920FB0EC2715D4C6CF97CC8ED6A",
+                            "bytes":  51016
+                        },
+                        {
+                            "file":  "browser-studio-tablet-768-dark.png",
+                            "sha256":  "AF8CE051D897A46FC12E4C9228B18E1614459C39B4B73173FFC6C318DFB678C1",
+                            "bytes":  53891
+                        },
+                        {
+                            "file":  "browser-studio-tablet-768-light.png",
+                            "sha256":  "0394E1546198CDC2103D37BD67BFA4E7B8205F9EBBF595AEB9639334832C6B69",
+                            "bytes":  90476
+                        },
+                        {
+                            "file":  "browser-task-details-dialog-1440.png",
+                            "sha256":  "68E027F496DA5B92DBFBD4F514EABD214B48B6935D6D6887C667718A313D64EC",
+                            "bytes":  124744
+                        }
+                    ]
+}

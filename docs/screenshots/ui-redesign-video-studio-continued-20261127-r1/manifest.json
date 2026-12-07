@@ -1,0 +1,130 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/video_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/video-studio-library-errors-20261127-r2",
+    "result":  "8 passed",
+    "api_fixtures":  "Library and video asset records mocked; no live media provider/backend request",
+    "inspected":  "Mobile light unavailable/empty recovery; mobile/dark and desktop representative route states; populated timeline fixture",
+    "images":  [
+                   {
+                       "file":  "video-library-clip-on-timeline-desktop.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E94357FF7F3EB06844E94E4C0B2F8767B5BA6500CCD262189267374ED306B440"
+                   },
+                   {
+                       "file":  "video-library-empty-mobile.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "58441892F7BFCA07390555B0A91045BEDBC03999CA121A4BFF52E8DDEFA820A0"
+                   },
+                   {
+                       "file":  "video-library-unavailable-mobile.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "1CEEE4F8CBFAAB078E0E3A680E8FBF27566252C8C3176636F073D6A14BD77F17"
+                   },
+                   {
+                       "file":  "video-studio-desktop-1440-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "5A2C169359C3196734C361943B26239E2A99B8D6537E8F45B4CB369F84C2B9F3"
+                   },
+                   {
+                       "file":  "video-studio-desktop-1440-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "6DFD2D130ABAD6CDE43FD44263E269709FD9747E4162092E7432035D41BBECAF"
+                   },
+                   {
+                       "file":  "video-studio-desktop-1920-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "5941C92F27CAB563683086CBA9FD627A36E5AE048B918BE18AF8F0720F88C80B"
+                   },
+                   {
+                       "file":  "video-studio-desktop-1920-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F27A92FCD6D08DEA4650B6A46871D1172978284A8C6E056BAA67FEC2FD4482D8"
+                   },
+                   {
+                       "file":  "video-studio-laptop-1024-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "66400D654155B0C2701858CD1B7B52007AEBF14DE0CC77B137E262830377BAB3"
+                   },
+                   {
+                       "file":  "video-studio-laptop-1024-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "412C6E1678A0CD5FE27B19D5DFB83F67A53141AFFC35DD2050367188D67E4D29"
+                   },
+                   {
+                       "file":  "video-studio-mobile-360-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "38F059E4BE29E13B1AD22C8CEF5474DD884EF98E58D00405706E57D8C3951BDE"
+                   },
+                   {
+                       "file":  "video-studio-mobile-360-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "46E66D2A816E3960C1AB862F9A9530059468D02479EEFD7F3621E3ADBAF5CF2D"
+                   },
+                   {
+                       "file":  "video-studio-mobile-390-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "9E2A05E4A7F4EE9B286C679B3EE24F7EA53DEF7098E909F44F292D5F07DC4688"
+                   },
+                   {
+                       "file":  "video-studio-mobile-390-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "387D6C6CDFE05DD2AC9FE797A1D78F40BA42EA231153435918BA4D18781FCAC8"
+                   },
+                   {
+                       "file":  "video-studio-tablet-768-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "63C6AB7CB5530859E6F8A687E07B58BA1A7C5FA03B51C21A7883650DF182694F"
+                   },
+                   {
+                       "file":  "video-studio-tablet-768-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Video Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0BC852E0E282F1953049D8910B81E709A4CF08087357DED11AB133AC0DAAE8B6"
+                   }
+               ]
+}

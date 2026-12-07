@@ -1,0 +1,202 @@
+﻿{
+    "generated_at":  "2026-10-20",
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "branch":  "design/roxy-ui-ux-redesign",
+    "test_command":  "npx playwright test tests/e2e/calculator_redesign.spec.ts tests/e2e/viewports.spec.ts tests/e2e/sidebar_scroll.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/roxy-ui-batch-final-20261020",
+    "suite_result":  "44 passed",
+    "backend":  "API responses mocked in the Calculator E2E; live backend not verified",
+    "evidence":  [
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  1920,
+                                          "name":  "desktop-1920",
+                                          "height":  1080
+                                      },
+                         "theme":  "dark",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-desktop-1920-dark.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  1920,
+                                          "name":  "desktop-1920",
+                                          "height":  1080
+                                      },
+                         "theme":  "light",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-desktop-1920-light.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  360,
+                                          "name":  "mobile-360",
+                                          "height":  800
+                                      },
+                         "theme":  "dark",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-mobile-360-dark.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  360,
+                                          "name":  "mobile-360",
+                                          "height":  800
+                                      },
+                         "theme":  "light",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-mobile-360-light.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  1440,
+                                          "name":  "desktop-1440",
+                                          "height":  900
+                                      },
+                         "theme":  "dark",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-desktop-1440-dark.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  1440,
+                                          "name":  "desktop-1440",
+                                          "height":  900
+                                      },
+                         "theme":  "light",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-desktop-1440-light.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  375,
+                                          "name":  "mobile-375",
+                                          "height":  812
+                                      },
+                         "theme":  "dark",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-mobile-375-dark.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  375,
+                                          "name":  "mobile-375",
+                                          "height":  812
+                                      },
+                         "theme":  "light",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-mobile-375-light.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  1024,
+                                          "name":  "laptop-1024",
+                                          "height":  768
+                                      },
+                         "theme":  "dark",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-laptop-1024-dark.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  1024,
+                                          "name":  "laptop-1024",
+                                          "height":  768
+                                      },
+                         "theme":  "light",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-laptop-1024-light.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  768,
+                                          "name":  "tablet-768",
+                                          "height":  1024
+                                      },
+                         "theme":  "dark",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-tablet-768-dark.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  768,
+                                          "name":  "tablet-768",
+                                          "height":  1024
+                                      },
+                         "theme":  "light",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-tablet-768-light.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  390,
+                                          "name":  "mobile-390",
+                                          "height":  844
+                                      },
+                         "theme":  "dark",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-mobile-390-dark.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  390,
+                                          "name":  "mobile-390",
+                                          "height":  844
+                                      },
+                         "theme":  "light",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-mobile-390-light.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  320,
+                                          "name":  "mobile-320",
+                                          "height":  568
+                                      },
+                         "theme":  "dark",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-mobile-320-dark.png"
+                     },
+                     {
+                         "route":  "/ (Calculator SPA view)",
+                         "viewport":  {
+                                          "width":  320,
+                                          "name":  "mobile-320",
+                                          "height":  568
+                                      },
+                         "theme":  "light",
+                         "browser":  "Playwright Chromium desktop-standard",
+                         "result":  "PASS",
+                         "screenshot":  "calculator-mobile-320-light.png"
+                     }
+                 ]
+}

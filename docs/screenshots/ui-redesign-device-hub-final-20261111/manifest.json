@@ -1,0 +1,200 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "tested_worktree":  "dirty; pre-existing user changes preserved plus scoped Device Hub UI/test changes",
+    "run_date":  "2026-11-11",
+    "command":  "npx playwright test tests/e2e/device_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/device-hub-redesign-final3-20261111",
+    "result":  "8 passed",
+    "api_behavior":  "Auth, device list, device state and unavailable enrollment-token endpoint were mocked. No real device, daemon, OS API, credentials, or physical action was used.",
+    "coverage":  "Empty/loading states, sparse device without telemetry, no fabricated sample workstation/token/metrics, device-dependent disabled controls, six viewport sizes, light/dark theme, mobile tab row bounds/access, no horizontal page overflow, and browser-computed CTA/telemetry contrast \u003e=4.5:1.",
+    "screenshots":  [
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry-dark.png",
+                            "sha256":  "545454CAF790A0AC9BCE90CFECFF360D5F700A58B5986D2BD8A16AF324ADE8B8",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Mock registered offline device without telemetry; missing values shown as unavailable",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry.png",
+                            "sha256":  "3A3C732B24E76DA5AF5748B66AC0E0547793B8A7BA3A24E81318D1B848D0C843",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Mock registered offline device without telemetry; missing values shown as unavailable",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-dark-empty.png",
+                            "sha256":  "2671306D0BDDF6888D46F13FFB5EA8A5356324A7539686F592C7D41328A0DB0A",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light-empty.png",
+                            "sha256":  "EB4B901E10C2F352985C64355799E562CF35E164536831B827DAC2EC593A7EFE",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light.png",
+                            "sha256":  "31B5DBED03D411CEFA632106C6CFAFD820B0B9B8C2528581C0764DE7D069416B",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet overview, captured at initial scroll position",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-dark-empty.png",
+                            "sha256":  "9CAC0816C8F92B863BABDE95C3633C6987D353B67DA512F4861DED925462A533",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light-empty.png",
+                            "sha256":  "619A28040D6F0DBECB9A67C001C16B5106338B93B72DE7188703614E6DD1687F",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light.png",
+                            "sha256":  "148000DEE324ACC0FDB6BD6E97310A723C471418A32F5C3CC7EF2B0631B4B5D3",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet overview, captured at initial scroll position",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-dark-empty.png",
+                            "sha256":  "AA76DE2E1E8002289769EC0D6502ECD10A569875A2A1115A63DF788E710BF737",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light-empty.png",
+                            "sha256":  "BAFB184C4C2D4A1DAE067007980E35F70F1654413BEA8016D7E35F64D7C62F58",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light.png",
+                            "sha256":  "B57E6491E205BCD040ED115B9625DF85D949261A57F4281565875BFB19A26CDE",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet overview, captured at initial scroll position",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-dark-empty.png",
+                            "sha256":  "F9B2BC86311E632416D65ABF9D410D6E557598C289EEAE3BFEAEEFD3D073A62E",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light-empty.png",
+                            "sha256":  "4F181DD3970C04C4695887D27425BD87A50FA16D7BBB0C00C7D9A869BD924EB6",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light.png",
+                            "sha256":  "87834D844F65AE105A9DBEDD616EFF2F9100DB52B759B17E4FEEE8BB93F21D5C",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet overview, captured at initial scroll position",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-dark-empty.png",
+                            "sha256":  "8041881E7FF586B80C9284B9F3F8A6D6DB2C3A7E47BA03103B8BD80FA60772AE",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light-empty.png",
+                            "sha256":  "2EA6BD582800067C89481F13069688C9546095558F4414198A15133AAF75345A",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light.png",
+                            "sha256":  "764B5EC641D68E82B6468F1E85830F976F926A71E545C296361E74A2103216D5",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet overview, captured at initial scroll position",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-enrollment-without-issued-token.png",
+                            "sha256":  "851422B8BF6F1C19998DFC9F4B64EFDFC19E9C0D84492A78C79DFAE999E318E8",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Enrollment dialog when mocked token issuance fails; no sample token shown",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-dark-empty.png",
+                            "sha256":  "4467FF05F597DC3BD432BD2D939B725B71DCCAA76964F7B4EEEA35DC9B01C9BD",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light-empty.png",
+                            "sha256":  "665254E6E08D3B201AA04DBE58160AF5CF0E3B778C96145D54E0F860C16828E6",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet empty state after scrolling to enrollment actions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light.png",
+                            "sha256":  "73EB59B469A79250C29769ABE955CDAB83C18E95C7C9191C4316122CCAAB12FE",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Fleet overview, captured at initial scroll position",
+                            "result":  "PASS"
+                        }
+                    ]
+}

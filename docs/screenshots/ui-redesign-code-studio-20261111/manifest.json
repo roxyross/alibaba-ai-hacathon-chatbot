@@ -1,0 +1,145 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "tested_worktree":  "dirty; UI files changed and exact source snapshot is represented only by these preserved working-tree files",
+    "run_date":  "2026-11-11",
+    "command":  "npx playwright test tests/e2e/code_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/code-studio-redesign-final-20261111",
+    "result":  "6 passed",
+    "api_behavior":  "Mocked workspace tree, file content, git status, sessions, models, auth and related API responses; no code execution, file mutation, Git operation, or AI provider call was performed",
+    "screenshots":  [
+                        {
+                            "file":  "code-studio-desktop-1440-dark.png",
+                            "sha256":  "EA3D2259C8610449FA8E89D383747CB3A8FD1F9BC3B8B0C30091B75469CB659C",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark (root theme attribute set as shared shell does; standalone IDE has no theme toggle)",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1440-light.png",
+                            "sha256":  "13C5EB1301793268FC3D3ADC748166CDDEAF34DE369FD1C949D35D267C6A1E17",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1920-dark.png",
+                            "sha256":  "5F62234DCE9C84B1CA727C6AF1409492071E1A2E6A07BC9581EA004E9490529F",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark (root theme attribute set as shared shell does; standalone IDE has no theme toggle)",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1920-light.png",
+                            "sha256":  "9C4F00C75E954C2BC56119A39FAF0A89998DFCEA010F0486989E311650326685",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-laptop-1024-dark.png",
+                            "sha256":  "EC44C25F27A5C723D897AF23773EE29490CBC47836E39369AB9DF22CEA910046",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark (root theme attribute set as shared shell does; standalone IDE has no theme toggle)",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-laptop-1024-light.png",
+                            "sha256":  "643D1ED5BE3FEDF89ED1B4E25B979FEE04896262E3DD0BE9FAF88400DD65A586",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-mobile-360-agent.png",
+                            "sha256":  "2C2145F7218276FACC1BF9F35F96F08397C597CBCA4819E47FD3DAA82B64AE74",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Agent panel open via mobile navigation",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-mobile-360-dark.png",
+                            "sha256":  "1E28C8D0BF56A2A735564472DD2C7F7E965841D9D179C2A8E503F7F83D91E109",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark (root theme attribute set as shared shell does; standalone IDE has no theme toggle)",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-mobile-360-light.png",
+                            "sha256":  "33DABA6B31D992A0BE7A64055DCCA7F1F869D838CF8B2BABA83B08F4231D8327",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-agent.png",
+                            "sha256":  "D9B91A1022EC8B4BDA546291CFE6942AAA664C40E0BD46A5CEF312487A57F23B",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Agent panel open via mobile navigation",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-dark.png",
+                            "sha256":  "375E44E7FDBB80F6261DE664C140A820118EF36E92744063DA63DA2032C84429",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark (root theme attribute set as shared shell does; standalone IDE has no theme toggle)",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-light.png",
+                            "sha256":  "837CC95684CF0567BE34D8F51DA30324CA06CAF4DBC65E8B6D606AFBDCF8E439",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-agent.png",
+                            "sha256":  "DEBA6ED1DB2CB6C687DCE5EBF15A3015F15C5606B49566AA0D26A3F16C302BAE",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Agent panel open via mobile navigation",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-dark.png",
+                            "sha256":  "F5536ABC680DEF7BA2640D7CAE918F65EC8B5904F6A93593B04A5181F61AB278",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark (root theme attribute set as shared shell does; standalone IDE has no theme toggle)",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-light.png",
+                            "sha256":  "43A04C9048D82E307E2B765417706EFFF714C8A6DBC17D39A7D48EB0D5AA62AD",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "/code-studio",
+                            "state":  "Editor workspace",
+                            "result":  "PASS"
+                        }
+                    ]
+}

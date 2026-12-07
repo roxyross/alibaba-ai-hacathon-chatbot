@@ -1,0 +1,130 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/image_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/image-studio-continuation-20261127-r7",
+    "result":  "9 passed",
+    "api_fixtures":  "Image API responses and returned reference image were intercepted fixtures; no live provider/backend request",
+    "inspected":  "Mobile light gallery/error and upload states; tablet dark gallery/error; mocked populated upload state",
+    "images":  [
+                   {
+                       "file":  "image-studio-desktop-1440-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0F9DF7AB86DD76BBEC9B9990B0094722A32D794DF8B62CE3BE225E70F659C791"
+                   },
+                   {
+                       "file":  "image-studio-desktop-1440-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "00C9B2B52DF12AFB6D1D591A09EC777BD708BA59D1065D457089434D1A2DFDFC"
+                   },
+                   {
+                       "file":  "image-studio-desktop-1920-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "FC91597B3DE52C14802C04778FE873B69849E74ABF0DBCAE522D7D5C89739CC2"
+                   },
+                   {
+                       "file":  "image-studio-desktop-1920-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "3F17A2C7784F00BB7DAC5C48FD96F9627E45961FA5FB3E43CE1ACA0C4264D717"
+                   },
+                   {
+                       "file":  "image-studio-laptop-1024-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "ACAC4659211DFA4B329EF93A3F548A71925D7B9D1D7B7ABC8B83EB9B95BEA377"
+                   },
+                   {
+                       "file":  "image-studio-laptop-1024-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "6D230B3348CDD348565FBE260275E30ADCA86484AEBFDCCA4CAEEAAE25CD117C"
+                   },
+                   {
+                       "file":  "image-studio-mobile-360-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "5E4EE7ECE2846876C512E3ADD4B9725663E6AF5E6D96D1A19A23C5093D30374E"
+                   },
+                   {
+                       "file":  "image-studio-mobile-360-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "9B757DB26539E375ED5573421BF9C8945B7E0906495B326B668F6E808CCE59AB"
+                   },
+                   {
+                       "file":  "image-studio-mobile-390-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "39BE93D0B5F0617B356CE35FCE45DDE30F417A367BA9504D3E516389C94424E7"
+                   },
+                   {
+                       "file":  "image-studio-mobile-390-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "335124526290644655274A9A920F1B8A32BE1A1228F22CD0266D935DB83D35B0"
+                   },
+                   {
+                       "file":  "image-studio-tablet-768-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "63EBAE67AB5ED8D0628BA248EE347DD675069D139D4D026C4597DBB552BC3613"
+                   },
+                   {
+                       "file":  "image-studio-tablet-768-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "1BC2F476F60622C9EB0FD88BA36FBE24A41DEB5FB2353656986CAF52284021DF"
+                   },
+                   {
+                       "file":  "image-studio-upload-failure-mobile.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "148D1EE1244A7213801B6CDCD59842D5B5C17E92A2B3BC3F8C29382F3075DE56"
+                   },
+                   {
+                       "file":  "image-studio-upload-success-mobile.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "CB65289C0CB62A47C7915BAEEBE277A311D9836692B9E30E7123343F72AF92E4"
+                   },
+                   {
+                       "file":  "image-studio-uploads-unavailable-mobile.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Image Studio",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "86AC3932D21C71980EA977B44EA992F0EAF95FBC374B2356EB20CAF747323D54"
+                   }
+               ]
+}

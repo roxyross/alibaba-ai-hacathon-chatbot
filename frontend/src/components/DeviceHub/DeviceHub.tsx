@@ -17,6 +17,8 @@ import {
   Globe,
   Check,
   X,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { DeviceFleetPanel } from './DeviceFleetPanel';
 import { ApplicationsPanel } from './ApplicationsPanel';
@@ -192,17 +194,49 @@ interface DeviceHubProps {
   accessToken: string | null;
   onBack: () => void;
   onSendToChat?: (text: string) => void;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
 }
 
 export const DeviceHub: React.FC<DeviceHubProps> = ({
   accessToken,
   onBack,
   onSendToChat,
+  theme,
+  onToggleTheme,
 }) => {
+  const [localTheme, setLocalTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark') {
+      return 'dark';
+    }
+    return 'light';
+  });
+  const effectiveTheme = theme ?? localTheme;
+
+  const handleToggleTheme = useCallback(() => {
+    if (onToggleTheme) {
+      onToggleTheme();
+      return;
+    }
+    const current = typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'
+      ? 'dark'
+      : localTheme;
+    const next = current === 'dark' ? 'light' : 'dark';
+    setLocalTheme(next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('roxy-theme', next);
+      } catch {
+        // Optional theme persistence
+      }
+    }
+  }, [onToggleTheme, localTheme]);
   // Navigation & Active Device State
   const [activeTab, setActiveTab] = useState<DeviceTab>('devices');
   const [devices, setDevices] = useState<DeviceInfo[]>([]);
   const [selectedDevice, setSelectedDevice] = useState<DeviceInfo | null>(null);
+  const [deviceLoadError, setDeviceLoadError] = useState<string | null>(null);
 
   // Data States
   const [apps, setApps] = useState<DiscoveredAppItem[]>([]);
@@ -214,7 +248,7 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
   const [latestScreen, setLatestScreen] = useState<ScreenCaptureData | null>(null);
 
   // Loading & Action States
-  const [loadingDevices, setLoadingDevices] = useState(false);
+  const [loadingDevices, setLoadingDevices] = useState(true);
   const [loadingApps, setLoadingApps] = useState(false);
   const [scanningApps, setScanningApps] = useState(false);
   const [actingAppId, setActingAppId] = useState<string | null>(null);
@@ -251,53 +285,30 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
   // 1. Fetch Fleet Devices
   const fetchDevices = useCallback(async () => {
     setLoadingDevices(true);
+    setDeviceLoadError(null);
     try {
       // 1. Try listing registered devices
-      let fetchedDevices: DeviceInfo[] = [];
+      let fetchedDevices: DeviceInfo[];
       const res = await fetch(`${API_BASE}/devices`, { headers: authHeaders });
-      if (res.ok) {
-        fetchedDevices = await res.json();
+      if (!res.ok) {
+        const errorBody = await res.json().catch(() => ({ detail: '' }));
+        throw new Error(errorBody.detail || `HTTP ${res.status}`);
       }
+      fetchedDevices = await res.json();
 
       // 2. Fetch or initialize the local host device
       const hostRes = await fetch(`${API_BASE}/devices/current`, { headers: authHeaders });
       let currentHost: DeviceInfo | null = null;
       if (hostRes.ok) {
         currentHost = await hostRes.json();
+      } else if (hostRes.status !== 404) {
+        const errorBody = await hostRes.json().catch(() => ({ detail: '' }));
+        throw new Error(errorBody.detail || `HTTP ${hostRes.status}`);
       }
 
       // Merge ensuring currentHost is included
       if (currentHost && !fetchedDevices.some((d) => d.id === currentHost!.id)) {
         fetchedDevices = [currentHost, ...fetchedDevices];
-      }
-
-      // Ensure at least one fallback demo device if list is completely empty
-      if (fetchedDevices.length === 0) {
-        const fallbackDev: DeviceInfo = {
-          id: 'dev_local_primary',
-          user_id: 'user_default',
-          device_name: 'Primary Workstation',
-          device_type: 'desktop',
-          os_platform: 'windows',
-          os_version: '11.0.26100',
-          architecture: 'x86_64',
-          hostname: 'ROXY-WORKSTATION',
-          ip_address: '192.168.1.45',
-          status: 'online',
-          is_current_host: true,
-          capabilities: ['app_discovery', 'process_control', 'screen_capture', 'input_simulation'],
-          telemetry: {
-            cpu_percent: 14,
-            memory_percent: 41,
-            disk_free_gb: 128.4,
-            active_window: 'Visual Studio Code',
-            hostname: 'ROXY-WORKSTATION',
-            os_platform: 'windows',
-            timestamp: new Date().toISOString(),
-          },
-          last_heartbeat_at: new Date().toISOString(),
-        };
-        fetchedDevices = [fallbackDev];
       }
 
       setDevices(fetchedDevices);
@@ -307,10 +318,12 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
         if (prev && fetchedDevices.some((d) => d.id === prev.id)) {
           return fetchedDevices.find((d) => d.id === prev.id)!;
         }
-        return fetchedDevices.find((d) => d.is_current_host) || fetchedDevices[0];
+        return fetchedDevices.find((d) => d.is_current_host) || fetchedDevices[0] || null;
       });
     } catch (err: any) {
-      showNotification('error', `Failed to load devices: ${err.message}`);
+      const message = err instanceof Error ? err.message : 'Unknown device service error';
+      setDeviceLoadError(message);
+      showNotification('error', `Failed to load devices: ${message}`);
     } finally {
       setLoadingDevices(false);
     }
@@ -792,10 +805,11 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
             type="button"
             className="device-hub__back-btn"
             onClick={onBack}
-            aria-label="Back to Chat"
-            title="Back to Chat"
+            aria-label="Back to Roxy"
+            title="Back to Roxy"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={16} />
+            <span className="device-hub__back-label">Back to Roxy</span>
           </button>
           <div className="device-hub__title-wrap">
             <h1 className="device-hub__title">
@@ -838,6 +852,16 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
             <span>Refresh All</span>
           </button>
 
+          <button
+            type="button"
+            className="device-hub__action-btn device-hub__theme-btn"
+            onClick={handleToggleTheme}
+            aria-label="Toggle theme"
+            title={effectiveTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {effectiveTheme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+
           {onSendToChat && (
             <button
               type="button"
@@ -860,7 +884,11 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
 
       {/* Notification Toast */}
       {notification && (
-        <div className={`device-hub__toast device-hub__toast--${notification.type}`}>
+        <div
+          className={`device-hub__toast device-hub__toast--${notification.type}`}
+          role={notification.type === 'error' ? 'alert' : 'status'}
+          aria-live={notification.type === 'error' ? 'assertive' : 'polite'}
+        >
           {notification.type === 'success' && <CheckCircle2 size={16} />}
           {notification.type === 'error' && <XCircle size={16} />}
           {notification.type === 'info' && <AlertCircle size={16} />}
@@ -874,7 +902,7 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
           <Monitor size={15} style={{ color: '#38bdf8' }} />
           <span className="device-hub__live-status-label">Active Window:</span>
           <span className="device-hub__live-status-val">
-            {liveState?.active_window || selectedDevice?.telemetry?.active_window || 'ROXY Desktop Studio'}
+            {liveState?.active_window || selectedDevice?.telemetry?.active_window || 'Unavailable'}
           </span>
         </div>
 
@@ -887,13 +915,15 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
             <span className="device-hub__status-tag device-hub__status-tag--success">
               Ready ({liveState.connected_mobile_devices.device_count} device{liveState.connected_mobile_devices.device_count === 1 ? '' : 's'})
             </span>
-          ) : (
+          ) : liveState ? (
             <span
               className="device-hub__status-tag device-hub__status-tag--warning"
               title={liveState?.connected_mobile_devices?.recommendations?.[0] || 'Run winget install Google.PlatformTools'}
             >
               ADB Not Installed
             </span>
+          ) : (
+            <span className="device-hub__status-tag device-hub__status-tag--info">Status unavailable</span>
           )}
         </div>
 
@@ -906,7 +936,7 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
             const waWeb = liveState?.browser_profiles?.whatsapp?.web;
             const waDesktop = liveState?.browser_profiles?.whatsapp?.desktop;
             const isReady = waWeb?.is_ready || waDesktop?.is_ready;
-            const stateStr = waWeb?.state || waDesktop?.state || 'UNCONFIGURED';
+            const stateStr = waWeb?.state || waDesktop?.state || (liveState ? 'UNCONFIGURED' : 'Unavailable');
             return (
               <span className={`device-hub__status-tag ${isReady ? 'device-hub__status-tag--success' : 'device-hub__status-tag--info'}`}>
                 {isReady ? 'Authenticated' : stateStr}
@@ -1054,6 +1084,7 @@ export const DeviceHub: React.FC<DeviceHubProps> = ({
             onCreateEnrollmentToken={handleCreateEnrollmentToken}
             onPingDevice={handlePingDevice}
             loading={loadingDevices}
+            loadError={deviceLoadError}
           />
         )}
 

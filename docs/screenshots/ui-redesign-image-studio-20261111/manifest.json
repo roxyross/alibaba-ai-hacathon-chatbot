@@ -1,0 +1,119 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "tested_worktree":  "dirty; preserved existing work plus scoped Image Studio and prior Device Hub UI/test changes",
+    "run_date":  "2026-11-11",
+    "command":  "npx playwright test tests/e2e/image_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/image-studio-final-verified-20261111",
+    "result":  "6 passed",
+    "api_behavior":  "Auth, gallery, uploads, model discovery, prompt enhancement, and generation endpoints mocked. Gallery and AI actions intentionally fail in tests; no live model/provider or paid request used.",
+    "coverage":  "Six required viewport sizes and both themes; gallery empty/error/retry presentation, favorites/uploads empty states, prompt enhancement and generation error feedback, creative controls popup, selected style semantics, mobile control bounds and touch targets, page overflow, Generate CTA contrast \u003e=4.5:1.",
+    "screenshots":  [
+                        {
+                            "file":  "image-studio-mobile-360-dark.png",
+                            "sha256":  "DD1F96322C3C92878E642DED4F08FEF1F7646A7D86210A869E8DDEE893CE3C66",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-mobile-360-light.png",
+                            "sha256":  "F9C68A565DD08E66405BC00BB8C7FC5B70E67577EE93D2830F1A39F2E27E5FEA",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-laptop-1024-dark.png",
+                            "sha256":  "4DBC5D8C097CD3A85BF43AA89336FEF7A1F78A2547761CB3F85C631F4B10B8E9",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-laptop-1024-light.png",
+                            "sha256":  "F012FC2FC7305EDC04A6A40208817AA755A5511AF5C5CF495A1730520079EA70",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-desktop-1920-dark.png",
+                            "sha256":  "385648FEC85DE88AF5B59DCAE95460232F2D293B04690D344686BE117E01818E",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-desktop-1920-light.png",
+                            "sha256":  "0CEA59F36D0049FB565196FD552E022330751B061D4281C12C527ABBCAAFDF55",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-desktop-1440-dark.png",
+                            "sha256":  "4FD1256FBC1396AD3B5A813FDEE361BC74377630B3C2044AFE72B654EA3CC63B",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-desktop-1440-light.png",
+                            "sha256":  "A3F0BA4D8010E61867A82B88BCF7A0B4C03F81603E327AC234DC58996D69DD14",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-mobile-390-dark.png",
+                            "sha256":  "A120F295F57DA2D4A9963F02E3035C1432773A7AE0711B20917A165C33DCB849",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-mobile-390-light.png",
+                            "sha256":  "C659463095B210576735BABA54172B9B34677C60AAA1E44DB2131353DC0682A4",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-tablet-768-dark.png",
+                            "sha256":  "AAF2C9C72CE4B1A5871C92D0F4DF57B614C59345DDE00AA00DDA06E5B80AD56B",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "image-studio-tablet-768-light.png",
+                            "sha256":  "F62744BB5864971EF53845C77D8DF7A3FEBAB148798A6239F810BBA50B88B502",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "SPA Image Studio",
+                            "state":  "Empty gallery and mocked image-service failure; dark screenshots also include mocked generation failure feedback",
+                            "result":  "PASS"
+                        }
+                    ]
+}

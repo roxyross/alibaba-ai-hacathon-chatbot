@@ -52,7 +52,8 @@ export default function PaymentMethodsPage() {
           });
         }
 
-        saved.forEach((s: any) => {
+        type RawSavedCard = { id: string; brand?: string; last4?: string; exp_month?: number; exp_year?: number; provider?: string };
+        (saved as RawSavedCard[]).forEach((s) => {
           items.push({
             id: s.id,
             brand: (s.brand || "Card").toUpperCase(),
@@ -72,7 +73,10 @@ export default function PaymentMethodsPage() {
   }, []);
 
   useEffect(() => {
-    fetchCards();
+    const t = window.setTimeout(() => {
+      void fetchCards();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [fetchCards]);
 
   const handleAddCard = async (e: React.FormEvent) => {
@@ -124,8 +128,8 @@ export default function PaymentMethodsPage() {
         const errData = await res.json().catch(() => ({}));
         setErrorMessage(errData.detail || "Payment card verification failed.");
       }
-    } catch (err: any) {
-      setErrorMessage(err.message || "Failed to save card. Check network connection.");
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : "Failed to save card. Check network connection.");
     } finally {
       setIsSaving(false);
     }

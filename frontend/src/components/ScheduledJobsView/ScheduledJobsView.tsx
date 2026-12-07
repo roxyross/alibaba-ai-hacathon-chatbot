@@ -43,11 +43,13 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
   const [selectedModel, setSelectedModel] = useState('Google Gemini 2.0 Flash');
   const [selectedTimezone, setSelectedTimezone] = useState('Asia/Karachi (PKT, UTC+5)');
   const fileUploadRef = useRef<HTMLInputElement>(null);
+  const plusMenuRef = useRef<HTMLDivElement>(null);
+  const plusButtonRef = useRef<HTMLButtonElement>(null);
 
   const [chatMessages, setChatMessages] = useState<Array<{ sender: 'user' | 'assistant'; text: string }>>([
     {
       sender: 'assistant',
-      text: 'Scheduled agent active. You can type or speak tasks like "Run daily portfolio recap at 9am" or "Monitor competitor pricing every Monday".',
+      text: 'New tasks currently repeat daily at 8:00 AM in the timezone you choose under Tools & Actions. Enter the instructions the agent should follow when the task runs.',
     },
   ]);
 
@@ -61,6 +63,8 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
   const [historyModalJob, setHistoryModalJob] = useState<ScheduledJobItem | null>(null);
   const [executions, setExecutions] = useState<JobExecutionItem[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+  const historyTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const fetchJobs = async () => {
     setIsLoading(true);
@@ -87,6 +91,8 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
             last_status: j.last_status,
           }))
         );
+      } else {
+        setFetchError('The scheduled jobs service returned an unexpected response.');
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Network error loading scheduled jobs';
@@ -99,6 +105,57 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
   useEffect(() => {
     void fetchJobs();
   }, [accessToken]);
+
+  useEffect(() => {
+    if (!showPlusMenu) return;
+    const handleKeydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setShowPlusMenu(false);
+        plusButtonRef.current?.focus();
+      }
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!plusMenuRef.current?.contains(event.target as Node)) setShowPlusMenu(false);
+    };
+    document.addEventListener('keydown', handleKeydown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeydown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [showPlusMenu]);
+
+  useEffect(() => {
+    if (!historyModalJob) return;
+    const dialog = document.querySelector<HTMLElement>('[data-scheduled-history-dialog="true"]');
+    const focusable = () => Array.from(dialog?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    ) ?? []).filter((element) => element.offsetParent !== null);
+    focusable()[0]?.focus();
+    const handleDialogKeydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setHistoryModalJob(null);
+        window.requestAnimationFrame(() => historyTriggerRef.current?.focus());
+      } else if (event.key === 'Tab') {
+        const elements = focusable();
+        if (elements.length === 0) return;
+        if (event.shiftKey && document.activeElement === elements[0]) {
+          event.preventDefault();
+          elements[elements.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === elements[elements.length - 1]) {
+          event.preventDefault();
+          elements[0].focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', handleDialogKeydown);
+    return () => {
+      document.removeEventListener('keydown', handleDialogKeydown);
+      if (historyTriggerRef.current?.isConnected) historyTriggerRef.current.focus();
+    };
+  }, [historyModalJob]);
 
   const handleSend = async () => {
     if (!promptText.trim()) return;
@@ -293,24 +350,20 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
     setHistoryModalJob(job);
     setLoadingHistory(true);
     setExecutions([]);
+    setHistoryError(null);
     try {
       const headers: Record<string, string> = {};
       if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
       const res = await fetch(`${API_BASE}/jobs/${job.id}/history`, { headers });
       if (res.ok) {
         const data = await res.json();
-        setExecutions(data.executions || []);
+        if (Array.isArray(data.executions)) setExecutions(data.executions);
+        else setHistoryError('The execution history service returned an unexpected response.');
       } else {
-        setActionNotice({
-          type: 'error',
-          text: 'Failed to retrieve execution logs from server.',
-        });
+        setHistoryError('Failed to retrieve execution logs from server.');
       }
     } catch {
-      setActionNotice({
-        type: 'error',
-        text: 'Network error retrieving history.',
-      });
+      setHistoryError('Network error retrieving history.');
     } finally {
       setLoadingHistory(false);
     }
@@ -359,7 +412,7 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
           </button>
           <h1 className="sched-view__title">Scheduled Automation</h1>
         </div>
-        <span className="sched-view__status-pill">Engine Active</span>
+        <span className="sched-view__status-pill">Recurring jobs</span>
       </header>
 
       <div className="sched-view__body">
@@ -370,13 +423,14 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
 
         {/* Global Notice Toast */}
         {actionNotice && (
-          <div className={`sched-notice sched-notice--${actionNotice.type}`}>
+          <div className={`sched-notice sched-notice--${actionNotice.type}`} role={actionNotice.type === 'error' ? 'alert' : 'status'}>
             <span>{actionNotice.type === 'success' ? '⚡' : '⚠️'}</span>
             <span className="sched-notice__text">{actionNotice.text}</span>
             <button
               type="button"
               className="sched-notice__close"
               onClick={() => setActionNotice(null)}
+              aria-label="Dismiss notification"
             >
               ×
             </button>
@@ -385,7 +439,7 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
 
         {/* Error Banner with Retry Button */}
         {fetchError && (
-          <div className="sched-error-banner">
+          <div className="sched-error-banner" role="alert">
             <div className="sched-error-banner__content">
               <span className="sched-error-banner__icon">⚠️</span>
               <div>
@@ -405,7 +459,7 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
         )}
 
         {/* Chat Messages area */}
-        <div className="sched-view__chat-box">
+        <div className="sched-view__chat-box" role="log" aria-label="Scheduling conversation" aria-live="polite" aria-relevant="additions">
           {chatMessages.map((m, idx) => (
             <div key={idx} className={`sched-bubble sched-bubble--${m.sender}`}>
               {m.text}
@@ -417,39 +471,48 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
         <div className="sched-view__input-container">
           <div className="sched-view__input-bar">
             {/* Left: "+" button */}
-            <div className="sched-view__plus-wrap">
+            <div className="sched-view__plus-wrap" ref={plusMenuRef}>
               <button
                 type="button"
                 className="sched-view__plus-btn"
+                ref={plusButtonRef}
                 onClick={() => setShowPlusMenu((v) => !v)}
                 title="Tools & Actions"
+                aria-label="Tools and actions"
+                aria-haspopup="dialog"
+                aria-expanded={showPlusMenu}
+                aria-controls="scheduled-job-tools-menu"
               >
                 +
               </button>
 
               {/* "+" popup menu */}
               {showPlusMenu && (
-                <div className="sched-view__plus-menu">
+                <div className="sched-view__plus-menu" id="scheduled-job-tools-menu" role="dialog" aria-label="Quick actions and scheduling options">
                   <div className="plus-menu__header">Quick Actions & Tools</div>
                   <button
                     type="button"
                     className="plus-menu__item"
+                    disabled
+                    title="File attachments are not available for scheduled tasks."
                     onClick={() => {
                       fileUploadRef.current?.click();
                       setShowPlusMenu(false);
                     }}
                   >
-                    <span>📎</span> Add files (UPLOAD)
+                    <span>📎</span> Add files (unavailable)
                   </button>
                   <button
                     type="button"
                     className="plus-menu__item"
+                    disabled
+                    title="Folder attachments are not available for scheduled tasks."
                     onClick={() => {
                       fileUploadRef.current?.click();
                       setShowPlusMenu(false);
                     }}
                   >
-                    <span>📁</span> Add folder
+                    <span>📁</span> Add folder (unavailable)
                   </button>
                   <button
                     type="button"
@@ -516,8 +579,9 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
 
                   {/* Model Picker */}
                   <div className="plus-menu__model-picker">
-                    <label>Model Picker</label>
+                    <label htmlFor="scheduled-job-model-picker">Model Picker</label>
                     <select
+                      id="scheduled-job-model-picker"
                       value={selectedModel}
                       onChange={(e) => setSelectedModel(e.target.value)}
                     >
@@ -531,8 +595,9 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
 
                   {/* Timezone selector */}
                   <div className="plus-menu__model-picker">
-                    <label>Timezone</label>
+                    <label htmlFor="scheduled-job-timezone">Timezone</label>
                     <select
+                      id="scheduled-job-timezone"
                       value={selectedTimezone}
                       onChange={(e) => setSelectedTimezone(e.target.value)}
                     >
@@ -551,7 +616,8 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
             <input
               type="text"
               className="sched-view__input"
-              placeholder="Schedule an autonomous task (e.g. 'Daily recap at 8 AM')"
+              aria-label="Scheduled task instructions"
+              placeholder="Schedule a task…"
               value={promptText}
               onChange={(e) => setPromptText(e.target.value)}
               onKeyDown={(e) => {
@@ -588,12 +654,19 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
         <div className="sched-view__jobs-section">
           <h2 className="sched-view__section-title">Active & Configured Jobs</h2>
 
-          {jobs.length === 0 && !fetchError && (
+          {isLoading && jobs.length === 0 && !fetchError && (
+            <div className="sched-view__loading-state" role="status">
+              <span className="sched-spinner" aria-hidden="true" />
+              <span>Loading scheduled jobs…</span>
+            </div>
+          )}
+
+          {jobs.length === 0 && !fetchError && !isLoading && (
             <div className="sched-view__empty-state">
               <div className="sched-view__empty-icon">⏱️</div>
               <h3 className="sched-view__empty-title">No scheduled jobs yet</h3>
               <p className="sched-view__empty-desc">
-                Type or speak a prompt like "Run daily market briefing at 9am" or "Audit cloud expenses every Monday" to schedule an autonomous recurring task.
+                New jobs repeat daily at 8:00 AM in your selected timezone. Enter the instructions for the task above.
               </p>
             </div>
           )}
@@ -637,7 +710,10 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
                     <button
                       type="button"
                       className="job-btn job-btn--history"
-                      onClick={() => handleOpenHistory(job)}
+                      onClick={(event) => {
+                        historyTriggerRef.current = event.currentTarget;
+                        void handleOpenHistory(job);
+                      }}
                       title="View execution run logs"
                     >
                       ⏱ History
@@ -668,17 +744,20 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
 
       {/* Execution History Modal / Drawer */}
       {historyModalJob && (
-        <div className="sched-modal-overlay" onClick={() => setHistoryModalJob(null)}>
-          <div className="sched-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="sched-modal-overlay" onClick={(event) => {
+          if (event.target === event.currentTarget) setHistoryModalJob(null);
+        }}>
+          <section className="sched-modal" data-scheduled-history-dialog="true" role="dialog" aria-modal="true" aria-labelledby="sched-history-title" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
             <div className="sched-modal__header">
               <div>
-                <h3 className="sched-modal__title">Execution History</h3>
+                <h3 className="sched-modal__title" id="sched-history-title">Execution History</h3>
                 <p className="sched-modal__subtitle">{historyModalJob.name}</p>
               </div>
               <button
                 type="button"
                 className="sched-modal__close"
                 onClick={() => setHistoryModalJob(null)}
+                aria-label="Close execution history"
               >
                 ×
               </button>
@@ -690,6 +769,8 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
                   <span className="sched-spinner" />
                   <p>Loading execution history...</p>
                 </div>
+              ) : historyError ? (
+                <div className="sched-modal__error" role="alert">{historyError}</div>
               ) : executions.length === 0 ? (
                 <div className="sched-modal__empty">
                   <p>No execution records found for this job yet.</p>
@@ -751,7 +832,7 @@ export const ScheduledJobsView: React.FC<ScheduledJobsViewProps> = ({
                 {runningJobId === historyModalJob.id ? 'Running...' : '▶ Run Now Again'}
               </button>
             </div>
-          </div>
+          </section>
         </div>
       )}
     </div>

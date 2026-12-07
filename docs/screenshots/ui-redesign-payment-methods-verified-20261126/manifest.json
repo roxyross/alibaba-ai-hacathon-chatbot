@@ -1,0 +1,206 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "capture_date":  "2026-11-26",
+    "browser":  "Playwright desktop-standard",
+    "screenshots":  [
+                        {
+                            "file":  "payment-methods-desktop-1440-empty-dark.png",
+                            "sha256":  "87683BDA70871EB7370323DC0A359869B3EB443692CA016747A31967D3C522A4",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1440-empty-light.png",
+                            "sha256":  "22C802F4424239B1262CCE797FB8914D7EF13ABAF7F5191B6214D79165269BCA",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1440-saved-light.png",
+                            "sha256":  "1216ADA8EC6A0647CBE38E23C4DB37BF2E84D0BA4573AD6E7F33B188AFF11FBA",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "state":  "saved",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1920-empty-dark.png",
+                            "sha256":  "817E5898D3801F8772C62D8F782F46ED250B3ABF637DC6E6675F1FEF56C8546D",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1920-empty-light.png",
+                            "sha256":  "C301B0F638E7780B5FEFE128762C85BD617606EF49E22D924FE408A33D65AC3A",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1920-saved-light.png",
+                            "sha256":  "780BFCA9DC6A2756614E3B79BD7C73C7C530A3180A5DA3AB72430CED9EBF64A1",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "state":  "saved",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-laptop-1024-empty-dark.png",
+                            "sha256":  "29EB1E65E255AAA9B4CF8C80D26CE8159909353F89642B4D996626B9ACD14C91",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-laptop-1024-empty-light.png",
+                            "sha256":  "ECC104B8EBCEA443854BDB3035B3DBF3ABDF94AD84D9EB78AD1269677EC972C6",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-laptop-1024-saved-light.png",
+                            "sha256":  "C04F63939BFB0E2F81739BD880F0A2B3A8E0DE76A89ABC631260EE30331CD1B9",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "state":  "saved",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-mobile-360-empty-dark.png",
+                            "sha256":  "F87A8D075E31211AAF54A2A3158B45BD08EF509240A76F1DFF45244FDFEA73E4",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-mobile-360-empty-light.png",
+                            "sha256":  "BEB0F47228E5BF10F92A2D163771F4E6281A41F858A9BA6BBD64B14370BA3400",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-mobile-360-saved-light.png",
+                            "sha256":  "43EDC9A69BEBBEB68B41339B072B93D652F2BD1A56C139D1B16A65537FE0E2F3",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "state":  "saved",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-mobile-390-empty-dark.png",
+                            "sha256":  "EDC655AEA9AEA14BA5E578F02C2A679A291BA34B67AC76F7EAAFC1C66C91F08F",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-mobile-390-empty-light.png",
+                            "sha256":  "C1878B2BAF72B4F047D0AD978F452FB3057725405CF65C94162A584837BB7A90",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-mobile-390-saved-light.png",
+                            "sha256":  "BCFADE43C144D5C715AFC5FDDAF21A8BFFE84E87872B31440D6BAAA8FA2F499C",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "state":  "saved",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-tablet-768-empty-dark.png",
+                            "sha256":  "337B1F8DB16D70F4B023C25BCE4A2AB13E7716A267D66E04B320D4345BE806E2",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-tablet-768-empty-light.png",
+                            "sha256":  "374918317701427F2028E9E3AFE40F25787BA1C61DFDD89F4B76A51DCF45B5E6",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "state":  "empty",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        },
+                        {
+                            "file":  "payment-methods-tablet-768-saved-light.png",
+                            "sha256":  "44AC3BBC6DFD26B828DA91AF67F826349EA56E7C2139BCB8E27CD10C471E2EA6",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "state":  "saved",
+                            "route":  "payment_methods",
+                            "test":  "payment_methods_presentation.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no card operation submitted"
+                        }
+                    ],
+    "notes":  "24 fresh screenshots; API responses mocked. Screenshots show UI presentation only and do not verify payment-provider or card-tokenization behavior."
+}

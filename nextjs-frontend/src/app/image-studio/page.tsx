@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 
 interface MediaItem {
   id: string;
@@ -40,10 +41,14 @@ export default function ImageStudioPage() {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const tok = localStorage.getItem("roxy_access_token") || localStorage.getItem("access_token");
+    const t = window.setTimeout(() => {
+      const tok =
+        localStorage.getItem("roxy.access_token") ||
+        localStorage.getItem("roxy_access_token") ||
+        localStorage.getItem("access_token");
       setAccessToken(tok);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   const fetchGenerations = useCallback(async () => {
@@ -55,7 +60,8 @@ export default function ImageStudioPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        const mapped: MediaItem[] = (data.generations || []).map((g: any) => ({
+        type RawGen = { id: string; media_url: string; prompt: string; aspect_ratio?: string; media_type?: "image" | "video"; created_at?: string; is_favorite?: boolean; style_preset?: string; vault_document_id?: string };
+        const mapped: MediaItem[] = ((data.generations || []) as RawGen[]).map((g) => ({
           id: g.id,
           url: g.media_url,
           prompt: g.prompt,
@@ -83,7 +89,8 @@ export default function ImageStudioPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        const mapped: MediaItem[] = (data.uploads || []).map((u: any) => ({
+        type RawUp = { id: string; media_url: string; filename: string; media_type?: "image" | "video"; created_at?: string };
+        const mapped: MediaItem[] = ((data.uploads || []) as RawUp[]).map((u) => ({
           id: u.id,
           url: u.media_url,
           prompt: u.filename,
@@ -99,10 +106,12 @@ export default function ImageStudioPage() {
   }, [accessToken]);
 
   useEffect(() => {
-    if (accessToken) {
-      fetchGenerations();
-      fetchUploads();
-    }
+    if (!accessToken) return;
+    const t = window.setTimeout(() => {
+      void fetchGenerations();
+      void fetchUploads();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [accessToken, fetchGenerations, fetchUploads]);
 
   const handleGenerate = async () => {
@@ -191,7 +200,10 @@ export default function ImageStudioPage() {
   };
 
   const toggleVoiceInput = () => {
-    const SpeechRec = (typeof window !== "undefined" && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition));
+    type ImgSpeechRec = { continuous: boolean; interimResults: boolean; onstart: (() => void) | null; onend: (() => void) | null; onerror: (() => void) | null; onresult: ((e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void) | null; start: () => void };
+    type ImgSpeechCtor = new () => ImgSpeechRec;
+    const win = window as unknown as { SpeechRecognition?: ImgSpeechCtor; webkitSpeechRecognition?: ImgSpeechCtor };
+    const SpeechRec = typeof window !== "undefined" ? win.SpeechRecognition || win.webkitSpeechRecognition : undefined;
 
     if (!SpeechRec) {
       showNotice("Speech recognition is not supported in this browser.");
@@ -210,9 +222,9 @@ export default function ImageStudioPage() {
       recognition.onstart = () => setIsListening(true);
       recognition.onend = () => setIsListening(false);
       recognition.onerror = () => setIsListening(false);
-      recognition.onresult = (e: any) => {
-        const text = e.results[0][0].transcript;
-        setPrompt((prev) => (prev ? `${prev} ${text}` : text));
+      recognition.onresult = (e) => {
+        const text = e.results[0]?.[0]?.transcript || "";
+        if (text) setPrompt((prev) => (prev ? `${prev} ${text}` : text));
       };
       recognition.start();
     } catch {
@@ -282,7 +294,7 @@ export default function ImageStudioPage() {
                   key={item.id}
                   className="group relative rounded-lg overflow-hidden border border-slate-200 bg-white hover:border-[#0d9488] transition-all cursor-pointer"
                 >
-                  <img src={item.url} alt={item.prompt} className="w-full h-24 object-cover" />
+                  <Image unoptimized src={item.url} alt={item.prompt} width={320} height={192} className="w-full h-24 object-cover" />
                   <div className="p-2">
                     <p className="text-[11px] font-medium text-slate-700 truncate">{item.prompt}</p>
                     <p className="text-[10px] text-slate-400 mt-0.5">{item.aspectRatio} · {item.timestamp}</p>
@@ -308,7 +320,7 @@ export default function ImageStudioPage() {
                 key={item.id}
                 className="group relative rounded-lg overflow-hidden border border-slate-200 bg-white hover:border-[#0d9488] transition-all"
               >
-                <img src={item.url} alt={item.prompt} className="w-full h-24 object-cover" />
+                <Image unoptimized src={item.url} alt={item.prompt} width={320} height={192} className="w-full h-24 object-cover" />
                 <div className="p-2">
                   <p className="text-[11px] font-medium text-slate-700 truncate">{item.prompt}</p>
                   <p className="text-[10px] text-slate-400">{item.timestamp}</p>
@@ -320,7 +332,7 @@ export default function ImageStudioPage() {
       </aside>
 
       {/* Main Studio Area */}
-      <main className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden">
         {/* Gallery / Workspace */}
         <div className="flex-1 overflow-y-auto p-6 sm:p-8">
           <div className="max-w-5xl mx-auto space-y-6">
@@ -382,9 +394,12 @@ export default function ImageStudioPage() {
                     className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group"
                   >
                     <div className="relative aspect-video bg-slate-100 overflow-hidden">
-                      <img
+                      <Image
+                        unoptimized
                         src={item.url}
                         alt={item.prompt}
+                        width={640}
+                        height={360}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute top-2.5 right-2.5 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] text-white font-medium">
@@ -556,7 +571,7 @@ export default function ImageStudioPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

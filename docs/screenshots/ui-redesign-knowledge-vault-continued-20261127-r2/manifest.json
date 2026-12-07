@@ -1,0 +1,148 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Knowledge Vault",
+    "command":  "npx playwright test tests/e2e/knowledge_vault_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/knowledge-vault-continuation-20261127-r1",
+    "result":  "15 passed",
+    "environment":  "Playwright Chromium; documents, indexing, query and deletion are fixtures; no persistent backend file storage",
+    "inspected":  [
+                      "mobile-390 long document name and card",
+                      "empty library mobile layouts"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "knowledge-vault-desktop-1440-dark.png",
+                            "sha256":  "C39DA1D0992D3C1AAF691667232DB5CEF2CD04919E56104A2B8E8267C2683388",
+                            "bytes":  93209
+                        },
+                        {
+                            "file":  "knowledge-vault-desktop-1440-light.png",
+                            "sha256":  "E11985D3B2BB98665E23B1456E3871BE25DF03E0C1E9BB2249135E9A172A7621",
+                            "bytes":  97468
+                        },
+                        {
+                            "file":  "knowledge-vault-desktop-1920-dark.png",
+                            "sha256":  "1FBA9D104C22ED5C68129792E34804490DE7C33E6FF24C48C9020BCB18DAB74C",
+                            "bytes":  101584
+                        },
+                        {
+                            "file":  "knowledge-vault-desktop-1920-light.png",
+                            "sha256":  "CBF7DAC166897BA36236218DB00E1F0E0C695EC21F7C79E53312D6DFB61B1B9A",
+                            "bytes":  106075
+                        },
+                        {
+                            "file":  "knowledge-vault-laptop-1024-dark.png",
+                            "sha256":  "6E3F91E45F602736B6E930E8B602F868E18C631D08AE3EDF443EDF663D4257C4",
+                            "bytes":  85641
+                        },
+                        {
+                            "file":  "knowledge-vault-laptop-1024-light.png",
+                            "sha256":  "0DAF9DDF1B60D8FDC4BB64D60F933445132471F1773BC961FF3FEE0C865EFC2B",
+                            "bytes":  88275
+                        },
+                        {
+                            "file":  "knowledge-vault-mobile-360-dark.png",
+                            "sha256":  "994EC160A1DC21E0427A6BEE4FED3A35F39EBFF10BF6895E387DCD13AC71B082",
+                            "bytes":  34784
+                        },
+                        {
+                            "file":  "knowledge-vault-mobile-360-light.png",
+                            "sha256":  "1E3407AFC2A60B288286F17C3A76637B13689FA76063612F4E027E2047873D4B",
+                            "bytes":  36180
+                        },
+                        {
+                            "file":  "knowledge-vault-mobile-390-dark.png",
+                            "sha256":  "7DB687655E1FC4A266AFEC63D17D4A4CD86C098963CCEB4CEA767AB5002A114B",
+                            "bytes":  36576
+                        },
+                        {
+                            "file":  "knowledge-vault-mobile-390-light.png",
+                            "sha256":  "90FDA740BDC4B4E108B079AF8BC134E6B6C403CC1A93138A23D8422B969CB574",
+                            "bytes":  38750
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-desktop-1440-dark.png",
+                            "sha256":  "F0F0D270775D07B08EEB854F862827BBB00E0B67D02E95E344FAD624F2C9A894",
+                            "bytes":  103746
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-desktop-1440-light.png",
+                            "sha256":  "CD223558C42761004C62F3F21EFD424EA0E74852EA0CE73AB6D302DAC33E7998",
+                            "bytes":  108651
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-desktop-1920-dark.png",
+                            "sha256":  "23BD33CB956A097B39391F3A32CD1BB62330816A8997F09831B71FB39A420822",
+                            "bytes":  112758
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-desktop-1920-light.png",
+                            "sha256":  "57459079C3F2C42139D9BE1FC80D7BB5CAE3E0EBABF3D0C202F55C88231C02E8",
+                            "bytes":  117356
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-laptop-1024-dark.png",
+                            "sha256":  "0EDD2D4491FF029956C9E39CCF4678539057A58A894F13AD01C3C7FE0F3788B1",
+                            "bytes":  97385
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-laptop-1024-light.png",
+                            "sha256":  "1B53A95CD609C898CE2CCFD827888D1BD3EBBA5F937F823782170304940ECFB2",
+                            "bytes":  100623
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-360-chat-input.png",
+                            "sha256":  "634D4AC05C059546F03C75EE0B1E987EB1DD69803700C6A30D765BC8529E7545",
+                            "bytes":  38154
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-360-dark.png",
+                            "sha256":  "10F4C32E2B9225ED25C2D63BF6020A40074825513204B8BFA317D44306877256",
+                            "bytes":  39579
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-360-light.png",
+                            "sha256":  "B605CD03F64C8478745CC811A11D48369144B8F01D58688947CA88DFF8DE3984",
+                            "bytes":  41373
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-390-chat-input.png",
+                            "sha256":  "0D14E1BDEB52D9A9C57D70AE0C97FC8D081A27E9BDFAE530C24927B86BA339F9",
+                            "bytes":  38955
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-390-dark.png",
+                            "sha256":  "956189340ABCB01A4E7A132372EEA7D813ECB73B01666B2DAC7A92C7058CBFC7",
+                            "bytes":  40748
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-390-light.png",
+                            "sha256":  "584B99F1A9F0780DA2AA27042F340CBB9541917ADAAF0D317871142185D801F7",
+                            "bytes":  42728
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-tablet-768-chat-input.png",
+                            "sha256":  "A40FB08EE6F72CE24E7A0C6E96B19F58FF8915225813CAAD60E0B5CE7A4A8704",
+                            "bytes":  57060
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-tablet-768-dark.png",
+                            "sha256":  "20CA5ABB8F1A08FA64799240ED3BDB536E0E0D51DACE61B81DEA7373DE3EAE11",
+                            "bytes":  56675
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-tablet-768-light.png",
+                            "sha256":  "F4B9BACE17B7A6164604A747A90CFEC6406DDEEFD3A20A47B8954E044DCFB292",
+                            "bytes":  59575
+                        },
+                        {
+                            "file":  "knowledge-vault-tablet-768-dark.png",
+                            "sha256":  "593C4E21694061EE625D1A29F3B283AD7A5B10C72939EF010C249262F0BB9787",
+                            "bytes":  47641
+                        },
+                        {
+                            "file":  "knowledge-vault-tablet-768-light.png",
+                            "sha256":  "C138EEA2E96C585C50EDA6DBCA438A1D58CA42D65FB3F7A9DB4F5EEAF95FDD7D",
+                            "bytes":  51465
+                        }
+                    ]
+}

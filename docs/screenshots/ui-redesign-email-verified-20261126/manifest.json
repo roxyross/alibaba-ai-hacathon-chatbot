@@ -1,0 +1,140 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "capture_date":  "2026-11-26",
+    "browser":  "Playwright desktop-standard",
+    "screenshots":  [
+                        {
+                            "file":  "email-desktop-1440-compose-dark.png",
+                            "sha256":  "6F24DF11B83D2EEE35784908C50C55E1F07F46A412A00B129A05B4F33CA48E61",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-desktop-1440-compose-light.png",
+                            "sha256":  "A647295DF83199E711BED51EDA1FD618EF650883FC900E15D009C8A952BD4C72",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-desktop-1920-compose-dark.png",
+                            "sha256":  "EFFA15C1D67A5D0039315A24F41E8C770C7D8A21B944FEC2222759400878BD95",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-desktop-1920-compose-light.png",
+                            "sha256":  "C18ACD2FBD9E44426818A336670D0AE9A84E6684D93AD350DAAE49AE6FEB8E4A",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-laptop-1024-compose-dark.png",
+                            "sha256":  "92F2CF4387BDAD15A519FD0005B48F973DD7D8FDA09591E97C944B5D781E5F0C",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-laptop-1024-compose-light.png",
+                            "sha256":  "1F97DD457A186040054130C35346FA44CE73870678698DBCC9030D121EB1733A",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-mobile-360-compose-dark.png",
+                            "sha256":  "38CE2BD95B863D745990CC53B23B2CB5F60CAE7CAE19FAD1841027E87F06C45B",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-mobile-360-compose-light.png",
+                            "sha256":  "1D6AC529ED3D5D567C306681AB26AB698A1658BA51BF9450E6F336BE73C9C0A6",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-mobile-390-compose-dark.png",
+                            "sha256":  "3002D591FBBABDC60E10A58D207EAB95EF20FD6EDF050AE2F6B98F1DA7D42CE7",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-mobile-390-compose-light.png",
+                            "sha256":  "32B85F96838AB45EC57E9592006A64996646E1E61C17589DEBE2373C1082777E",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-tablet-768-compose-dark.png",
+                            "sha256":  "274E97E8B3E5E1601FC217472C00BD521A1D9E65C27C0038FAE86A1B740E4D28",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        },
+                        {
+                            "file":  "email-tablet-768-compose-light.png",
+                            "sha256":  "8EF68DD57D2FFC220373B2649627EC33B05132883A2954E945D5253409D5BCA8",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "email",
+                            "state":  "compose",
+                            "test":  "email_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no email sent"
+                        }
+                    ],
+    "notes":  "12 fresh screenshots. Screens inspected in mobile 390x844 light and dark. APIs mocked; no live email service used."
+}

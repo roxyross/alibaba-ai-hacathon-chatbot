@@ -617,3 +617,163 @@
   }
 }
 
+/* Accessible, touch-friendly refinements for the existing email workspace. */
+.esp {
+  min-width: 0;
+  overscroll-behavior: contain;
+}
+
+.esp__header,
+.esp__body,
+.esp__form,
+.esp__list,
+.esp__card-content {
+  min-width: 0;
+}
+
+.esp__tabs {
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+
+.esp__tab,
+.esp__send-btn,
+.esp__draft-btn,
+.esp__polish-btn,
+.esp__ai-btn,
+.esp__template-use-btn,
+.esp__card-btn,
+.esp__retry-btn,
+.esp__notice-close,
+.esp__new-btn {
+  min-height: 44px;
+}
+
+.esp button {
+  min-height: 44px;
+}
+
+.esp input,
+.esp select {
+  min-height: 44px;
+}
+
+.esp button:focus-visible,
+.esp input:focus-visible,
+.esp textarea:focus-visible,
+.esp select:focus-visible,
+.esp__body:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-accent, #0d9488) 48%, transparent);
+  outline-offset: 2px;
+}
+
+.esp__tab--active {
+  background: var(--color-accent, #0d9488);
+  color: #fff;
+}
+
+.esp__ai-bar {
+  background: color-mix(in srgb, var(--color-surface, #fff) 92%, var(--color-accent, #0d9488) 8%);
+  border-color: color-mix(in srgb, var(--color-accent, #0d9488) 24%, var(--color-border, #dce4e2));
+}
+
+.esp__ai-header {
+  color: var(--color-accent, #0d9488);
+}
+
+.esp__ai-input,
+.esp__ai-select,
+.esp__input,
+.esp__textarea {
+  min-width: 0;
+}
+
+.esp__card-subj,
+.esp__card-to,
+.esp__card-body-snippet,
+.esp__template-title,
+.esp__template-subj,
+.esp__template-preview {
+  overflow-wrap: anywhere;
+}
+
+.esp__card-actions {
+  flex-wrap: wrap;
+}
+
+.esp__template-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 800px;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.esp__template-state > span {
+  color: var(--color-muted);
+}
+
+.esp__template-state--error {
+  border-color: color-mix(in srgb, var(--color-error, #dc2626) 45%, var(--color-border));
+}
+
+[data-theme='dark'] .esp__notice {
+  color: #8ee6d8;
+}
+
+@media (max-width: 600px) {
+  .esp {
+    padding: 0.75rem 0.6rem 1.5rem;
+  }
+
+  .esp__header > div {
+    max-width: 100%;
+  }
+
+  .esp__header > div:first-child {
+    flex-wrap: wrap;
+  }
+
+  .esp__header > div:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .esp__ai-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .esp__card {
+    flex-direction: column;
+  }
+
+  .esp__card-actions {
+    width: 100%;
+  }
+
+  .esp__card-btn {
+    flex: 1 1 auto;
+  }
+
+  .esp__success {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esp *,
+  .esp *::before,
+  .esp *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+

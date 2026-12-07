@@ -733,6 +733,24 @@
 /* ==========================================================================
    Attached Files Bar (Chips above capsule)
    ========================================================================== */
+.chat-input__voice-error {
+  width: 100%;
+  margin: 0 0 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(180, 35, 24, 0.28);
+  border-radius: 0.65rem;
+  background: rgba(180, 35, 24, 0.07);
+  color: #8f1d16;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+html[data-theme='dark'] .chat-input__voice-error {
+  border-color: rgba(253, 162, 155, 0.35);
+  background: rgba(253, 162, 155, 0.08);
+  color: #fda29b;
+}
+
 .chat-input__attached-bar {
   display: flex;
   align-items: center;
@@ -852,8 +870,52 @@
   }
 
   .chat-input__capsule {
-    gap: 0.3rem;
-    padding: 0.35rem 0.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem 0.4rem;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .chat-input__left {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    padding-bottom: 0;
+  }
+
+  .chat-input__left .model-picker {
+    min-width: 0;
+    max-width: 9rem;
+  }
+
+  .chat-input__left .model-picker__select {
+    min-width: 0;
+    max-width: 7rem;
+  }
+
+  .chat-input__textarea {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    min-height: 3.5rem;
+  }
+
+  .chat-input__right {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 0.15rem;
+    padding-bottom: 0;
+  }
+
+  .chat-input__right > button {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
   }
 
   .chat-input__flyout {

@@ -34,6 +34,8 @@ import {
   Layers,
   Split,
   ExternalLink,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import './CodeStudioIDE.css';
 
@@ -89,7 +91,54 @@ interface CodeStudioIDEProps {
   onBack?: () => void;
   accessToken?: string | null;
   onSendToChat?: (text: string) => void;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
 }
+
+interface PanelResizeHandleProps {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  expandKey: 'ArrowLeft' | 'ArrowRight';
+  onChange: (value: number) => void;
+  onReset: () => void;
+}
+
+const PanelResizeHandle: React.FC<PanelResizeHandleProps> = ({ label, value, min, max, expandKey, onChange, onReset }) => {
+  const dragStart = useRef<{ x: number; value: number } | null>(null);
+  const clamp = (next: number) => Math.max(min, Math.min(max, next));
+  return (
+    <div
+      className="ide-panel-resize-handle"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label={label}
+      aria-valuemin={min}
+      aria-valuemax={max}
+      aria-valuenow={value}
+      tabIndex={0}
+      onPointerDown={(event) => {
+        dragStart.current = { x: event.clientX, value };
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }}
+      onPointerMove={(event) => {
+        if (!dragStart.current) return;
+        const delta = event.clientX - dragStart.current.x;
+        onChange(clamp(dragStart.current.value + (expandKey === 'ArrowRight' ? delta : -delta)));
+      }}
+      onPointerUp={() => { dragStart.current = null; }}
+      onPointerCancel={() => { dragStart.current = null; }}
+      onKeyDown={(event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const increase = event.key === expandKey;
+        onChange(clamp(value + (increase ? 16 : -16)));
+      }}
+      onDoubleClick={onReset}
+    />
+  );
+};
 
 const TEMPLATE_PROJECTS = [
   { id: 'default', name: 'ROXY Workspace (Current)', root: '.' },
@@ -102,7 +151,36 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
   onBack,
   accessToken,
   onSendToChat,
+  theme,
+  onToggleTheme,
 }) => {
+  const [localTheme, setLocalTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark') {
+      return 'dark';
+    }
+    return 'light';
+  });
+  const effectiveTheme = theme ?? localTheme;
+
+  const handleToggleTheme = useCallback(() => {
+    if (onToggleTheme) {
+      onToggleTheme();
+      return;
+    }
+    const current = typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'
+      ? 'dark'
+      : localTheme;
+    const next = current === 'dark' ? 'light' : 'dark';
+    setLocalTheme(next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('roxy-theme', next);
+      } catch {
+        // Optional theme persistence
+      }
+    }
+  }, [onToggleTheme, localTheme]);
   // Navigation & Project selection
   const [currentProject, setCurrentProject] = useState(TEMPLATE_PROJECTS[0]);
   const [activeActivity, setActiveActivity] = useState<
@@ -115,6 +193,7 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
   const [openTabs, setOpenTabs] = useState<OpenEditorTab[]>([]);
   const [activeTabPath, setActiveTabPath] = useState<string | null>(null);
   const [isTreeLoading, setIsTreeLoading] = useState(false);
+  const openingPathsRef = useRef<Set<string>>(new Set());
 
   // Search within workspace
   const [searchQuery, setSearchQuery] = useState('');
@@ -135,6 +214,8 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
   // Bottom panel
   const [bottomTab, setBottomTab] = useState<'terminal' | 'problems' | 'output' | 'tests' | 'preview'>('terminal');
   const [isBottomPanelCollapsed, setIsBottomPanelCollapsed] = useState(false);
+  const [sidebarWidth, setSidebarWidth] = useState(260);
+  const [agentPanelWidth, setAgentPanelWidth] = useState(380);
   const [terminalHistory, setTerminalHistory] = useState<TerminalLogEntry[]>([]);
   const [terminalInput, setTerminalInput] = useState('');
   const [isTerminalRunning, setIsTerminalRunning] = useState(false);
@@ -350,7 +431,8 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
       return;
     }
 
-    if (!accessToken) return;
+    if (!accessToken || openingPathsRef.current.has(filePath)) return;
+    openingPathsRef.current.add(filePath);
     try {
       const res = await fetch(
         `${API_BASE}/coding/workspace/file?file_path=${encodeURIComponent(filePath)}`,
@@ -366,12 +448,14 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
           isDirty: false,
           language: getLanguageFromPath(filePath),
         };
-        setOpenTabs((prev) => [...prev, newTab]);
+        setOpenTabs((prev) => prev.some((tab) => tab.path === filePath) ? prev : [...prev, newTab]);
         setActiveTabPath(filePath);
         setMobileActiveView('editor');
       }
     } catch {
       // Resilience
+    } finally {
+      openingPathsRef.current.delete(filePath);
     }
   };
 
@@ -800,7 +884,12 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
   // ---------------------------------------------------------------------------
 
   return (
-    <div className="code-studio-root" role="main" aria-label="ROXY Code Studio IDE">
+    <div
+      className={`code-studio-root code-studio-root--mobile-${mobileActiveView}`}
+      role="main"
+      aria-label="ROXY Code Studio IDE"
+      style={{ '--ide-sidebar-width': `${sidebarWidth}px`, '--ide-agent-width': `${agentPanelWidth}px` } as React.CSSProperties}
+    >
       {/* ─── 1. TOP BAR ──────────────────────────────────────────────────────── */}
       <header className="ide-topbar">
         <div className="ide-topbar__left">
@@ -892,6 +981,16 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
           >
             <Split size={14} />
             <span>Split</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn-topbar-action btn-theme-toggle"
+            aria-label="Toggle theme"
+            title={effectiveTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            onClick={handleToggleTheme}
+          >
+            {effectiveTheme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
           </button>
 
           <button
@@ -1086,33 +1185,25 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
             <div className="sidebar-pane">
               <div className="sidebar-pane-header">
                 <span className="pane-title">MCP &amp; SKILLS</span>
-                <span className="pane-badge">{registeredTools.length + 3} Tools</span>
+                <span className="pane-badge">{registeredTools.length} Tools</span>
               </div>
               <div className="extensions-list">
-                <div className="extension-card">
-                  <h4>Google Antigravity SDK</h4>
-                  <p>Autonomous Agent Multi-Turn Orchestration &amp; Tools</p>
-                  <span className="ext-pill active">Installed</span>
-                </div>
-                <div className="extension-card">
-                  <h4>Chrome DevTools MCP</h4>
-                  <p>DOM Inspection, Console, Performance &amp; CWV Diagnostics</p>
-                  <span className="ext-pill active">Connected</span>
-                </div>
-                <div className="extension-card">
-                  <h4>Gemini Code Assist</h4>
-                  <p>Multilingual code understanding, completion &amp; unit tests</p>
-                  <span className="ext-pill active">Active</span>
-                </div>
-                {registeredTools.map((t) => (
-                  <div key={t.name} className="extension-card">
-                    <h4>{t.name}</h4>
-                    <p>{t.description}</p>
-                    <span className={`ext-pill risk-${t.risk_level || 'low'}`}>
-                      {t.risk_level?.toUpperCase() || 'LOW'} RISK
-                    </span>
+                {registeredTools.length === 0 ? (
+                  <div className="extension-card extension-card--empty">
+                    <h4>No runtime extensions connected</h4>
+                    <p>Registered MCP servers and workspace tools will appear here once active on this session.</p>
                   </div>
-                ))}
+                ) : (
+                  registeredTools.map((t) => (
+                    <div key={t.name} className="extension-card">
+                      <h4>{t.name}</h4>
+                      <p>{t.description}</p>
+                      <span className={`ext-pill risk-${t.risk_level || 'low'}`}>
+                        {t.risk_level?.toUpperCase() || 'LOW'} RISK
+                      </span>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           )}
@@ -1230,6 +1321,16 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
             </div>
           )}
         </section>
+
+        <PanelResizeHandle
+          label="Resize Explorer panel"
+          value={sidebarWidth}
+          min={190}
+          max={420}
+          expandKey="ArrowRight"
+          onChange={setSidebarWidth}
+          onReset={() => setSidebarWidth(260)}
+        />
 
         {/* ─── 3. CENTER CODE EDITOR ────────────────────────────────────────── */}
         <main className="ide-editor-container">
@@ -1366,6 +1467,16 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
 
         {/* ─── 4. RIGHT PANEL: ROXY CODING AGENT ────────────────────────────── */}
         {isAgentPanelOpen && (
+          <>
+          <PanelResizeHandle
+            label="Resize Roxy Agent panel"
+            value={agentPanelWidth}
+            min={280}
+            max={520}
+            expandKey="ArrowLeft"
+            onChange={setAgentPanelWidth}
+            onReset={() => setAgentPanelWidth(380)}
+          />
           <aside className="ide-agent-panel" aria-label="Roxy Coding Agent">
             <div className="agent-panel-header">
               <div className="agent-title-row">
@@ -1523,6 +1634,7 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
               </div>
             </div>
           </aside>
+          </>
         )}
       </div>
 
@@ -1610,8 +1722,7 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
             {bottomTab === 'problems' && (
               <div className="problems-surface">
                 <div className="problems-empty">
-                  <CheckCircle size={20} color="#0d9488" />
-                  <span>No syntax or linter problems detected in workspace files.</span>
+                  <span>Diagnostics are not available in this panel yet.</span>
                 </div>
               </div>
             )}
@@ -1825,7 +1936,12 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
         <button
           type="button"
           className={mobileActiveView === 'files' ? 'is-active' : ''}
-          onClick={() => setMobileActiveView('files')}
+          aria-pressed={mobileActiveView === 'files'}
+          onClick={() => {
+            setMobileActiveView('files');
+            setIsAgentPanelOpen(false);
+            setIsBottomPanelCollapsed(true);
+          }}
         >
           <FolderTree size={18} />
           <span>Files</span>
@@ -1833,7 +1949,12 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
         <button
           type="button"
           className={mobileActiveView === 'editor' ? 'is-active' : ''}
-          onClick={() => setMobileActiveView('editor')}
+          aria-pressed={mobileActiveView === 'editor'}
+          onClick={() => {
+            setMobileActiveView('editor');
+            setIsAgentPanelOpen(false);
+            setIsBottomPanelCollapsed(true);
+          }}
         >
           <Code2 size={18} />
           <span>Editor</span>
@@ -1841,7 +1962,12 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
         <button
           type="button"
           className={mobileActiveView === 'agent' ? 'is-active' : ''}
-          onClick={() => setMobileActiveView('agent')}
+          aria-pressed={mobileActiveView === 'agent'}
+          onClick={() => {
+            setMobileActiveView('agent');
+            setIsAgentPanelOpen(true);
+            setIsBottomPanelCollapsed(true);
+          }}
         >
           <Sparkles size={18} />
           <span>Agent</span>
@@ -1849,8 +1975,10 @@ export const CodeStudioIDE: React.FC<CodeStudioIDEProps> = ({
         <button
           type="button"
           className={mobileActiveView === 'terminal' ? 'is-active' : ''}
+          aria-pressed={mobileActiveView === 'terminal'}
           onClick={() => {
             setMobileActiveView('terminal');
+            setIsAgentPanelOpen(false);
             setBottomTab('terminal');
             setIsBottomPanelCollapsed(false);
           }}

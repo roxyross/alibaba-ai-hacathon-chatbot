@@ -45,7 +45,7 @@ interface CuratorRunReport {
   user_id?: string;
   entries_scanned: number;
   summarized_count: number;
-  clusters_formed: any[];
+  clusters_formed: Record<string, unknown>[];
   soft_deleted_count: number;
   hard_deleted_count: number;
   errors_count: number;
@@ -131,10 +131,14 @@ export default function MemoryPage() {
 
   // Auth initialization
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("access_token");
+    const t = window.setTimeout(() => {
+      const stored =
+        localStorage.getItem("roxy.access_token") ||
+        localStorage.getItem("roxy_access_token") ||
+        localStorage.getItem("access_token");
       if (stored) setToken(stored);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   const authHeaders = useMemo(() => {
@@ -154,8 +158,8 @@ export default function MemoryPage() {
       const data = await res.json();
       const items: MemoryItem[] = Array.isArray(data) ? data : data.entries || [];
       setMemories(items);
-    } catch (err: any) {
-      const msg = err.message || "Failed to load semantic memories";
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to load semantic memories";
       setFetchError(msg);
       showToast("error", msg);
     } finally {
@@ -197,11 +201,14 @@ export default function MemoryPage() {
   }, [authHeaders]);
 
   useEffect(() => {
-    fetchMemories();
-    fetchStats();
-    if (activeTab === "curator") {
-      fetchCuratorData();
-    }
+    const t = window.setTimeout(() => {
+      void fetchMemories();
+      void fetchStats();
+      if (activeTab === "curator") {
+        void fetchCuratorData();
+      }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [fetchMemories, fetchStats, fetchCuratorData, activeTab]);
 
   // Extract all unique tags
@@ -278,8 +285,8 @@ export default function MemoryPage() {
       setFormImportance("normal");
       fetchMemories();
       fetchStats();
-    } catch (err: any) {
-      showToast("error", err.message || "Action failed.");
+    } catch (err: unknown) {
+      showToast("error", err instanceof Error ? err.message : "Action failed.");
     }
   };
 
@@ -302,9 +309,9 @@ export default function MemoryPage() {
         nextImportance === "forever" ? "Pinned as Forever Memory." : "Unpinned from Forever."
       );
       fetchStats();
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMemories(previous);
-      showToast("error", err.message || "Failed to update pin.");
+      showToast("error", err instanceof Error ? err.message : "Failed to update pin.");
     }
   };
 
@@ -326,9 +333,9 @@ export default function MemoryPage() {
       if (!res.ok) throw new Error("Failed to archive memory");
       showToast("success", "Memory moved to soft-delete archive.");
       fetchStats();
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMemories(previous);
-      showToast("error", err.message || "Failed to archive memory.");
+      showToast("error", err instanceof Error ? err.message : "Failed to archive memory.");
     }
   };
 
@@ -346,9 +353,9 @@ export default function MemoryPage() {
       if (!res.ok) throw new Error("Failed to restore memory");
       showToast("success", "Memory restored to active vault.");
       fetchStats();
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMemories(previous);
-      showToast("error", err.message || "Failed to restore memory.");
+      showToast("error", err instanceof Error ? err.message : "Failed to restore memory.");
     }
   };
 
@@ -364,9 +371,9 @@ export default function MemoryPage() {
       if (!res.ok) throw new Error("Failed to delete memory permanently");
       showToast("success", "Memory permanently purged.");
       fetchStats();
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMemories(previous);
-      showToast("error", err.message || "Failed to delete memory.");
+      showToast("error", err instanceof Error ? err.message : "Failed to delete memory.");
     }
   };
 
@@ -398,8 +405,8 @@ export default function MemoryPage() {
       if (!res.ok) throw new Error("Retrieval query failed");
       const data = await res.json();
       setRetrievalResults(data.entries || []);
-    } catch (err: any) {
-      showToast("error", err.message || "Retrieval search failed");
+    } catch (err: unknown) {
+      showToast("error", err instanceof Error ? err.message : "Retrieval search failed");
     } finally {
       setIsRetrieving(false);
     }
@@ -419,8 +426,8 @@ export default function MemoryPage() {
       showToast("success", `Curator pass completed: ${report.entries_scanned} scanned.`);
       fetchMemories();
       fetchStats();
-    } catch (err: any) {
-      showToast("error", err.message || "Curator execution failed");
+    } catch (err: unknown) {
+      showToast("error", err instanceof Error ? err.message : "Curator execution failed");
     } finally {
       setCuratorRunning(false);
     }
@@ -440,8 +447,8 @@ export default function MemoryPage() {
       const updated: CuratorPolicyConfig = await res.json();
       setCuratorPolicy(updated);
       showToast("success", "Curator policy configuration updated.");
-    } catch (err: any) {
-      showToast("error", err.message || "Policy update failed");
+    } catch (err: unknown) {
+      showToast("error", err instanceof Error ? err.message : "Policy update failed");
     } finally {
       setSavingPolicy(false);
     }
@@ -464,8 +471,8 @@ export default function MemoryPage() {
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
       showToast("success", "Memory vault export downloaded successfully.");
-    } catch (err: any) {
-      showToast("error", err.message || "Failed to export data");
+    } catch (err: unknown) {
+      showToast("error", err instanceof Error ? err.message : "Failed to export data");
     } finally {
       setExporting(false);
     }
@@ -490,8 +497,8 @@ export default function MemoryPage() {
       setPurgeInput("");
       fetchMemories();
       fetchStats();
-    } catch (err: any) {
-      showToast("error", err.message || "Purge execution failed");
+    } catch (err: unknown) {
+      showToast("error", err instanceof Error ? err.message : "Purge execution failed");
     } finally {
       setIsPurging(false);
     }
@@ -511,7 +518,7 @@ export default function MemoryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0e1515] text-[#e0e7e7] pb-16">
+    <div className="min-h-screen nx-studio-dark bg-[#0e1515] text-[#e0e7e7] pb-16">
       {/* Toast Notification */}
       {toast && (
         <div
@@ -575,7 +582,7 @@ export default function MemoryPage() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {/* Guest Authentication Banner */}
         {!token && (
           <div className="mb-6 p-3.5 rounded-xl bg-purple-950/40 border border-purple-800/60 text-purple-200 text-xs flex items-center justify-between gap-3">
@@ -616,7 +623,7 @@ export default function MemoryPage() {
             onClick={() => setActiveTab("vault")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === "vault"
-                ? "bg-purple-950/60 text-purple-300 border border-purple-700/60 shadow-sm"
+                ? "bg-[#0f766e] text-white border border-[#0f766e] shadow-sm"
                 : "text-[#95a8a8] hover:text-white hover:bg-[#1a2525]"
             }`}
           >
@@ -631,7 +638,7 @@ export default function MemoryPage() {
             onClick={() => setActiveTab("curator")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === "curator"
-                ? "bg-purple-950/60 text-purple-300 border border-purple-700/60 shadow-sm"
+                ? "bg-[#0f766e] text-white border border-[#0f766e] shadow-sm"
                 : "text-[#95a8a8] hover:text-white hover:bg-[#1a2525]"
             }`}
           >
@@ -643,7 +650,7 @@ export default function MemoryPage() {
             onClick={() => setActiveTab("retrieve")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === "retrieve"
-                ? "bg-purple-950/60 text-purple-300 border border-purple-700/60 shadow-sm"
+                ? "bg-[#0f766e] text-white border border-[#0f766e] shadow-sm"
                 : "text-[#95a8a8] hover:text-white hover:bg-[#1a2525]"
             }`}
           >
@@ -655,7 +662,7 @@ export default function MemoryPage() {
             onClick={() => setActiveTab("privacy")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === "privacy"
-                ? "bg-purple-950/60 text-purple-300 border border-purple-700/60 shadow-sm"
+                ? "bg-[#0f766e] text-white border border-[#0f766e] shadow-sm"
                 : "text-[#95a8a8] hover:text-white hover:bg-[#1a2525]"
             }`}
           >
@@ -693,7 +700,7 @@ export default function MemoryPage() {
                       onClick={() => setImportanceFilter(imp)}
                       className={`px-2.5 py-1 rounded-md text-xs font-medium capitalize transition-all ${
                         importanceFilter === imp
-                          ? "bg-purple-900/60 text-purple-200 border border-purple-600"
+                          ? "bg-[#0f766e] text-white border border-[#0f766e]"
                           : "bg-[#1a2525] text-slate-400 hover:text-white border border-[#273636]"
                       }`}
                     >
@@ -937,12 +944,12 @@ export default function MemoryPage() {
         {activeTab === "curator" && (
           <div className="space-y-8">
             {/* Curator Hero / Trigger */}
-            <div className="p-6 rounded-2xl bg-gradient-to-r from-purple-950/40 via-indigo-950/20 to-[#141d1d] border border-purple-800/40 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="p-6 rounded-2xl bg-[var(--accent-teal-subtle)] border border-[#0f766e]/35 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                <h2 className="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
                   <span>⚡</span> Autonomous Memory Curator
                 </h2>
-                <p className="text-xs text-[#95a8a8] mt-1 max-w-xl leading-relaxed">
+                <p className="text-xs text-[var(--muted-text)] mt-1 max-w-xl leading-relaxed">
                   The curator scans semantic entries, clusters related thoughts into unified concepts, summarizes aging scratchpads, and soft-deletes obsolete, unretrieved memories according to configured policy thresholds.
                 </p>
               </div>
@@ -951,7 +958,7 @@ export default function MemoryPage() {
                 type="button"
                 disabled={curatorRunning}
                 onClick={handleRunCurator}
-                className="px-5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl text-xs font-semibold shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50"
+                className="px-5 py-2.5 bg-[#0f766e] hover:bg-[#0d9488] text-white rounded-xl text-xs font-semibold shadow-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50"
               >
                 {curatorRunning ? (
                   <>
@@ -1264,7 +1271,7 @@ export default function MemoryPage() {
             <div className="p-5 rounded-xl bg-rose-950/20 border border-rose-900/40 space-y-4">
               <div>
                 <h2 className="text-sm font-semibold text-rose-400 flex items-center gap-2">
-                  <span>⚠️</span> Permanent Vault Erasure ("Right to be Forgotten")
+                  <span>⚠️</span> Permanent Vault Erasure (&ldquo;Right to be Forgotten&rdquo;)
                 </h2>
                 <p className="text-xs text-[#95a8a8] mt-1 leading-relaxed">
                   Permanently purge all long-term memories and curator reports from the database and vector indices. This action is irreversible and immediately wipes all personalized AI grounding context.
@@ -1296,7 +1303,7 @@ export default function MemoryPage() {
             </div>
           </div>
         )}
-      </main>
+      </div>
 
       {/* ========================================================================= */}
       {/* ADD / EDIT MEMORY MODAL */}

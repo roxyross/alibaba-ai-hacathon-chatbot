@@ -1,0 +1,109 @@
+﻿{
+    "testedRevision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted changes",
+    "capturedAt":  "2026-11-26",
+    "command":  "npx playwright test tests/e2e/sidebar_scroll.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/sidebar-account-menu-regression-20261126",
+    "outcome":  "11 passed",
+    "coverage":  "Real Vite UI/Chromium; identity and UI API states mocked; verified actual menu navigation handlers and logout local token clearing; multi-account unsupported state explicitly tested",
+    "screenshots":  [
+                        {
+                            "file":  "account-menu-collapsed-desktop-dark.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "1440x900, collapsed rail",
+                            "theme":  "dark",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "5D14BAA4F8B659077510B19DC198F73A4375CB968B2E609ED2E217A5A7530199"
+                        },
+                        {
+                            "file":  "account-menu-collapsed-desktop-light.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "1440x900, collapsed rail",
+                            "theme":  "light",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "A7134D9212CABB576700B65B10815B6963FEC07FAF1C957596BF7721204A8AE5"
+                        },
+                        {
+                            "file":  "account-menu-desktop-dark.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "6F3FD18646177A8CEF0173B41021EFE46E5A24FD5800A2AC93B5EF6D74622068"
+                        },
+                        {
+                            "file":  "account-menu-desktop-light.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "1DA66CCEB8E9E449014EBF1E53238D5459D82D0246FBA37A90A114A561DD05B6"
+                        },
+                        {
+                            "file":  "account-menu-laptop-dark.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "045AA25E195AF5171533C67DC693D3195AEAC794471F4C65DF0F677B9FF7D2FF"
+                        },
+                        {
+                            "file":  "account-menu-laptop-light.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B24DCA7546FA5E08B51006B2355C8478C42B815E74B96FB092DCEC1F684DAC04"
+                        },
+                        {
+                            "file":  "account-menu-mobile-dark.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "2D3E20013DD2DAE075B3AC06990D85E4200D0C5B4DC1E4CEAD39D34A7961F51E"
+                        },
+                        {
+                            "file":  "account-menu-mobile-light.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "02AC169D9F8884C164574878B005E0E0227FEB47B42192DBE20740F8BED69EAB"
+                        },
+                        {
+                            "file":  "account-menu-tablet-dark.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "DACE0C77FF95284262F411F7D6FDB16006B2B6887F07E6FD5E472BEA25E68AC8"
+                        },
+                        {
+                            "file":  "account-menu-tablet-light.png",
+                            "route":  "/ (Vite shell/account menu)",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "Account menu open",
+                            "test":  "frontend/tests/e2e/sidebar_scroll.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "FA2387459B9AB42DAF27ADBB12710F578499649EB3B0BD03A06216201F8B19EB"
+                        }
+                    ]
+}

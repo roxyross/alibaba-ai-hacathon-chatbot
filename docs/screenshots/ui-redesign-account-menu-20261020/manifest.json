@@ -1,0 +1,141 @@
+﻿{
+    "generated_at":  "2026-10-20",
+    "branch":  "design/roxy-ui-ux-redesign",
+    "base_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "Modified; tested working tree, not committed",
+    "command":  "npx playwright test tests/e2e/sidebar_scroll.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/roxy-ui-account-menu-final-acceptance-20261020",
+    "result":  "11 passed",
+    "apis":  "Authentication identity mocked via existing E2E fixture; logout verified by removal of current local token; no multi-account API exists",
+    "screenshots":  [
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "collapsed desktop rail",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "name":  "collapsed-desktop",
+                                             "height":  900
+                                         },
+                            "theme":  "dark",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-collapsed-desktop-dark.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "collapsed desktop rail",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "name":  "collapsed-desktop",
+                                             "height":  900
+                                         },
+                            "theme":  "light",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-collapsed-desktop-light.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "expanded sidebar",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "name":  "desktop",
+                                             "height":  900
+                                         },
+                            "theme":  "dark",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-desktop-dark.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "expanded sidebar",
+                            "viewport":  {
+                                             "width":  1440,
+                                             "name":  "desktop",
+                                             "height":  900
+                                         },
+                            "theme":  "light",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-desktop-light.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "expanded sidebar",
+                            "viewport":  {
+                                             "width":  1024,
+                                             "name":  "laptop",
+                                             "height":  768
+                                         },
+                            "theme":  "dark",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-laptop-dark.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "expanded sidebar",
+                            "viewport":  {
+                                             "width":  1024,
+                                             "name":  "laptop",
+                                             "height":  768
+                                         },
+                            "theme":  "light",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-laptop-light.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "mobile drawer",
+                            "viewport":  {
+                                             "width":  390,
+                                             "name":  "mobile",
+                                             "height":  844
+                                         },
+                            "theme":  "dark",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-mobile-dark.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "mobile drawer",
+                            "viewport":  {
+                                             "width":  390,
+                                             "name":  "mobile",
+                                             "height":  844
+                                         },
+                            "theme":  "light",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-mobile-light.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "expanded sidebar",
+                            "viewport":  {
+                                             "width":  768,
+                                             "name":  "tablet",
+                                             "height":  1024
+                                         },
+                            "theme":  "dark",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-tablet-dark.png"
+                        },
+                        {
+                            "surface":  "Sidebar account menu",
+                            "state":  "expanded sidebar",
+                            "viewport":  {
+                                             "width":  768,
+                                             "name":  "tablet",
+                                             "height":  1024
+                                         },
+                            "theme":  "light",
+                            "browser":  "Playwright Chromium desktop-standard",
+                            "result":  "PASS",
+                            "screenshot":  "account-menu-tablet-light.png"
+                        }
+                    ]
+}

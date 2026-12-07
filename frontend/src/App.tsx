@@ -26,6 +26,7 @@ import { DocumentUpload } from './components/DocumentUpload';
 import { Calculator } from './components/Calculator/Calculator';
 import { CalendarView } from './components/Calendar/CalendarView';
 import { SettingsModal } from './components/SettingsModal';
+import type { TabKey } from './components/SettingsModal/SettingsModal';
 import { ToastContainer, type ToastMessage } from './components/common/Toast';
 import { PricingPage } from './components/PricingPage/PricingPage';
 import { ImageStudio } from './components/ImageStudio/ImageStudio';
@@ -63,6 +64,27 @@ const API_BASE =
 const RUNTIME_URL =
   (import.meta as { env: { VITE_RUNTIME_URL?: string } }).env.VITE_RUNTIME_URL ||
   API_BASE;
+
+const DEFAULT_MODEL_SELECTION: ModelSelection = { provider: 'gemini', model: 'gemini-4-argon' };
+
+function readPreferredModelSelection(): ModelSelection {
+  if (typeof window === 'undefined') return DEFAULT_MODEL_SELECTION;
+  try {
+    const stored = localStorage.getItem('roxy_model_selection');
+    if (!stored) return DEFAULT_MODEL_SELECTION;
+    const parsed = JSON.parse(stored) as Partial<ModelSelection>;
+    if (
+      typeof parsed.provider === 'string' && parsed.provider.length > 0 && parsed.provider.length <= 80 &&
+      typeof parsed.model === 'string' && parsed.model.length > 0 && parsed.model.length <= 160 &&
+      parsed.provider !== 'runtime' && parsed.model !== 'coordinator'
+    ) {
+      return { provider: parsed.provider, model: parsed.model };
+    }
+  } catch {
+    // A malformed local preference should fall back to the existing default model.
+  }
+  return DEFAULT_MODEL_SELECTION;
+}
 
 const WORKSPACE_LABELS: Record<AppView, string> = {
   chat: 'Chat',
@@ -148,10 +170,15 @@ export function ChatScreen() {
   const [mode, setMode] = useState<'chat' | 'task'>('chat');
 
   // Default to Google Gemini 4 Argon
-  const [modelSelection, setModelSelection] = useState<ModelSelection | null>({
-    provider: 'gemini',
-    model: 'gemini-4-argon',
-  });
+  const [modelSelection, setModelSelection] = useState<ModelSelection | null>(readPreferredModelSelection);
+  useEffect(() => {
+    try {
+      if (modelSelection) localStorage.setItem('roxy_model_selection', JSON.stringify(modelSelection));
+      else localStorage.removeItem('roxy_model_selection');
+    } catch {
+      // Model preference persistence is optional and must not interrupt chat.
+    }
+  }, [modelSelection]);
   const [activeView, setActiveView] = useState<AppView>(() => {
     if (typeof window !== 'undefined' && window.location.pathname.startsWith('/code-studio')) {
       return 'coding';
@@ -231,6 +258,7 @@ export function ChatScreen() {
 
   // Settings Modal state
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [settingsInitialTab, setSettingsInitialTab] = useState<TabKey>('profile');
 
   // Warm Greeting banner state
   const [warmGreeting, setWarmGreeting] = useState<string | null>(null);
@@ -399,7 +427,7 @@ export function ChatScreen() {
   useEffect(() => {
     if (!sidebarOpen) return;
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !e.defaultPrevented) {
         setSidebarOpen(false);
       }
     };
@@ -502,7 +530,7 @@ export function ChatScreen() {
   // After a turn completes in a brand-new session, adopt it
   // as the active session so the sidebar highlights it.
   const handleSend = useCallback(
-    async (text: string) => {
+    async (text: string, sessionOverride?: ChatSession) => {
       // Free 1-prompt preview check for unauthenticated guests
       if (!accessToken && !user) {
         const GUEST_PROMPT_KEY = 'roxy_guest_prompt_count';
@@ -528,7 +556,7 @@ export function ChatScreen() {
       }
 
       const activeModel = modelSelection ?? { provider: 'runtime', model: 'coordinator' };
-      let session = activeSession;
+      let session = sessionOverride ?? activeSession;
       if (!session && (accessToken || user)) {
         try {
           const isPureGreeting = Boolean(detected) && text.trim().split(/\s+/).length <= 5;
@@ -591,10 +619,11 @@ export function ChatScreen() {
 
         const promptText = `Initiating Task: ${taskConfig.title}\nCategory: ${taskConfig.category}\nExecution Strategy: ${taskConfig.mode}\nTarget Device: ${taskConfig.targetDevice || 'host'}\n\nObjective & Instructions:\n${taskConfig.initialPrompt}`;
         setTimeout(() => {
-          void handleSend(promptText);
+          void handleSend(promptText, newSession);
         }, 120);
       } catch (err) {
         addToast('error', `Failed to initialize task: ${(err as Error).message}`);
+        throw err;
       }
     },
     [addToast, createSession, handleSend, modelSelection],
@@ -710,7 +739,7 @@ export function ChatScreen() {
   }, [activeSession, history.messages, chat.messages, chat.isStreaming, pinnedMessageIds, optimisticTurn]);
 
   return (
-    <div className={`app${sidebarOpen ? ' app--sidebar-open' : ''}`}>
+    <div className={`app${sidebarOpen ? ' app--sidebar-open' : ''}${activeView === 'coding' ? ' app--code-studio' : ''}${activeView === 'device_hub' ? ' app--device-hub' : ''}`}>
       {/* Mobile overlay behind sidebar */}
       {sidebarOpen && (
         <div
@@ -733,12 +762,17 @@ export function ChatScreen() {
         }}
         isAuthenticated={!!(accessToken || user)}
         onOpenAuth={openAuth}
+        onOpenSettings={(tab) => {
+          setSettingsInitialTab(tab ?? 'profile');
+          setIsSettingsOpen(true);
+        }}
         activeSessionId={activeSession?.id ?? null}
         activeView={activeView}
         mode={mode}
         sessions={sessions}
         loading={sessionsLoading}
         error={sessionsError}
+        onRetrySessions={() => void refreshSessions()}
         onRename={renameSession}
         onRemove={handleDeleteSession}
         onTogglePin={(id, pinned) => togglePinSession(id, pinned)}
@@ -1125,6 +1159,8 @@ export function ChatScreen() {
             accessToken={accessToken}
             onBack={() => setActiveView('chat')}
             onSendToChat={(text) => handleSend(text)}
+            theme={theme}
+            onToggleTheme={toggleTheme}
           />
         ) : activeView === 'memory' ? (
           <MemoryStudio
@@ -1148,6 +1184,8 @@ export function ChatScreen() {
             accessToken={accessToken}
             onBack={() => setActiveView('chat')}
             onSendToChat={(text) => handleSend(text)}
+            theme={theme}
+            onToggleTheme={toggleTheme}
           />
         ) : activeView === 'control_center' ? (
           <ControlCenter
@@ -1212,6 +1250,7 @@ export function ChatScreen() {
                   mode={mode}
                   accessToken={accessToken}
                   activeSessionId={activeSession?.id ?? null}
+                  loadedHistorySessionId={history.loadedSessionId}
                   taskTitle={activeSession?.title ? activeSession.title.replace(/^\[Task\]\s*/, '') : undefined}
                   onNavigateView={setActiveView}
                   onClearConversation={handleNewChat}
@@ -1266,6 +1305,7 @@ export function ChatScreen() {
               mode={mode}
               accessToken={accessToken}
               activeSessionId={activeSession?.id ?? null}
+              loadedHistorySessionId={history.loadedSessionId}
               taskTitle={activeSession?.title ? activeSession.title.replace(/^\[Task\]\s*/, '') : undefined}
               onNavigateView={setActiveView}
               onClearConversation={handleNewChat}
@@ -1295,6 +1335,7 @@ export function ChatScreen() {
       {/* Settings & Preferences Modal */}
       <SettingsModal
         isOpen={isSettingsOpen}
+        initialTab={settingsInitialTab}
         onClose={() => setIsSettingsOpen(false)}
         userEmail={user?.email}
         accessToken={accessToken}

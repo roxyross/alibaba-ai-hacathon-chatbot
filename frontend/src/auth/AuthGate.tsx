@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { getOAuthStartUrl, API_BASE } from './api';
 import './AuthGate.css';
@@ -157,6 +157,30 @@ export const AuthGate: React.FC<AuthGateProps> = ({
       });
   }, [verify, completeOAuth]);
 
+  // Escape dismissal and focus restoration when opened as a modal
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!isModal || !isOpen) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    emailInputRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.requestAnimationFrame(() => {
+        previouslyFocused?.focus();
+      });
+    };
+  }, [isModal, isOpen]);
+
   // If in modal mode and closed or authenticated, render nothing
   if (isModal && (!isOpen || (user && accessToken))) {
     return null;
@@ -246,10 +270,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 Email
               </label>
               <input
+                ref={emailInputRef}
                 id="auth-email"
                 type="email"
                 required
-                autoFocus
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -294,29 +318,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <span>Continue with GitHub</span>
             </button>
 
-            <div className="auth-gate__divider" role="separator" style={{ margin: '1rem 0 0.75rem 0' }}>
+            <div className="auth-gate__divider" role="separator">
               <span>or instant access</span>
             </div>
 
             <button
               type="button"
-              className="auth-gate__submit"
-              style={{
-                background: 'linear-gradient(135deg, #2563eb, #7c3aed)',
-                border: 'none',
-                color: '#ffffff',
-                fontWeight: 600,
-                fontSize: '0.95rem',
-                padding: '0.75rem 1rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.5rem',
-                cursor: 'pointer',
-                borderRadius: '8px',
-                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.35)',
-                transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-              }}
+              className="auth-gate__submit auth-gate__submit--demo"
               onClick={async () => {
                 try {
                   setPhase('verifying');
@@ -340,40 +348,29 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <span>⚡ Enter Instantly (Demo Access)</span>
             </button>
 
-            <details
-              style={{
-                marginTop: '0.85rem',
-                padding: '0.6rem 0.85rem',
-                background: 'rgba(30, 41, 59, 0.6)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '8px',
-                fontSize: '0.78rem',
-                color: '#94a3b8',
-                textAlign: 'left',
-              }}
-            >
-              <summary style={{ cursor: 'pointer', color: '#93c5fd', fontWeight: 500 }}>
-                ℹ️ Setup Guide: Google & GitHub OAuth Redirect URIs
+            <details className="auth-gate__setup-guide">
+              <summary className="auth-gate__setup-summary">
+                ℹ️ Setup Guide: Google &amp; GitHub OAuth Redirect URIs
               </summary>
-              <ul style={{ margin: '0.5rem 0 0 0', paddingLeft: '1.2rem', lineHeight: 1.6 }}>
+              <ul className="auth-gate__setup-list">
                 <li>
                   <strong>Google (Error 400: redirect_uri_mismatch):</strong> In Google Cloud Console, under <em>Authorized redirect URIs</em>, make sure you include <code>/callback</code>:
                   <br />
-                  • Local: <code style={{ color: '#60a5fa' }}>http://localhost:8000/api/v1/auth/oauth/google/callback</code>
+                  • Local: <code>http://localhost:8000/api/v1/auth/oauth/google/callback</code>
                   <br />
-                  • Cloud/Vercel: <code style={{ color: '#60a5fa' }}>https://roxy-personal-ai-backend.vercel.app/api/v1/auth/oauth/google/callback</code>
+                  • Cloud/Vercel: <code>https://roxy-personal-ai-backend.vercel.app/api/v1/auth/oauth/google/callback</code>
                 </li>
-                <li style={{ marginTop: '0.35rem' }}>
-                  <strong>Google ("Access blocked: app in testing"):</strong> Go to <em>Google Auth Platform → Audience (or OAuth consent screen) → Test users</em>, and click <strong>+ Add users</strong> to add your Gmail address (e.g. <code style={{ color: '#60a5fa' }}>rijjienterprise@gmail.com</code>).
+                <li>
+                  <strong>Google ("Access blocked: app in testing"):</strong> Go to <em>Google Auth Platform → Audience (or OAuth consent screen) → Test users</em>, and click <strong>+ Add users</strong> to add your Gmail address.
                 </li>
-                <li style={{ marginTop: '0.35rem' }}>
+                <li>
                   <strong>GitHub ("redirect_uri mismatch"):</strong> Set Authorization callback URL in GitHub Developer Settings to:
                   <br />
-                  • Local: <code style={{ color: '#60a5fa' }}>http://localhost:8000/api/v1/auth/oauth/github/callback</code>
+                  • Local: <code>http://localhost:8000/api/v1/auth/oauth/github/callback</code>
                   <br />
-                  • Cloud/Vercel: <code style={{ color: '#60a5fa' }}>https://roxy-personal-ai-backend.vercel.app/api/v1/auth/oauth/github/callback</code>
+                  • Cloud/Vercel: <code>https://roxy-personal-ai-backend.vercel.app/api/v1/auth/oauth/github/callback</code>
                 </li>
-                <li style={{ marginTop: '0.35rem' }}>
+                <li>
                   <strong>⚡ Instant Access:</strong> You can always click <strong>⚡ Enter Instantly (Demo Access)</strong> above to enter and test immediately without configuring OAuth!
                 </li>
               </ul>
@@ -387,22 +384,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
         {phase === 'pending' && (
           <div className="auth-gate__form">
-            <div
-              style={{
-                background: 'rgba(59, 130, 246, 0.08)',
-                border: '1px solid rgba(59, 130, 246, 0.25)',
-                borderRadius: '10px',
-                padding: '1.25rem',
-                marginBottom: '1.25rem',
-                textAlign: 'center',
-              }}
-            >
-              <span style={{ fontSize: '2rem', display: 'block', marginBottom: '0.5rem' }}>📬</span>
-              <p style={{ margin: '0 0 0.5rem 0', fontWeight: 600, color: '#f8fafc', fontSize: '1.05rem' }}>
+            <div className="auth-gate__inbox-card">
+              <span className="auth-gate__inbox-icon">📬</span>
+              <p className="auth-gate__inbox-title">
                 Check your Email Inbox
               </p>
-              <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.9rem', lineHeight: 1.5 }}>
-                We sent a sign-in link and verification code to <strong style={{ color: '#60a5fa' }}>{email}</strong>.
+              <p className="auth-gate__inbox-desc">
+                We sent a sign-in link and verification code to <strong>{email}</strong>.
                 Click the link in your email or enter the code below to complete sign-in.
               </p>
             </div>
@@ -417,9 +405,9 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   /* error already in context */
                 }
               }}
-              style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+              className="auth-gate__form"
             >
-              <label htmlFor="token-input" style={{ fontSize: '0.85rem', color: '#cbd5e1', fontWeight: 500 }}>
+              <label htmlFor="token-input" className="auth-gate__label">
                 Verification Code / Token from Email:
               </label>
               <input
@@ -432,38 +420,17 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 autoFocus
               />
               <button type="submit" className="auth-gate__submit" disabled={!manualToken.trim()}>
-                Verify & Sign In
+                Verify &amp; Sign In
               </button>
             </form>
 
             {devToken && (
-              <div
-                style={{
-                  marginTop: '1rem',
-                  padding: '0.85rem 1rem',
-                  background: 'rgba(37, 99, 235, 0.12)',
-                  border: '1px solid rgba(59, 130, 246, 0.35)',
-                  borderRadius: '8px',
-                  fontSize: '0.85rem',
-                  color: '#93c5fd',
-                  textAlign: 'left',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <span style={{ fontWeight: 600, color: '#60a5fa' }}>⚡ Direct Sign-in Code:</span>
+              <div className="auth-gate__dev-token-box">
+                <div className="auth-gate__dev-token-head">
+                  <span className="auth-gate__dev-token-title">⚡ Direct Sign-in Code:</span>
                   <button
                     type="button"
-                    style={{
-                      background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
-                      border: 'none',
-                      color: '#fff',
-                      borderRadius: '5px',
-                      padding: '0.35rem 0.75rem',
-                      fontSize: '0.8rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      whiteSpace: 'nowrap',
-                    }}
+                    className="auth-gate__dev-token-btn"
                     onClick={async () => {
                       setManualToken(devToken);
                       try {
@@ -473,13 +440,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       }
                     }}
                   >
-                    Auto-Fill & Sign In
+                    Auto-Fill &amp; Sign In
                   </button>
                 </div>
-                <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.78rem', color: '#cbd5e1' }}>
+                <p className="auth-gate__hint">
                   If your email provider delays delivery or flags it as spam, use this direct code:
                 </p>
-                <code style={{ fontSize: '0.75rem', color: '#93c5fd', wordBreak: 'break-all', display: 'block', background: 'rgba(0,0,0,0.25)', padding: '0.35rem 0.5rem', borderRadius: '4px' }}>
+                <code className="auth-gate__dev-token-code">
                   {devToken}
                 </code>
               </div>
@@ -517,7 +484,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
   if (isModal) {
     return (
-      <div className="auth-modal-overlay" onClick={onClose}>
+      <div
+        className="auth-modal-overlay"
+        onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Sign in to ROXY AI"
+      >
         {panelContent}
       </div>
     );

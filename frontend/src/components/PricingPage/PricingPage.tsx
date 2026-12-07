@@ -88,7 +88,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ accessToken, onBack, o
     if (planId === 'free') {
       try {
         if (accessToken) {
-          await fetch(`${API_BASE}/billing/subscribe`, {
+          const response = await fetch(`${API_BASE}/billing/subscribe`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -96,14 +96,16 @@ export const PricingPage: React.FC<PricingPageProps> = ({ accessToken, onBack, o
             },
             body: JSON.stringify({ plan_id: 'free' }),
           });
-          setSuccessMessage('Free plan active! Enjoy unlimited local chat and voice input.');
+          if (!response.ok) {
+            throw new Error('Could not confirm the free plan with the account service.');
+          }
         } else {
           setSuccessMessage('Free plan active! Sign in to sync across devices and access document memory.');
         }
         onSelectPlan?.('free');
-      } catch {
-        setSuccessMessage('Free plan activated.');
-        onSelectPlan?.('free');
+        if (accessToken) setSuccessMessage('Free plan active! Enjoy local chat and voice input.');
+      } catch (error) {
+        setErrorMessage(error instanceof Error ? error.message : 'Could not activate the free plan.');
       } finally {
         setLoadingPlan(null);
       }
@@ -111,11 +113,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ accessToken, onBack, o
     }
 
     if (planId === 'team') {
-      setTimeout(() => {
-        setLoadingPlan(null);
-        setSuccessMessage('Sales inquiry submitted. Our team will contact you within 24 hours.');
-        onSelectPlan?.('team');
-      }, 500);
+      setErrorMessage('Team sales inquiries are not connected in this workspace. No inquiry was submitted.');
+      setLoadingPlan(null);
       return;
     }
 

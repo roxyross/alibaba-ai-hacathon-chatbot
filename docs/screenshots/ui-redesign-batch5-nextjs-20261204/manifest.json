@@ -1,0 +1,77 @@
+﻿{
+    "batch":  "ui-redesign-batch5-nextjs-20261204",
+    "generatedAt":  "2026-12-07T18:57:02.8673104+05:00",
+    "count":  14,
+    "screenshots":  [
+                        {
+                            "file":  "nextjs-audit-1440-dark.png",
+                            "bytes":  69723,
+                            "sha256":  "afab9ac577648da52d1da335c799ac59ac92ea37e9d8de38b593314e5cdf2f71"
+                        },
+                        {
+                            "file":  "nextjs-audit-1440-light.png",
+                            "bytes":  68350,
+                            "sha256":  "244090be3ccf67f3298dce5dc37fa5ea4266ac7cf95f200f7ce13effad75edb9"
+                        },
+                        {
+                            "file":  "nextjs-coding-desktop-dark.png",
+                            "bytes":  61228,
+                            "sha256":  "023340b9618894da1f284654f0da7a02eea52759d0d9c974ab2b88c08301d3a3"
+                        },
+                        {
+                            "file":  "nextjs-coding-desktop-light.png",
+                            "bytes":  58716,
+                            "sha256":  "1653480e90023e975e6ea6f7764cc47ce74848f70911681f2bcf889fb63f9a86"
+                        },
+                        {
+                            "file":  "nextjs-memory-1440-dark.png",
+                            "bytes":  69595,
+                            "sha256":  "b163e0c4bc407730c21912d1d0f053db78b1bf9d4d561db071b5241e78d511f9"
+                        },
+                        {
+                            "file":  "nextjs-memory-1440-light.png",
+                            "bytes":  68976,
+                            "sha256":  "6e7eed0190f4d43c40e586aaed77653d28da0a7154b25b7799707fb1757573a4"
+                        },
+                        {
+                            "file":  "nextjs-mobile-360-drawer.png",
+                            "bytes":  33963,
+                            "sha256":  "a9d09719ec1b40c14d0b352b3e8f955593cacc7a83474f1d3a03898f29c34861"
+                        },
+                        {
+                            "file":  "nextjs-nav-all-19-desktop-light.png",
+                            "bytes":  92741,
+                            "sha256":  "fcfb381b1f8884d8429e160d8edaf44a44b392090be6b333b7066394155be1f1"
+                        },
+                        {
+                            "file":  "nextjs-pricing-1440-light.png",
+                            "bytes":  88051,
+                            "sha256":  "913376facb0c157597f61a898725b64514d9abb733498f8f947722c13ef779cf"
+                        },
+                        {
+                            "file":  "nextjs-root-1440-light.png",
+                            "bytes":  54705,
+                            "sha256":  "32c81a2b227c9b45471061952a09f4031be2bd6fb45d97ddf24ce6339c3b5eab"
+                        },
+                        {
+                            "file":  "nextjs-root-360-light.png",
+                            "bytes":  26960,
+                            "sha256":  "f867c42e160dbe3e4ea9f0d594c9ec3f207858557e8de7ed66e17a8cabaec4e3"
+                        },
+                        {
+                            "file":  "nextjs-scheduled-jobs-360-light.png",
+                            "bytes":  27472,
+                            "sha256":  "50e2d00adc9c0728f9879c9973c847280ca5b28ea7cd0ddaac3403a8b654af22"
+                        },
+                        {
+                            "file":  "nextjs-workspace-hub-1440-light.png",
+                            "bytes":  45742,
+                            "sha256":  "15a3ca005f0b2bfdddcd6e910d0434ad0c12aa268f74a961be6612c20fc676d2"
+                        },
+                        {
+                            "file":  "nextjs-workspace-hub-360-light.png",
+                            "bytes":  34283,
+                            "sha256":  "47456ce6240d29031d4fb81b50bcefbc795b2018c5d8629da90b6944b1f920c3"
+                        }
+                    ]
+}

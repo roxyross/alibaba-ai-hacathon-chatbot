@@ -1,0 +1,387 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "date":  "2026-11-11",
+    "test_command":  "npx playwright test tests/e2e/knowledge_vault_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/knowledge-vault-redesign-accepted-20261111",
+    "browser":  "Playwright Chromium",
+    "backend":  "Document list/upload/query/delete APIs mocked; no live document service or vector store",
+    "screenshots":  [
+                        {
+                            "file":  "knowledge-vault-populated-desktop-1920-dark.png",
+                            "sha256":  "863a1443f83f6d5a6698b303bf6eba8d9f9134af349a4e294095c40122f44190",
+                            "viewport":  "desktop-1920",
+                            "dimensions":  {
+                                               "height":  1080,
+                                               "width":  1920
+                                           },
+                            "theme":  "dark",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-desktop-1920-light.png",
+                            "sha256":  "b70d9ab1a910e1474900ecd152a2ee729a8eb1d37dfc89e868a98849ef959b0a",
+                            "viewport":  "desktop-1920",
+                            "dimensions":  {
+                                               "height":  1080,
+                                               "width":  1920
+                                           },
+                            "theme":  "light",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-laptop-1024-dark.png",
+                            "sha256":  "0f1bd69484b683a290716596ab55510e5472c59959bd5b8ba108ba1c04f5efb2",
+                            "viewport":  "laptop-1024",
+                            "dimensions":  {
+                                               "height":  768,
+                                               "width":  1024
+                                           },
+                            "theme":  "dark",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-laptop-1024-light.png",
+                            "sha256":  "d657e67bfe39722f92f53ecaeb2c52e1fa015849ccc94e61b460f521563ef24a",
+                            "viewport":  "laptop-1024",
+                            "dimensions":  {
+                                               "height":  768,
+                                               "width":  1024
+                                           },
+                            "theme":  "light",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-desktop-1920-dark.png",
+                            "sha256":  "e179313fbac3d1bc00e1bea8fb0733cd5136bd8acf5ca358f148f7c0a7122a9e",
+                            "viewport":  "desktop-1920",
+                            "dimensions":  {
+                                               "height":  1080,
+                                               "width":  1920
+                                           },
+                            "theme":  "dark",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-desktop-1920-light.png",
+                            "sha256":  "418d1540b68df2c794682c31e957a74108d39ccf5b1fa4b7a72c620e1ad114da",
+                            "viewport":  "desktop-1920",
+                            "dimensions":  {
+                                               "height":  1080,
+                                               "width":  1920
+                                           },
+                            "theme":  "light",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-laptop-1024-dark.png",
+                            "sha256":  "2c2cf8b661d1c8a9202f3ba7bc1133c9f923cee8e287382e6c83b2a8e9b1a68f",
+                            "viewport":  "laptop-1024",
+                            "dimensions":  {
+                                               "height":  768,
+                                               "width":  1024
+                                           },
+                            "theme":  "dark",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-laptop-1024-light.png",
+                            "sha256":  "0daf9ddf1b60d8fdc4bb64d60f933445132471f1773bc961ff3fee0c865efc2b",
+                            "viewport":  "laptop-1024",
+                            "dimensions":  {
+                                               "height":  768,
+                                               "width":  1024
+                                           },
+                            "theme":  "light",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-desktop-1440-dark.png",
+                            "sha256":  "e0aadd0ca930b278cc40c76a38563965e5e41f6a820af386ed9d954c4afd6873",
+                            "viewport":  "desktop-1440",
+                            "dimensions":  {
+                                               "height":  900,
+                                               "width":  1440
+                                           },
+                            "theme":  "dark",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-desktop-1440-light.png",
+                            "sha256":  "ef6e07ac6fc5d55a1e2fa465ee65f109635a1e524a359c49b675991d7d511da2",
+                            "viewport":  "desktop-1440",
+                            "dimensions":  {
+                                               "height":  900,
+                                               "width":  1440
+                                           },
+                            "theme":  "light",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-mobile-390-dark.png",
+                            "sha256":  "b51162ef88e130394688c32e678a91669985b285b20750199350bf5beed52a49",
+                            "viewport":  "mobile-390",
+                            "dimensions":  {
+                                               "height":  844,
+                                               "width":  390
+                                           },
+                            "theme":  "dark",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-mobile-390-light.png",
+                            "sha256":  "6aa1d426615311b7a2aa2c089beaee998aee9f064bbb7bc53c0ed3f2fac79de8",
+                            "viewport":  "mobile-390",
+                            "dimensions":  {
+                                               "height":  844,
+                                               "width":  390
+                                           },
+                            "theme":  "light",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-mobile-360-dark.png",
+                            "sha256":  "651a3b3667b3ecaedf2e0aeaaf916b3668ddc6368d600d1749f29e566fd98f35",
+                            "viewport":  "mobile-360",
+                            "dimensions":  {
+                                               "height":  800,
+                                               "width":  360
+                                           },
+                            "theme":  "dark",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-mobile-360-light.png",
+                            "sha256":  "d656ba362d9a78bbb7d5f76f9e49a8a82628e52e579de2b9f19b0bd316a3a04b",
+                            "viewport":  "mobile-360",
+                            "dimensions":  {
+                                               "height":  800,
+                                               "width":  360
+                                           },
+                            "theme":  "light",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-390-chat-input.png",
+                            "sha256":  "dc11b8698301785b60aa42cd9c46ad738a13ea0378ebe734d129939b26e0c449",
+                            "viewport":  "mobile-390",
+                            "dimensions":  {
+                                               "height":  844,
+                                               "width":  390
+                                           },
+                            "theme":  "dark",
+                            "state":  "chat composer scrolled into viewport",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-390-dark.png",
+                            "sha256":  "9051c7afb374fa1155ede816d8b16dbb33c82f2475a4f3ce33fba12977ea9c0f",
+                            "viewport":  "mobile-390",
+                            "dimensions":  {
+                                               "height":  844,
+                                               "width":  390
+                                           },
+                            "theme":  "dark",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-390-light.png",
+                            "sha256":  "5fb2010e7394da4edf4cf2a670e00b6ed302b49945656f3f3f0412a2b63d3ffb",
+                            "viewport":  "mobile-390",
+                            "dimensions":  {
+                                               "height":  844,
+                                               "width":  390
+                                           },
+                            "theme":  "light",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-360-chat-input.png",
+                            "sha256":  "4da7944f76f530aa1824cafba4f9fd44911f4da075d21248302915bec472d0fd",
+                            "viewport":  "mobile-360",
+                            "dimensions":  {
+                                               "height":  800,
+                                               "width":  360
+                                           },
+                            "theme":  "dark",
+                            "state":  "chat composer scrolled into viewport",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-360-dark.png",
+                            "sha256":  "0a246810becaf633e8857185c0557b024bfaf6a1735b2450a89384b75f95a7ad",
+                            "viewport":  "mobile-360",
+                            "dimensions":  {
+                                               "height":  800,
+                                               "width":  360
+                                           },
+                            "theme":  "dark",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-mobile-360-light.png",
+                            "sha256":  "b605cd03f64c8478745cc811a11d48369144b8f01d58688947ca88dff8de3984",
+                            "viewport":  "mobile-360",
+                            "dimensions":  {
+                                               "height":  800,
+                                               "width":  360
+                                           },
+                            "theme":  "light",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-desktop-1440-dark.png",
+                            "sha256":  "eda61a6ac8431faa80e3ab3257c9a494528d69396121a28a2e09790d9f738264",
+                            "viewport":  "desktop-1440",
+                            "dimensions":  {
+                                               "height":  900,
+                                               "width":  1440
+                                           },
+                            "theme":  "dark",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-desktop-1440-light.png",
+                            "sha256":  "755b6b61a7d46b8aaa6f61b7b9022be3590515703a6bdb4442c53f4fcaee4a22",
+                            "viewport":  "desktop-1440",
+                            "dimensions":  {
+                                               "height":  900,
+                                               "width":  1440
+                                           },
+                            "theme":  "light",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-tablet-768-dark.png",
+                            "sha256":  "ff036d1c52f2ca7f8d154d313fa94495aa8fc41e38950838836ffd72590ee950",
+                            "viewport":  "tablet-768",
+                            "dimensions":  {
+                                               "height":  1024,
+                                               "width":  768
+                                           },
+                            "theme":  "dark",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-tablet-768-light.png",
+                            "sha256":  "f9cb4cf4f65784127bced91e30addd695db960f77ae8e23c5072cd24d7afca5e",
+                            "viewport":  "tablet-768",
+                            "dimensions":  {
+                                               "height":  1024,
+                                               "width":  768
+                                           },
+                            "theme":  "light",
+                            "state":  "empty vault",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-tablet-768-chat-input.png",
+                            "sha256":  "afa2d0f1d0ef5156d530e505beac93f5c250e5d1d48033b9a6d5bdc071ec88ac",
+                            "viewport":  "tablet-768",
+                            "dimensions":  {
+                                               "height":  1024,
+                                               "width":  768
+                                           },
+                            "theme":  "dark",
+                            "state":  "chat composer scrolled into viewport",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-tablet-768-dark.png",
+                            "sha256":  "ed0f3249a10cdfb048ee1f9e47d355d8a2d95b279b94122cdc69bccebfbe61c8",
+                            "viewport":  "tablet-768",
+                            "dimensions":  {
+                                               "height":  1024,
+                                               "width":  768
+                                           },
+                            "theme":  "dark",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "knowledge-vault-populated-tablet-768-light.png",
+                            "sha256":  "1e142f28e4b2dbed930735b0a2eee7bc902e4992ca05f2a2b099d729695522b3",
+                            "viewport":  "tablet-768",
+                            "dimensions":  {
+                                               "height":  1024,
+                                               "width":  768
+                                           },
+                            "theme":  "light",
+                            "state":  "populated-document and selected-chat",
+                            "route":  "Knowledge Vault SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        }
+                    ]
+}

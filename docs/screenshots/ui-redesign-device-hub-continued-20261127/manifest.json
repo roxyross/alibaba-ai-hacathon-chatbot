@@ -1,0 +1,194 @@
+﻿{
+    "testedHead":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "capturedOn":  "2026-11-27",
+    "route":  "Universal App Control / Device Hub",
+    "command":  "npx playwright test tests/e2e/device_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/device-hub-load-error-20261127-r3",
+    "result":  "9 passed",
+    "apiMode":  "Mocked device endpoints; no physical device, native bridge, or live backend",
+    "screenshots":  [
+                        {
+                            "file":  "device-hub-desktop-1440-dark-empty.png",
+                            "sha256":  "A121C5C499B97399822FF7A4C6829910F9AC1A9AB1773523B4914CBEF8C33269",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-5160b--and-usable-at-desktop-1440-desktop-standard\\device-hub-desktop-1440-dark-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light.png",
+                            "sha256":  "E5196831F98E733B6A1C8EB2324E0AA6A0DE4AF58FB64B1225264E9C6FD1B94F",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-5160b--and-usable-at-desktop-1440-desktop-standard\\device-hub-desktop-1440-light.png"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light-empty.png",
+                            "sha256":  "E0ADFA9C95AFEDBF62A988F90D3DE34D3BE7D665B8C8D42C2EB8E8A0B6E28D5E",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-5160b--and-usable-at-desktop-1440-desktop-standard\\device-hub-desktop-1440-light-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-dark-empty.png",
+                            "sha256":  "266943D5691456A851C7AA6DBE0867BDEE29ED91C7DDFC2D691F769A8FB1BAA9",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-725f3--and-usable-at-desktop-1920-desktop-standard\\device-hub-desktop-1920-dark-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light.png",
+                            "sha256":  "B34753D78308F0F38786DDA96C1F74A0C033A7C3C20FCD3DA209A3BE54DD439D",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-725f3--and-usable-at-desktop-1920-desktop-standard\\device-hub-desktop-1920-light.png"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light-empty.png",
+                            "sha256":  "4F181DD3970C04C4695887D27425BD87A50FA16D7BBB0C00C7D9A869BD924EB6",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-725f3--and-usable-at-desktop-1920-desktop-standard\\device-hub-desktop-1920-light-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-enrollment-without-issued-token.png",
+                            "sha256":  "C5F024B376CF36685489CE049BDD0C93028B4B8FE0B88D0908CC417AE1923ABB",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "no server-issued pairing token",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-device-d8e8b-ample-pairing-token-as-real-desktop-standard\\device-hub-enrollment-without-issued-token.png"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-dark-empty.png",
+                            "sha256":  "C68E88992A53FB2D647BC4A76E5EF72D0E8277118FB49647748586EAB9E37810",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-626a7-l-and-usable-at-laptop-1024-desktop-standard\\device-hub-laptop-1024-dark-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light.png",
+                            "sha256":  "3D69BEE04A9D69F87EC5A4739136D2DED7D07701350FB9A8FEABA7D6B6231359",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-626a7-l-and-usable-at-laptop-1024-desktop-standard\\device-hub-laptop-1024-light.png"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light-empty.png",
+                            "sha256":  "3AA88701B32AA042A757A9CA3EFB8736E8C8040834A3A4CD3C55EF70EB276999",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-626a7-l-and-usable-at-laptop-1024-desktop-standard\\device-hub-laptop-1024-light-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-list-error-mobile-390.png",
+                            "sha256":  "3846D1344D54BB405872D0A1E2A7FF71CA2C9CEC2D16898F53BC35E0902008F9",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "503 error alert",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-eef79-nd-retries-the-list-request-desktop-standard\\device-hub-list-error-mobile-390.png"
+                        },
+                        {
+                            "file":  "device-hub-list-recovered-mobile-390.png",
+                            "sha256":  "70DA8434AC50DD11B2FBD65135A952845FF65F9723320A44F2415BE3392A92B1",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "successful retry, empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-eef79-nd-retries-the-list-request-desktop-standard\\device-hub-list-recovered-mobile-390.png"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-dark-empty.png",
+                            "sha256":  "BC13C2B105A9D944CD55F2E9FF5477B962138DD5B9DDAF6BFA0552D9489E5436",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-b2e47-ul-and-usable-at-mobile-360-desktop-standard\\device-hub-mobile-360-dark-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light.png",
+                            "sha256":  "6D0FE05D797FCE4355954B4D481572A19DFEDA59C51BBEDDD7D4C49E4B0DFDD7",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-b2e47-ul-and-usable-at-mobile-360-desktop-standard\\device-hub-mobile-360-light.png"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light-empty.png",
+                            "sha256":  "2EA6BD582800067C89481F13069688C9546095558F4414198A15133AAF75345A",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-b2e47-ul-and-usable-at-mobile-360-desktop-standard\\device-hub-mobile-360-light-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-dark-empty.png",
+                            "sha256":  "84A4AC2C1F968C2FEBD59A88657D59FED6B242F6CDB35C0DED24981CA8AA7798",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-2b478-ul-and-usable-at-mobile-390-desktop-standard\\device-hub-mobile-390-dark-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light.png",
+                            "sha256":  "BC7284FFAF7EE08ACF68C4506B65C4F4C70D507CB94E3AA5629A1EF8AE950932",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-2b478-ul-and-usable-at-mobile-390-desktop-standard\\device-hub-mobile-390-light.png"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light-empty.png",
+                            "sha256":  "863ABF2552CB709CA1200B16DF3D1C327E4DF6DA602DC1D4447B0A110750FB5C",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-2b478-ul-and-usable-at-mobile-390-desktop-standard\\device-hub-mobile-390-light-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry.png",
+                            "sha256":  "29B9604F19E3B0784DB8019706E4C91C27B3E8C2B3E84604E0ABBF607C5878D0",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "registered device, unavailable telemetry",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-26c57-try-for-a-registered-device-desktop-standard\\device-hub-registered-device-without-telemetry.png"
+                        },
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry-dark.png",
+                            "sha256":  "FCB794C2C1D8E1F7BBD8F9236411E152643D1885A01AF32802AC92C73F43D3DB",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "registered device, unavailable telemetry",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-26c57-try-for-a-registered-device-desktop-standard\\device-hub-registered-device-without-telemetry-dark.png"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-dark-empty.png",
+                            "sha256":  "154E2BC12A17E7C57F7ACED45D048646B27BE7F61B03B9E2E1EE88AF6B6360EB",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-e2237-ul-and-usable-at-tablet-768-desktop-standard\\device-hub-tablet-768-dark-empty.png"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light.png",
+                            "sha256":  "966BFDE6DF6348370B44BDAA9BEF23A2C2F0756B30C64DD1B0418AEB3204E34F",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-e2237-ul-and-usable-at-tablet-768-desktop-standard\\device-hub-tablet-768-light.png"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light-empty.png",
+                            "sha256":  "665254E6E08D3B201AA04DBE58160AF5CF0E3B778C96145D54E0F860C16828E6",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "empty fleet",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\device-hub-load-error-20261127-r3\\device_hub_redesign-Device-e2237-ul-and-usable-at-tablet-768-desktop-standard\\device-hub-tablet-768-light-empty.png"
+                        }
+                    ]
+}

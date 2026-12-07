@@ -1,0 +1,57 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted working-tree changes",
+    "test_command":  "npx playwright test tests/e2e/study_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/study-redesign-final-20261020",
+    "result":  "6 passed",
+    "coverage":  "1920x1080, 1440x900, 1024x768, 768x1024, 390x844, 360x800; light and dark; empty deck; mocked generator and quiz; answer contrast; keyboard tab semantics not browser-key tested",
+    "api_mode":  "Study APIs mocked by Playwright; no live provider verification",
+    "screenshots":  [
+                        {
+                            "file":  "study-desktop-1440-dark.png",
+                            "sha256":  "B694B8101652FDADC13FF0DF4F077E002F08544415DD0DCB85BDAD53D52CE19F"
+                        },
+                        {
+                            "file":  "study-desktop-1440-light.png",
+                            "sha256":  "E37138AC16FFC684DA4C5447C035D7E95A79E23DA5CA760E86578D9DBEBE589A"
+                        },
+                        {
+                            "file":  "study-desktop-1920-dark.png",
+                            "sha256":  "F178A53C196F0C3C073DF05CE9923D55B369177722971CCF62008256EE02FA66"
+                        },
+                        {
+                            "file":  "study-desktop-1920-light.png",
+                            "sha256":  "34AECA444961448F5CE44BC480300FC911B3432157BF8915898DDEB8C4D4188D"
+                        },
+                        {
+                            "file":  "study-laptop-1024-dark.png",
+                            "sha256":  "591CF4813D581CFAE399AA8F0E814A7863EA896CDBE020E51EE107992396F469"
+                        },
+                        {
+                            "file":  "study-laptop-1024-light.png",
+                            "sha256":  "B0CF1E9D9502A6A048C6F3F1833312C2FA4F5A4207626B6AEA6051D51E9AC0F8"
+                        },
+                        {
+                            "file":  "study-mobile-360-dark.png",
+                            "sha256":  "87F01BE89695E6D0DAD302F8F07C8C5A1FCC6A7827BA300E60CE0EAC63289CBB"
+                        },
+                        {
+                            "file":  "study-mobile-360-light.png",
+                            "sha256":  "757C28AB332B256A2ED27461E868E4218F598DDF38113609A53243DF001D3C96"
+                        },
+                        {
+                            "file":  "study-mobile-390-dark.png",
+                            "sha256":  "F255AD2CEFEBB3DAC00EE94CEAC8C380ADD58D3A634099DDC649FF8161F0BC3B"
+                        },
+                        {
+                            "file":  "study-mobile-390-light.png",
+                            "sha256":  "84F66CFD2752B0CB6852273C45F1A5079FA695688F40918AD2E7B462CCF67D20"
+                        },
+                        {
+                            "file":  "study-tablet-768-dark.png",
+                            "sha256":  "AFAE4859AFA039E3090F8831DEBF6E839D7F239F3CE7B2BD39EFD1C196080909"
+                        },
+                        {
+                            "file":  "study-tablet-768-light.png",
+                            "sha256":  "41960CAB28ED78439C5A430ADD9D684EA60362CD74CB360AF1DE79412D16D1E0"
+                        }
+                    ]
+}

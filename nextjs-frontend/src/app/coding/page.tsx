@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import Link from "next/link";
 
 interface CodeSnippetItem {
   id: string;
@@ -172,12 +173,29 @@ export default function CodingStudioPage() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const tok = localStorage.getItem("roxy_access_token") || localStorage.getItem("access_token");
+    const t = window.setTimeout(() => {
+      const tok = localStorage.getItem("roxy_access_token") || localStorage.getItem("access_token") || localStorage.getItem("roxy.access_token");
       setAccessToken(tok);
-    }
+      const attr = document.documentElement.getAttribute("data-theme");
+      setTheme(attr === "dark" ? "dark" : "light");
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
+
+  const toggleTheme = () => {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next: "light" | "dark" = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("roxy-theme", next);
+    } catch {
+      // Optional theme persistence
+    }
+    setTheme(next);
+  };
 
   const authHeaders = useMemo((): Record<string, string> => {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -213,9 +231,11 @@ export default function CodingStudioPage() {
   }, [accessToken, authHeaders]);
 
   useEffect(() => {
-    if (accessToken) {
-      loadSnippetsAndStats();
-    }
+    if (!accessToken) return;
+    const t = window.setTimeout(() => {
+      void loadSnippetsAndStats();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [accessToken, loadSnippetsAndStats]);
 
   // Execute Code
@@ -464,27 +484,44 @@ export default function CodingStudioPage() {
   }, [snippets, snippetSearch, snippetLangFilter]);
 
   return (
-    <div className="min-h-screen bg-[#f8faf9] text-slate-800 pb-16">
-      {/* Top Header */}
-      <div className="bg-white border-b border-slate-200 sticky top-16 z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] pb-16">
+      {/* Independent Dedicated Code Studio Top Bar */}
+      <div className="bg-[var(--surface)] border-b border-[var(--surface-border)] sticky top-0 z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
+            <div className="flex items-center gap-3 flex-wrap">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-elevated)] hover:border-[#0f766e] text-xs font-semibold text-[var(--foreground)] transition-colors whitespace-nowrap"
+              >
+                <span aria-hidden="true">←</span>
+                <span>Back to Roxy</span>
+              </Link>
               <div className="flex items-center gap-3">
-                <span className="text-2xl p-2 rounded-xl bg-teal-50 border border-teal-200">💻</span>
+                <span className="text-xl p-2 rounded-xl bg-[var(--accent-teal-subtle)] border border-[var(--surface-border)]">💻</span>
                 <div>
-                  <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                    Coding & Execution Studio
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-teal-100 text-[#0d9488] font-semibold">
+                  <h1 className="text-lg sm:text-xl font-bold text-[var(--foreground)] tracking-tight flex items-center gap-2 flex-wrap">
+                    Code Studio Workspace
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--accent-teal-subtle)] text-[var(--accent-teal)] font-semibold">
                       Sandboxed Runtime
                     </span>
                   </h1>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Autonomous developer copilot, multi-language execution playground, and snippet repository
+                  <p className="text-xs text-[var(--muted-text)] mt-0.5">
+                    Dedicated developer copilot, multi-language execution playground, and snippet repository
                   </p>
                 </div>
               </div>
             </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Toggle theme"
+                className="px-2.5 py-1.5 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] hover:bg-[var(--surface-muted)] text-xs font-medium text-[var(--foreground)] cursor-pointer"
+              >
+                {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
+              </button>
 
             {/* Navigation Tabs */}
             <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-medium self-start sm:self-auto">
@@ -527,6 +564,7 @@ export default function CodingStudioPage() {
                 )}
               </button>
             </div>
+            </div>
           </div>
 
           {/* Stats Bar */}
@@ -565,12 +603,12 @@ export default function CodingStudioPage() {
                 <strong>Guest Mode:</strong> You can write and execute code in the sandbox locally, but saving snippets and cloud execution history require signing in.
               </span>
             </div>
-            <a
+            <Link
               href="/"
               className="px-3 py-1 bg-amber-600 text-white rounded-lg font-medium hover:bg-amber-700 transition-colors whitespace-nowrap"
             >
               Sign In
-            </a>
+            </Link>
           </div>
         )}
 

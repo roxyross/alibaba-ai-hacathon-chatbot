@@ -1,0 +1,108 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current Code Studio implementation",
+    "route":  "Code Studio",
+    "command":  "npx playwright test tests/e2e/code_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/code-studio-continuation-20261127-r6",
+    "result":  "9 passed",
+    "viewports":  [
+                      "1920x1080",
+                      "1440x900",
+                      "1024x768",
+                      "768x1024",
+                      "390x844",
+                      "360x800"
+                  ],
+    "themes":  [
+                   "light",
+                   "dark; standalone route root attribute set by test because IDE has no theme toggle"
+               ],
+    "coverage":  "Dedicated full-screen IDE shell, responsive Files/Editor/Agent/Terminal navigation, Back to Roxy; desktop panel pointer/keyboard resizing and collapse, editor load/save fixture, truthful diagnostics-unavailable state, sandbox-rejected terminal response. All coding service APIs are fixtures.",
+    "screenshot_count":  17,
+    "images":  [
+                   {
+                       "file":  "code_studio_redesign-Code--5d510-terminal-command-truthfully-desktop-standard--code-studio-terminal-rejected-command.png",
+                       "sha256":  "240233B6B3EB7D0ADD62DC9DB7AD59AA1FB01EDAED38FC76AAD2A0181A3843FA",
+                       "bytes":  71799
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--621a2-ins-in-bounds-at-mobile-360-desktop-standard--code-studio-mobile-360-agent.png",
+                       "sha256":  "CA1B155C2E56C18977A1341698972E9618E0D6478354E51DAAD84EB982FE3D19",
+                       "bytes":  31459
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--621a2-ins-in-bounds-at-mobile-360-desktop-standard--code-studio-mobile-360-dark.png",
+                       "sha256":  "8FA27070D3F0975AD0F6CDF27835D47A302745A6222CE873F2C181EFFFEBE24C",
+                       "bytes":  21240
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--621a2-ins-in-bounds-at-mobile-360-desktop-standard--code-studio-mobile-360-light.png",
+                       "sha256":  "E6C97AE21703D221F24572A0D25561D4F95168E4AB898856B17080BB6A542107",
+                       "bytes":  21171
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--6cc06-s-in-bounds-at-desktop-1440-desktop-standard--code-studio-desktop-1440-dark.png",
+                       "sha256":  "47B7587C21A038E31F49BDDF9C93023A636F33ADAC00BAAAF991BDA98DE6E7D8",
+                       "bytes":  70291
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--6cc06-s-in-bounds-at-desktop-1440-desktop-standard--code-studio-desktop-1440-light.png",
+                       "sha256":  "8006B0C2EE827187245DC9303AC6B51D4EB02F656B3F2B01B04056B86D3A831A",
+                       "bytes":  70329
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--7e896-ns-in-bounds-at-laptop-1024-desktop-standard--code-studio-laptop-1024-dark.png",
+                       "sha256":  "2901DDB4389673121D5C60636D2C626A2113794FCBB0ACE762B898D5763AE83E",
+                       "bytes":  65899
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--7e896-ns-in-bounds-at-laptop-1024-desktop-standard--code-studio-laptop-1024-light.png",
+                       "sha256":  "A179C60CCDB12BD1928F2BB77362B966996E1B51A12AE7C386D3A33A94024224",
+                       "bytes":  65885
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--8ccaf-ins-in-bounds-at-mobile-390-desktop-standard--code-studio-mobile-390-agent.png",
+                       "sha256":  "09890292E9F5A5DE5BDC996793844D65021C9D3FD740F271C583C52E021CA784",
+                       "bytes":  31875
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--8ccaf-ins-in-bounds-at-mobile-390-desktop-standard--code-studio-mobile-390-dark.png",
+                       "sha256":  "FFC7C8982E12DFBD5F56732ABBF9C669EDA4FF932936E55173BE9DBF7910542D",
+                       "bytes":  21780
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--8ccaf-ins-in-bounds-at-mobile-390-desktop-standard--code-studio-mobile-390-light.png",
+                       "sha256":  "F7FA8623AA9988D0539E85AC9639908EEB44D65CE08A195EE07F4D2B33632D2C",
+                       "bytes":  21818
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--fc8ca-ins-in-bounds-at-tablet-768-desktop-standard--code-studio-tablet-768-agent.png",
+                       "sha256":  "AE19102C93C6E927B77C70C9D42C2463840E17FC1F416E3913786B4E914FF883",
+                       "bytes":  40415
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--fc8ca-ins-in-bounds-at-tablet-768-desktop-standard--code-studio-tablet-768-dark.png",
+                       "sha256":  "7AF3E80F55F18EBE79B15B4AFAFAD690A6401A1EBBEF4DA612209E92E5A32378",
+                       "bytes":  29344
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--fc8ca-ins-in-bounds-at-tablet-768-desktop-standard--code-studio-tablet-768-light.png",
+                       "sha256":  "525C75106A74E0A08C1FF06F467CF2883334226566EAB82F26194F7A34DBECE9",
+                       "bytes":  28744
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--ff2c8-s-in-bounds-at-desktop-1920-desktop-standard--code-studio-desktop-1920-dark.png",
+                       "sha256":  "4185ABBAB83CF4A21AE84528C328A91107A09B0BAA730EA71B8EBF4A69B0A699",
+                       "bytes":  73706
+                   },
+                   {
+                       "file":  "code_studio_redesign-Code--ff2c8-s-in-bounds-at-desktop-1920-desktop-standard--code-studio-desktop-1920-light.png",
+                       "sha256":  "DCAC74CC9384399123C0DD2E122972E9C5A7737991E2D3AB7EE0F7540AA0AA2A",
+                       "bytes":  73500
+                   },
+                   {
+                       "file":  "code_studio_redesign-deskt-1e39b-he-terminal-panel-collapses-desktop-standard--code-studio-resizable-panels.png",
+                       "sha256":  "A2FDEFA8DFC4DEF9840DB1AD43EF958C084EC3F26158890A7F968473EB7DF0FF",
+                       "bytes":  70344
+                   }
+               ]
+}

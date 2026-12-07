@@ -1,0 +1,160 @@
+﻿{
+    "testedRevision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted working-tree changes",
+    "capturedAt":  "2026-11-26",
+    "testCommand":  "npx playwright test tests/e2e/code_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/code-studio-fullscreen-20261126",
+    "testOutcome":  "7 passed",
+    "browser":  "Playwright desktop-standard Chromium; real Vite UI with mocked route/session/runtime fixtures",
+    "limits":  "Workspace tree/file, git, and auth API responses are fixtures; no live coding execution, terminal process, or agent service verified.",
+    "screenshots":  [
+                        {
+                            "file":  "code-studio-mobile-360-agent.png",
+                            "route":  "/code-studio",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "IDE mobile navigation with Agent panel",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "CA1B155C2E56C18977A1341698972E9618E0D6478354E51DAAD84EB982FE3D19"
+                        },
+                        {
+                            "file":  "code-studio-mobile-360-dark.png",
+                            "route":  "/code-studio",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "404C978FD98DE42D1A9DA786A64A5E103F20BE86A58CF5B7B4E74529141F9498"
+                        },
+                        {
+                            "file":  "code-studio-mobile-360-light.png",
+                            "route":  "/code-studio",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "E6C97AE21703D221F24572A0D25561D4F95168E4AB898856B17080BB6A542107"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1440-dark.png",
+                            "route":  "/code-studio",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "2D08B4755D5D5D0152074E44B15DDFEB5986E446795601CC9C239F45345B1FFD"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1440-light.png",
+                            "route":  "/code-studio",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "55C60291A13AF897FAA064B6BF584A59DF131443DB15A6A2D6FD35B591B5C25E"
+                        },
+                        {
+                            "file":  "code-studio-laptop-1024-dark.png",
+                            "route":  "/code-studio",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "A83FF137A8A59DC3231DA785AA6EB4D75D3129C06ABC8CE0D1FB445FCEE5FB7C"
+                        },
+                        {
+                            "file":  "code-studio-laptop-1024-light.png",
+                            "route":  "/code-studio",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "1D829949A1989DC41C06795D69CA9D0067BDB53757BBE4DA220805D85A50195C"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-agent.png",
+                            "route":  "/code-studio",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "IDE mobile navigation with Agent panel",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "09890292E9F5A5DE5BDC996793844D65021C9D3FD740F271C583C52E021CA784"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-dark.png",
+                            "route":  "/code-studio",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "5C868506F1A7301E5BE718ED8C8B69B6DAB8C0AC7AF9B15A38BE1359AA7B97D4"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-light.png",
+                            "route":  "/code-studio",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "F7FA8623AA9988D0539E85AC9639908EEB44D65CE08A195EE07F4D2B33632D2C"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-agent.png",
+                            "route":  "/code-studio",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "IDE mobile navigation with Agent panel",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "AE19102C93C6E927B77C70C9D42C2463840E17FC1F416E3913786B4E914FF883"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-dark.png",
+                            "route":  "/code-studio",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B247271198C2326FF4BC749B4AB34491F38425D4CB9B6244B0EEC269BFFB9FE2"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-light.png",
+                            "route":  "/code-studio",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "525C75106A74E0A08C1FF06F467CF2883334226566EAB82F26194F7A34DBECE9"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1920-dark.png",
+                            "route":  "/code-studio",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "00D696E18EF2323E2B4085924BD7933CBA548E5A3225ED8325EF13EC495E5EA7"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1920-light.png",
+                            "route":  "/code-studio",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "IDE full-screen shell and editor",
+                            "test":  "frontend/tests/e2e/code_studio_redesign.spec.ts",
+                            "result":  "PASS",
+                            "sha256":  "B01B209468602086662503A05F67B56A90B8E259A395F1F705F9D9E6D49B2437"
+                        }
+                    ]
+}

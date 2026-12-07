@@ -1024,6 +1024,27 @@
 
 .session-sidebar__status-box--error {
   color: #ef4444;
+  flex-wrap: wrap;
+}
+
+.session-sidebar__retry-btn {
+  min-height: 40px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 0.45rem;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.session-sidebar__retry-btn:hover {
+  border-color: var(--sidebar-accent);
+}
+
+.session-sidebar__retry-btn:focus-visible {
+  outline: 2px solid var(--sidebar-accent);
+  outline-offset: 2px;
 }
 
 .session-sidebar__spinner {
@@ -1183,6 +1204,170 @@ html[dir="rtl"] .session-sidebar__nav-link {
   text-align: right;
 }
 
+/* Integrated account menu */
+.session-sidebar__footer {
+  display: block;
+  padding: 0.55rem;
+}
+
+.session-sidebar__account-anchor {
+  position: relative;
+  min-width: 0;
+}
+
+.session-sidebar__account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--sidebar-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.session-sidebar__account-trigger:hover,
+.session-sidebar__account-trigger[aria-expanded="true"] {
+  background: var(--sidebar-input-bg);
+  border-color: var(--sidebar-border);
+}
+
+.session-sidebar__account-trigger:focus-visible,
+.session-sidebar__rail-account:focus-visible,
+.session-sidebar__account-menu-item:focus-visible,
+.session-sidebar__account-menu-back:focus-visible,
+.session-sidebar__account-identity:focus-visible {
+  outline: 2px solid var(--sidebar-accent);
+  outline-offset: 2px;
+}
+
+.session-sidebar__avatar {
+  display: inline-flex;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--sidebar-accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.session-sidebar__account-trigger-copy,
+.session-sidebar__identity-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.session-sidebar__account-trigger-copy strong,
+.session-sidebar__identity-copy strong {
+  overflow: hidden;
+  color: var(--sidebar-text);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.session-sidebar__account-trigger-copy small,
+.session-sidebar__identity-copy span,
+.session-sidebar__identity-copy small {
+  overflow: hidden;
+  color: var(--sidebar-muted);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-sidebar__account-menu {
+  position: fixed;
+  z-index: 1200;
+  bottom: calc(100% + 0.45rem);
+  left: 0;
+  width: min(300px, calc(100vw - 1.5rem));
+  max-height: min(72dvh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.45rem;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 0.9rem;
+  background: var(--sidebar-bg);
+  box-shadow: 0 14px 40px rgba(10, 20, 20, 0.2);
+}
+
+.session-sidebar__account-identity,
+.session-sidebar__account-menu-back,
+.session-sidebar__account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--sidebar-text);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.session-sidebar__account-identity:hover,
+.session-sidebar__account-menu-back:hover,
+.session-sidebar__account-menu-item:hover {
+  background: var(--sidebar-input-bg);
+}
+
+.session-sidebar__account-identity > svg { color: var(--sidebar-muted); }
+.session-sidebar__account-menu-item > span:nth-child(2) { flex: 1; }
+.session-sidebar__account-menu-item small,
+.session-sidebar__account-menu-trailing { color: var(--sidebar-muted); font-size: 0.7rem; }
+.session-sidebar__account-menu-item--danger { color: var(--color-error, #b42318); }
+.session-sidebar__account-menu-item:disabled { color: var(--sidebar-muted); cursor: not-allowed; opacity: 0.78; }
+.session-sidebar__account-menu-separator { height: 1px; margin: 0.4rem 0.25rem; background: var(--sidebar-border); }
+.session-sidebar__account-menu-back { font-weight: 650; }
+.session-sidebar__account-current { display: flex; align-items: center; gap: 0.65rem; padding: 0.65rem; }
+.session-sidebar__account-current > span:last-child { display: flex; min-width: 0; flex-direction: column; gap: 0.2rem; }
+.session-sidebar__account-current strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; text-transform: capitalize; }
+.session-sidebar__account-current small { overflow: hidden; color: var(--sidebar-muted); font-size: 0.68rem; text-overflow: ellipsis; white-space: nowrap; }
+.session-sidebar__account-limitation { margin: 0.35rem 0.6rem 0.65rem; color: var(--sidebar-muted); font-size: 0.72rem; line-height: 1.45; }
+.session-sidebar__account-language-list { max-height: min(55dvh, 26rem); overflow-y: auto; }
+
+.session-sidebar__rail-account {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+html[dir="rtl"] .session-sidebar__account-menu-item,
+html[dir="rtl"] .session-sidebar__account-identity,
+html[dir="rtl"] .session-sidebar__account-trigger { text-align: right; }
+
+@media (max-width: 768px) {
+  .session-sidebar__account-menu { width: min(300px, calc(100vw - 2rem)); max-height: min(68dvh, 32rem); }
+  .session-sidebar__account-trigger { min-height: 52px; }
+}
+
 .session-sidebar__nav-icon {
   color: var(--sidebar-muted);
   flex-shrink: 0;
@@ -1265,12 +1450,15 @@ html[dir="rtl"] .session-sidebar__nav-link {
   font-size: 0.775rem;
 }
 
-/* Account Row */
-.session-sidebar__account-row {
-  display: flex;
+/* ==========================================================================
+   4. Footer: Upgrade CTA & Account Controls
+   ========================================================================== */
+.session-sidebar__footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem 0.65rem;
+  gap: 0.4rem;
+  padding: 0.55rem 0.65rem 0.65rem;
   border-top: 1px solid var(--sidebar-border);
   flex-shrink: 0;
   background: var(--sidebar-bg);
@@ -1278,86 +1466,133 @@ html[dir="rtl"] .session-sidebar__nav-link {
   z-index: 10;
 }
 
-.session-sidebar__account-link {
-  flex: 1;
+/* Upgrade CTA — full-width and visually prominent */
+.session-sidebar__upgrade-cta {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: none;
+  background: #0f766e;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.session-sidebar__upgrade-cta:hover {
+  background: #115e59;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.session-sidebar__upgrade-cta:active {
+  transform: translateY(0);
+}
+
+.session-sidebar__upgrade-cta:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+.session-sidebar__upgrade-cta--active {
+  background: #115e59;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .session-sidebar__upgrade-cta {
+  background: #0f766e;
+  box-shadow: 0 2px 10px rgba(20, 184, 166, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .session-sidebar__upgrade-cta:hover {
+  background: #115e59;
+  box-shadow: 0 4px 16px rgba(20, 184, 166, 0.35);
+}
+
+[data-theme="dark"] .session-sidebar__upgrade-cta:focus-visible {
+  outline-color: #2dd4bf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-sidebar__upgrade-cta,
+  .session-sidebar__upgrade-cta:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Footer utility buttons (Language, Usage, Billing) */
+.session-sidebar__footer-btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 2rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.32rem 0.4rem;
+  gap: 0.3rem;
+  padding: 0.38rem 0.4rem;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--sidebar-muted);
   font: inherit;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.14s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
 }
 
-.session-sidebar__account-link:hover {
+.session-sidebar__footer-btn:hover {
   background: var(--sidebar-input-bg);
   color: var(--sidebar-text);
 }
 
-.session-sidebar__account-link:focus-visible {
+.session-sidebar__footer-btn:focus-visible {
   outline: 2px solid var(--sidebar-accent);
   outline-offset: 1px;
 }
 
-.session-sidebar__account-link--active {
+.session-sidebar__footer-btn--active {
   background: var(--sidebar-input-bg);
   color: var(--sidebar-accent);
   font-weight: 600;
 }
 
-.session-sidebar__upgrade-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.32rem 0.55rem;
-  border-radius: 6px;
-  background: rgba(13, 148, 136, 0.1);
-  border: 1px solid rgba(13, 148, 136, 0.25);
-  color: var(--sidebar-accent);
-  font: inherit;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s ease;
+.session-sidebar__footer-btn-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 0.72rem;
 }
 
-.session-sidebar__upgrade-pill:hover {
-  background: var(--sidebar-accent);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+.session-sidebar__lang-btn .session-sidebar__footer-btn-label {
+  max-width: 52px;
 }
 
-.session-sidebar__upgrade-pill:focus-visible {
-  outline: 2px solid var(--sidebar-accent);
-  outline-offset: 1px;
-}
-
-/* Language Selector Dropdown Popover */
+/* Language Selector */
 .session-sidebar__lang-wrap {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  min-width: 0;
+  width: 100%;
   flex-shrink: 0;
 }
 
 .session-sidebar__lang-btn {
-  flex: none !important;
-  gap: 0.25rem !important;
-  padding: 0.32rem 0.45rem !important;
-}
-
-.session-sidebar__lang-label {
-  max-width: 52px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.72rem;
+  flex: none;
 }
 
 .session-sidebar__lang-popover {
@@ -1393,6 +1628,9 @@ html[dir="rtl"] .session-sidebar__lang-popover {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  max-height: min(60vh, 32rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .session-sidebar__lang-popover-item {
@@ -1759,6 +1997,14 @@ html[dir="rtl"] .session-sidebar--collapsed [data-tooltip]:focus-visible::after 
   .session-sidebar__tools-drawer {
     max-height: min(140px, 20vh);
   }
+  .session-sidebar__footer {
+    padding: 0.4rem 0.55rem 0.5rem;
+    gap: 0.3rem;
+  }
+  .session-sidebar__upgrade-cta {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+  }
 }
 
 @media (max-height: 580px) {
@@ -1767,11 +2013,27 @@ html[dir="rtl"] .session-sidebar--collapsed [data-tooltip]:focus-visible::after 
     gap: 0.3rem;
   }
   .session-sidebar__primary-action {
-    display: none; /* Mode switcher tabs provide chat/task switching */
+    gap: 0.3rem;
+  }
+  .session-sidebar__new-chat-btn,
+  .session-sidebar__new-task-btn {
+    min-height: 2rem;
+    padding-block: 0.35rem;
   }
   .session-sidebar__nav-link {
     padding: 0.25rem 0.45rem;
     font-size: 0.775rem;
+  }
+  .session-sidebar__footer {
+    padding: 0.3rem 0.45rem 0.35rem;
+    gap: 0.2rem;
+  }
+  .session-sidebar__upgrade-cta {
+    padding: 0.32rem 0.5rem;
+    font-size: 0.72rem;
+  }
+  .session-sidebar__footer-btn-label {
+    font-size: 0.66rem;
   }
 }
 
@@ -1815,8 +2077,9 @@ html[dir="rtl"] .session-sidebar--collapsed [data-tooltip]:focus-visible::after 
 .session-sidebar__modal {
   width: 100%;
   max-width: 400px;
-  background: var(--sidebar-bg);
-  border: 1px solid var(--sidebar-border);
+  background: var(--color-surface, #faf8f5);
+  color: var(--color-text, #1a1816);
+  border: 1px solid var(--color-border, #e5e1dc);
   border-radius: 12px;
   padding: 1.25rem;
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.25);
@@ -1835,7 +2098,7 @@ html[dir="rtl"] .session-sidebar--collapsed [data-tooltip]:focus-visible::after 
   margin: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--sidebar-text);
+  color: var(--color-text, #1a1816);
 }
 
 .session-sidebar__modal-close {
@@ -1847,20 +2110,20 @@ html[dir="rtl"] .session-sidebar--collapsed [data-tooltip]:focus-visible::after 
   border-radius: 6px;
   border: none;
   background: transparent;
-  color: var(--sidebar-muted);
+  color: var(--color-text-muted, #6b655d);
   cursor: pointer;
   transition: all 0.12s;
 }
 
 .session-sidebar__modal-close:hover {
-  background: var(--sidebar-input-bg);
-  color: var(--sidebar-text);
+  background: var(--color-surface-hover, rgba(0, 0, 0, 0.06));
+  color: var(--color-text, #1a1816);
 }
 
 .session-sidebar__modal-desc {
   margin: 0;
   font-size: 0.8125rem;
-  color: var(--sidebar-muted);
+  color: var(--color-text-muted, #6b655d);
   line-height: 1.45;
 }
 
@@ -1879,8 +2142,8 @@ html[dir="rtl"] .session-sidebar--collapsed [data-tooltip]:focus-visible::after 
   gap: 0.65rem;
   padding: 0.55rem 0.7rem;
   border-radius: 8px;
-  border: 1px solid var(--sidebar-border);
-  background: var(--sidebar-input-bg);
+  border: 1px solid var(--color-border, #e5e1dc);
+  background: var(--color-bg-secondary, rgba(0, 0, 0, 0.03));
   cursor: pointer;
   text-align: left;
   transition: all 0.14s ease;
@@ -1891,12 +2154,12 @@ html[dir="rtl"] .session-sidebar__project-option {
 }
 
 .session-sidebar__project-option:hover {
-  border-color: var(--sidebar-accent);
+  border-color: var(--color-accent, #0f766e);
   background: rgba(13, 148, 136, 0.08);
 }
 
 .session-sidebar__project-icon {
-  color: var(--sidebar-accent);
+  color: var(--color-accent, #0f766e);
   flex-shrink: 0;
 }
 
@@ -1910,12 +2173,12 @@ html[dir="rtl"] .session-sidebar__project-option {
 .session-sidebar__project-name {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--sidebar-text);
+  color: var(--color-text, #1a1816);
 }
 
 .session-sidebar__project-sub {
   font-size: 0.7rem;
-  color: var(--sidebar-muted);
+  color: var(--color-text-muted, #6b655d);
 }
 
 .session-sidebar__modal-actions {
@@ -1928,9 +2191,9 @@ html[dir="rtl"] .session-sidebar__project-option {
 .session-sidebar__modal-cancel {
   padding: 0.45rem 0.85rem;
   border-radius: 6px;
-  border: 1px solid var(--sidebar-border);
+  border: 1px solid var(--color-border, #e5e1dc);
   background: transparent;
-  color: var(--sidebar-text);
+  color: var(--color-text, #1a1816);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 500;
@@ -1939,7 +2202,7 @@ html[dir="rtl"] .session-sidebar__project-option {
 }
 
 .session-sidebar__modal-cancel:hover {
-  background: var(--sidebar-input-bg);
+  background: var(--color-surface-hover, rgba(0, 0, 0, 0.05));
 }
 
 /* Floating Feedback Toast */
@@ -1964,6 +2227,43 @@ html[dir="rtl"] .session-sidebar__project-option {
 
 .session-sidebar__toast-check {
   color: #2dd4bf;
+}
+
+/* Account footer overrides must follow the legacy footer rules above. */
+.session-sidebar .session-sidebar__footer {
+  display: block;
+  padding: 0.55rem;
+}
+
+.session-sidebar__account-menu {
+  position: fixed;
+  z-index: 1200;
+  background: var(--color-surface, #ffffff);
+  border-color: var(--color-border, #e2e8e6);
+  color: var(--color-text, #1e292b);
+}
+
+.session-sidebar__account-menu .session-sidebar__identity-copy strong,
+.session-sidebar__account-menu .session-sidebar__account-current strong { color: var(--color-text, #1e292b); }
+.session-sidebar__account-menu .session-sidebar__identity-copy span,
+.session-sidebar__account-menu .session-sidebar__identity-copy small,
+.session-sidebar__account-menu .session-sidebar__account-current small,
+.session-sidebar__account-menu .session-sidebar__account-limitation,
+.session-sidebar__account-menu .session-sidebar__account-menu-item small,
+.session-sidebar__account-menu .session-sidebar__account-menu-trailing { color: var(--color-muted, #64748b); }
+.session-sidebar__account-menu .session-sidebar__account-menu-item,
+.session-sidebar__account-menu .session-sidebar__account-menu-back,
+.session-sidebar__account-menu .session-sidebar__account-identity { color: var(--color-text, #1e292b); }
+.session-sidebar__account-menu .session-sidebar__account-menu-item:hover,
+.session-sidebar__account-menu .session-sidebar__account-menu-back:hover,
+.session-sidebar__account-menu .session-sidebar__account-identity:hover { background: var(--color-surface-elevated, var(--color-input-bg, #f0f4f3)); }
+.session-sidebar__account-menu .session-sidebar__account-menu-separator { background: var(--color-border, #e2e8e6); }
+.session-sidebar__account-menu .session-sidebar__avatar { background: var(--color-accent, #0d9488); }
+.session-sidebar__account-menu .session-sidebar__account-menu-item:focus-visible,
+.session-sidebar__account-menu .session-sidebar__account-menu-back:focus-visible,
+.session-sidebar__account-menu .session-sidebar__account-identity:focus-visible {
+  outline: 2px solid var(--color-accent, #0d9488);
+  outline-offset: 2px;
 }
 
 

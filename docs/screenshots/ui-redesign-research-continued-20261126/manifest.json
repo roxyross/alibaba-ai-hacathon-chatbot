@@ -1,0 +1,114 @@
+﻿{
+    "testedHead":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "capturedOn":  "2026-11-26",
+    "route":  "Deep Research SPA view",
+    "command":  "npx playwright test tests/e2e/research_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/research-hub-continued-20261126",
+    "result":  "8 passed",
+    "apiMode":  "Mocked response and error fixtures; no live research provider or URL fetch",
+    "screenshots":  [
+                        {
+                            "file":  "research-desktop-1440-dark.png",
+                            "sha256":  "DB8A008917497B3B8B5FA95F205EBE75EAEC81F38B48713F0307DA88BDCA29A6",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "empty/error state in dark theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-e6de9--and-layout-at-desktop-1440-desktop-standard\\research-desktop-1440-dark.png"
+                        },
+                        {
+                            "file":  "research-desktop-1440-light.png",
+                            "sha256":  "98F19E66F4378E83A9864A39676259CB17CE006DFE698D8AF86D2F1CCDA6F225",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "empty/error state in light theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-e6de9--and-layout-at-desktop-1440-desktop-standard\\research-desktop-1440-light.png"
+                        },
+                        {
+                            "file":  "research-desktop-1920-dark.png",
+                            "sha256":  "2C443BCBFE3CB19FC6E12604EDC3037F8295E28E6DEAC537C2548E9019E30E3F",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "empty/error state in dark theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-5a680--and-layout-at-desktop-1920-desktop-standard\\research-desktop-1920-dark.png"
+                        },
+                        {
+                            "file":  "research-desktop-1920-light.png",
+                            "sha256":  "53DDAA3B467FAB68D5002E75A5376DBC1762C18612F5938EBD76B55872F51463",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "empty/error state in light theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-5a680--and-layout-at-desktop-1920-desktop-standard\\research-desktop-1920-light.png"
+                        },
+                        {
+                            "file":  "research-laptop-1024-dark.png",
+                            "sha256":  "ECA1BA963E1704A7B48A2DA8085C16BD4EF145590A3EF28FE5E43182D8FB13EB",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "empty/error state in dark theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-71684-s-and-layout-at-laptop-1024-desktop-standard\\research-laptop-1024-dark.png"
+                        },
+                        {
+                            "file":  "research-laptop-1024-light.png",
+                            "sha256":  "58B690AA0E503D3AB47EA322A677B3378B86986F1F243D63A179B89147A5AC6D",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "empty/error state in light theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-71684-s-and-layout-at-laptop-1024-desktop-standard\\research-laptop-1024-light.png"
+                        },
+                        {
+                            "file":  "research-mobile-360-dark.png",
+                            "sha256":  "8E9167C5EF1910B263DF8932E95E0C01BE4EDCC9A655523904FCDBEFB51DCC8E",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "empty/error state in dark theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-2d1fc-ls-and-layout-at-mobile-360-desktop-standard\\research-mobile-360-dark.png"
+                        },
+                        {
+                            "file":  "research-mobile-360-light.png",
+                            "sha256":  "8BCBD731FAED4B06B27DBAE402133A16C1BBA7A3D918CD59FCF7160C37B45C3A",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "empty/error state in light theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-2d1fc-ls-and-layout-at-mobile-360-desktop-standard\\research-mobile-360-light.png"
+                        },
+                        {
+                            "file":  "research-mobile-390-dark.png",
+                            "sha256":  "655F4A34DC03517CF7F7FD2CF65CE58F0AE9E72B90FA1018B7F113797B504826",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "empty/error state in dark theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-42167-ls-and-layout-at-mobile-390-desktop-standard\\research-mobile-390-dark.png"
+                        },
+                        {
+                            "file":  "research-mobile-390-light.png",
+                            "sha256":  "30FA5BCCBB85B6B6D17F6D87D34DDFF2E54144B9DB31E0926E32A457822B9F47",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "empty/error state in light theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-42167-ls-and-layout-at-mobile-390-desktop-standard\\research-mobile-390-light.png"
+                        },
+                        {
+                            "file":  "research-populated-report-1440-light.png",
+                            "sha256":  "691375D86C909D6A11C24B12EA6B87E27AADD701D6D46EEF5ADF4B4D7EAE4A33",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "mocked populated report with one returned source",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-8587a-ut-overstating-verification-desktop-standard\\research-populated-report-1440-light.png"
+                        },
+                        {
+                            "file":  "research-tablet-768-dark.png",
+                            "sha256":  "11072F1BFFE129BEBF1567EA88CA59A010B6D178F1D8DDBB3BC685604AB547E9",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "empty/error state in dark theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-da8f7-ls-and-layout-at-tablet-768-desktop-standard\\research-tablet-768-dark.png"
+                        },
+                        {
+                            "file":  "research-tablet-768-light.png",
+                            "sha256":  "6C12AFEFC4BECD25D39625B0BD260DCFE6FFA3F78E77A6AC658FCE5250C626C7",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "empty/error state in light theme",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\research-hub-continued-20261126\\research_hub_redesign-Deep-da8f7-ls-and-layout-at-tablet-768-desktop-standard\\research-tablet-768-light.png"
+                        }
+                    ]
+}

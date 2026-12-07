@@ -65,10 +65,14 @@ export default function EmailPage() {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const tok = localStorage.getItem("roxy_access_token") || localStorage.getItem("access_token");
+    const t = window.setTimeout(() => {
+      const tok =
+        localStorage.getItem("roxy.access_token") ||
+        localStorage.getItem("roxy_access_token") ||
+        localStorage.getItem("access_token");
       setAccessToken(tok);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   const loadEmails = useCallback(async () => {
@@ -114,10 +118,12 @@ export default function EmailPage() {
   }, [accessToken]);
 
   useEffect(() => {
-    if (accessToken) {
+    if (!accessToken) return;
+    const t = window.setTimeout(() => {
       void loadEmails();
       void loadTemplates();
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [accessToken, loadEmails, loadTemplates]);
 
   const resetComposer = () => {
@@ -255,7 +261,7 @@ export default function EmailPage() {
         Authorization: `Bearer ${accessToken}`,
       };
 
-      let result: any = null;
+      let result: { success?: boolean; delivery_status?: string; message_id?: string } | null = null;
       if (editingDraftId) {
         // Dispatch draft via /send
         const sendRes = await fetch(`${API_BASE}/emails/${editingDraftId}/send`, {
@@ -282,7 +288,7 @@ export default function EmailPage() {
       }
 
       if (result?.success || result?.delivery_status === "sent") {
-        setSentMessage({ id: result.message_id || "SENT", to: to.trim(), subject: subject.trim() });
+        setSentMessage({ id: String(result.message_id || "SENT"), to: to.trim(), subject: subject.trim() });
         showNotice(`Email dispatched to ${to.trim()}`);
         void loadEmails();
       } else {
@@ -381,7 +387,7 @@ export default function EmailPage() {
       </header>
 
       {/* Main Body */}
-      <main className="flex-1 overflow-y-auto p-6 space-y-4">
+      <div className="flex-1 overflow-y-auto p-6 space-y-4">
         {/* Notice Toast */}
         {notice && (
           <div className="p-3 bg-teal-50 border border-teal-200 text-teal-800 rounded-xl text-xs flex items-center justify-between">
@@ -807,7 +813,7 @@ export default function EmailPage() {
             )}
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

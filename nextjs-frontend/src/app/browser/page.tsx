@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import Link from "next/link";
 
 interface BrowserTaskItem {
   id: string;
@@ -43,7 +44,7 @@ interface InspectResponse {
   error?: string | null;
 }
 
-interface ExtractResponse {
+export type ExtractResponse = {
   url: string;
   title?: string | null;
   tables: Array<{ table_index?: number; headers: string[]; rows: string[][]; total_rows?: number }>;
@@ -52,7 +53,7 @@ interface ExtractResponse {
   text_excerpt: string;
   status: string;
   error?: string | null;
-}
+};
 
 interface ScreenshotResponse {
   url: string;
@@ -119,10 +120,14 @@ export default function BrowserStudioPage() {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const tok = localStorage.getItem("roxy_access_token") || localStorage.getItem("access_token");
+    const t = window.setTimeout(() => {
+      const tok =
+        localStorage.getItem("roxy.access_token") ||
+        localStorage.getItem("roxy_access_token") ||
+        localStorage.getItem("access_token");
       setAccessToken(tok);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   // Fetch saved tasks
@@ -148,9 +153,11 @@ export default function BrowserStudioPage() {
   }, [accessToken]);
 
   useEffect(() => {
-    if (accessToken) {
-      loadTasks();
-    }
+    if (!accessToken) return;
+    const t = window.setTimeout(() => {
+      void loadTasks();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [accessToken, loadTasks]);
 
   // Handle URL Inspection
@@ -319,13 +326,14 @@ export default function BrowserStudioPage() {
 
   // Filter links in inspector
   const filteredLinks = useMemo(() => {
-    if (!inspectData?.links) return [];
-    if (!linkSearchQuery.trim()) return inspectData.links;
+    const links = inspectData?.links;
+    if (!links) return [];
+    if (!linkSearchQuery.trim()) return links;
     const q = linkSearchQuery.toLowerCase();
-    return inspectData.links.filter(
+    return links.filter(
       (l) => l.text.toLowerCase().includes(q) || l.href.toLowerCase().includes(q)
     );
-  }, [inspectData?.links, linkSearchQuery]);
+  }, [inspectData, linkSearchQuery]);
 
   return (
     <div className="min-h-screen bg-[#f8faf9] text-slate-800 pb-16">
@@ -405,12 +413,12 @@ export default function BrowserStudioPage() {
                 <strong>Guest Mode:</strong> You can inspect web pages and run one-shot headless extractions, but saving automated tasks and cloud history requires signing in.
               </span>
             </div>
-            <a
+            <Link
               href="/"
               className="px-3 py-1 bg-amber-600 text-white rounded-lg font-medium hover:bg-amber-700 transition-colors whitespace-nowrap"
             >
               Sign In
-            </a>
+            </Link>
           </div>
         )}
 

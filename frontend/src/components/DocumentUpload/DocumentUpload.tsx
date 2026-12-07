@@ -246,6 +246,7 @@ export function DocumentUpload({
 
   const [documents, setDocuments] = useState<Awaited<ReturnType<typeof listDocuments>>>([]);
   const [loading, setLoading] = useState(false);
+  const [libraryError, setLibraryError] = useState<string | null>(null);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [filePreviews, setFilePreviews] = useState<FilePreview[]>([]);
   const [documentName, setDocumentName] = useState('');
@@ -285,9 +286,15 @@ export function DocumentUpload({
 
   const loadLibrary = useCallback(async () => {
     setLoading(true);
-    const docs = await listDocuments();
-    setDocuments(docs);
-    setLoading(false);
+    setLibraryError(null);
+    try {
+      const docs = await listDocuments();
+      setDocuments(docs);
+    } catch (loadError) {
+      setLibraryError(loadError instanceof Error ? loadError.message : 'Unable to load the document library.');
+    } finally {
+      setLoading(false);
+    }
   }, [listDocuments]);
 
   // ── Open library tab ─────────────────────────────────────────────────────
@@ -325,20 +332,22 @@ export function DocumentUpload({
   const handleUpload = useCallback(async () => {
     if (selectedFiles.length === 0) return;
 
+    let uploadFailed = false;
     for (const file of selectedFiles) {
       const result = await upload(file, documentName || undefined, replaceExisting);
       if (result) {
         onUploadDone?.({ document_id: result.document_id, document_name: result.document_name });
       } else {
+        uploadFailed = true;
         break;
       }
     }
 
-    if (!error) {
+    if (!uploadFailed) {
       clearAllPreviews();
       setDocumentName('');
     }
-  }, [selectedFiles, documentName, replaceExisting, upload, onUploadDone, error, clearAllPreviews]);
+  }, [selectedFiles, documentName, replaceExisting, upload, onUploadDone, clearAllPreviews]);
 
   // ── Delete ────────────────────────────────────────────────────────────────
 
@@ -605,6 +614,11 @@ export function DocumentUpload({
             <div className="document-upload__loading">
               <div className="document-upload__spinner" aria-hidden="true" />
               Loading documents...
+            </div>
+          ) : libraryError ? (
+            <div className="document-upload__error" role="alert">
+              <span>{libraryError}</span>
+              <button type="button" onClick={() => void loadLibrary()}>Retry library</button>
             </div>
           ) : documents.length === 0 ? (
             <div className="document-upload__empty">

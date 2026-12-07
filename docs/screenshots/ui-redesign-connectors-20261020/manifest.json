@@ -1,0 +1,57 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted working-tree changes",
+    "test_command":  "npx playwright test tests/e2e/connectors_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/connectors-redesign-20261020",
+    "result":  "6 passed",
+    "coverage":  "1920x1080, 1440x900, 1024x768, 768x1024, 390x844, 360x800; light/dark; empty connectors; connector catalog keyboard selection; modal focus/Escape/restore; MCP, OpenAPI and skills tabs; horizontal overflow",
+    "api_mode":  "Connector catalog, auth, MCP, skills and backend APIs mocked; no actual integrations configured or invoked",
+    "screenshots":  [
+                        {
+                            "file":  "connectors-desktop-1440-dark.png",
+                            "sha256":  "DCEECD20D595F1AB889140CFE288D0C737F0757D3BF26C7FF2AA59B8C8C7EB6E"
+                        },
+                        {
+                            "file":  "connectors-desktop-1440-light.png",
+                            "sha256":  "5F4E0DD15C2162F8BDB507C8B848BC2847A2D1A1969F8ABC6A442C2258137166"
+                        },
+                        {
+                            "file":  "connectors-desktop-1920-dark.png",
+                            "sha256":  "280872FDFB0D4DCF28C3DA82EE9152E3C2BBBBCBC0A779885C7E8854B40B3D13"
+                        },
+                        {
+                            "file":  "connectors-desktop-1920-light.png",
+                            "sha256":  "5E2B52AB875BE32FD97BFEBBF98CCB81369BBFDB3A55FD5925809E4E3AAAF544"
+                        },
+                        {
+                            "file":  "connectors-laptop-1024-dark.png",
+                            "sha256":  "FDF0478FE3DB4D0B740DE5698005FEF3D658D924F67A482A26C392D0AF9EB604"
+                        },
+                        {
+                            "file":  "connectors-laptop-1024-light.png",
+                            "sha256":  "432B1E0004DB3287CE613CEA1D89D6C87A84B64DCE807ACDC4CE6F46785438FF"
+                        },
+                        {
+                            "file":  "connectors-mobile-360-dark.png",
+                            "sha256":  "BE3BF3CC2D0C457F2CCF4FA66A53288F57D9C206FFAD91A5A3CDD25BCCE31698"
+                        },
+                        {
+                            "file":  "connectors-mobile-360-light.png",
+                            "sha256":  "7A6E711ABEA12849BDF2B0DF4D75A15D434B359B99CB9F674E192F0361EADF05"
+                        },
+                        {
+                            "file":  "connectors-mobile-390-dark.png",
+                            "sha256":  "CB0DA1811CB3A962D68FF3DC87F52AB8E8808574BF5B890666A4F61407F38D3C"
+                        },
+                        {
+                            "file":  "connectors-mobile-390-light.png",
+                            "sha256":  "39AEE7F4DA3D1A966C87FBF26CF4C65AF338FAC2B429CB3649B55FC6DB3D0012"
+                        },
+                        {
+                            "file":  "connectors-tablet-768-dark.png",
+                            "sha256":  "73D3E4A6CC3DDCC2961113D99EC231BC5FD443DC035599E4DFE66FC73F8FA8D6"
+                        },
+                        {
+                            "file":  "connectors-tablet-768-light.png",
+                            "sha256":  "B0917BC81D8635382F4899F70AE59153E1BA05EA638F0879D29B2E8925965941"
+                        }
+                    ]
+}

@@ -205,6 +205,24 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
     fetchData();
   }, [fetchData]);
 
+  useEffect(() => {
+    if (!showAddConnectorModal && !showAddMcpModal && !showAddSkillModal && !runningSkill) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    document.querySelector<HTMLElement>('.connectors-hub__modal button, .connectors-hub__modal input, .connectors-hub__modal textarea')?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setShowAddConnectorModal(false);
+      setShowAddMcpModal(false);
+      setShowAddSkillModal(false);
+      setRunningSkill(null);
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      previousFocus?.focus();
+    };
+  }, [showAddConnectorModal, showAddMcpModal, showAddSkillModal, runningSkill]);
+
   // Handler: Test Connector
   const handleTestConnector = async (id: string) => {
     setTestingConnectorId(id);
@@ -542,7 +560,7 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
 
       {/* Status banner */}
       {statusMessage && (
-        <div className={`connectors-hub__toast connectors-hub__toast--${statusMessage.type}`}>
+        <div className={`connectors-hub__toast connectors-hub__toast--${statusMessage.type}`} role="status">
           {statusMessage.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
           <span>{statusMessage.text}</span>
           <button
@@ -968,10 +986,10 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
       {/* MODAL 1: ADD CONNECTOR */}
       {showAddConnectorModal && (
         <div className="connectors-hub__modal-backdrop" onClick={() => setShowAddConnectorModal(false)}>
-          <div className="connectors-hub__modal" onClick={(e) => e.stopPropagation()}>
+          <div className="connectors-hub__modal" role="dialog" aria-modal="true" aria-labelledby="add-connector-title" onClick={(e) => e.stopPropagation()}>
             <div className="connectors-hub__modal-header">
-              <h3>Add New Connector</h3>
-              <button type="button" onClick={() => setShowAddConnectorModal(false)}>
+              <h3 id="add-connector-title">Add New Connector</h3>
+              <button type="button" aria-label="Close dialog" onClick={() => setShowAddConnectorModal(false)}>
                 <X size={18} />
               </button>
             </div>
@@ -981,7 +999,8 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
                 <div className="connectors-hub__catalog-list">
                   <p>Choose an enterprise provider to configure:</p>
                   {catalogTypes.map((cat) => (
-                    <div
+                    <button
+                      type="button"
                       key={cat.type}
                       className="connectors-hub__catalog-item"
                       onClick={() => {
@@ -995,7 +1014,7 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
                         <p>{cat.description}</p>
                       </div>
                       <ChevronRight size={18} />
-                    </div>
+                    </button>
                   ))}
                 </div>
               ) : (
@@ -1057,10 +1076,10 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
       {/* MODAL 2: ADD MCP SERVER */}
       {showAddMcpModal && (
         <div className="connectors-hub__modal-backdrop" onClick={() => setShowAddMcpModal(false)}>
-          <div className="connectors-hub__modal" onClick={(e) => e.stopPropagation()}>
+          <div className="connectors-hub__modal" role="dialog" aria-modal="true" aria-labelledby="add-mcp-title" onClick={(e) => e.stopPropagation()}>
             <div className="connectors-hub__modal-header">
-              <h3>Register Model Context Protocol (MCP) Server</h3>
-              <button type="button" onClick={() => setShowAddMcpModal(false)}>
+              <h3 id="add-mcp-title">Register Model Context Protocol (MCP) Server</h3>
+              <button type="button" aria-label="Close dialog" onClick={() => setShowAddMcpModal(false)}>
                 <X size={18} />
               </button>
             </div>
@@ -1146,10 +1165,10 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
       {/* MODAL 3: CREATE CUSTOM SKILL */}
       {showAddSkillModal && (
         <div className="connectors-hub__modal-backdrop" onClick={() => setShowAddSkillModal(false)}>
-          <div className="connectors-hub__modal" onClick={(e) => e.stopPropagation()}>
+          <div className="connectors-hub__modal" role="dialog" aria-modal="true" aria-labelledby="add-skill-title" onClick={(e) => e.stopPropagation()}>
             <div className="connectors-hub__modal-header">
-              <h3>Create Autonomous Custom Skill</h3>
-              <button type="button" onClick={() => setShowAddSkillModal(false)}>
+              <h3 id="add-skill-title">Create Autonomous Custom Skill</h3>
+              <button type="button" aria-label="Close dialog" onClick={() => setShowAddSkillModal(false)}>
                 <X size={18} />
               </button>
             </div>
@@ -1258,10 +1277,10 @@ export const ConnectorsHub: React.FC<ConnectorsHubProps> = ({
       {/* MODAL 4: TEST RUN SKILL */}
       {runningSkill && (
         <div className="connectors-hub__modal-backdrop" onClick={() => setRunningSkill(null)}>
-          <div className="connectors-hub__modal" onClick={(e) => e.stopPropagation()}>
+          <div className="connectors-hub__modal" role="dialog" aria-modal="true" aria-labelledby="test-skill-title" onClick={(e) => e.stopPropagation()}>
             <div className="connectors-hub__modal-header">
-              <h3>Test Skill: {runningSkill.name}</h3>
-              <button type="button" onClick={() => setRunningSkill(null)}>
+              <h3 id="test-skill-title">Test Skill: {runningSkill.name}</h3>
+              <button type="button" aria-label="Close dialog" onClick={() => setRunningSkill(null)}>
                 <X size={18} />
               </button>
             </div>

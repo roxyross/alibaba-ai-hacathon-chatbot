@@ -1,0 +1,77 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Email Hub",
+    "command":  "npx playwright test tests/e2e/email_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/email-continuation-20261127-r3",
+    "result":  "12 passed",
+    "browser":  "Playwright Chromium with API fixtures; no email provider was called",
+    "inspected":  [
+                      "mobile-390 send failure with retained composer values"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "email-desktop-1440-compose-dark.png",
+                            "sha256":  "6F24DF11B83D2EEE35784908C50C55E1F07F46A412A00B129A05B4F33CA48E61",
+                            "bytes":  109543
+                        },
+                        {
+                            "file":  "email-desktop-1440-compose-light.png",
+                            "sha256":  "634C8F28A63ACC077A1B96DC79CCB956F8CE7F7175B6C5FBB42F49238DF21960",
+                            "bytes":  113089
+                        },
+                        {
+                            "file":  "email-desktop-1920-compose-dark.png",
+                            "sha256":  "537592221053A077AD32EE1F49CC068713A06010CFD90A29BAEF8999563FE3E4",
+                            "bytes":  117634
+                        },
+                        {
+                            "file":  "email-desktop-1920-compose-light.png",
+                            "sha256":  "C18ACD2FBD9E44426818A336670D0AE9A84E6684D93AD350DAAE49AE6FEB8E4A",
+                            "bytes":  121312
+                        },
+                        {
+                            "file":  "email-laptop-1024-compose-dark.png",
+                            "sha256":  "B2D454392832EA2FBDA23EA92E2D29CC1A592405F31F7AEA058C2ED7E1FD3E75",
+                            "bytes":  97612
+                        },
+                        {
+                            "file":  "email-laptop-1024-compose-light.png",
+                            "sha256":  "17C9E5CAEA9D9C56CD34333F17377A08A389C55C0758B0965AAB641713F91BF9",
+                            "bytes":  99487
+                        },
+                        {
+                            "file":  "email-mobile-360-compose-dark.png",
+                            "sha256":  "3760E3F628E8FA9107E904BA56D94E28EA227225626A952C419DA051D856D58D",
+                            "bytes":  43215
+                        },
+                        {
+                            "file":  "email-mobile-360-compose-light.png",
+                            "sha256":  "B4EA8E3F6908819068C04EE2ECBC266FAFB3C7EEE6C296A628029D2D28D578F9",
+                            "bytes":  43936
+                        },
+                        {
+                            "file":  "email-mobile-390-compose-dark.png",
+                            "sha256":  "E40F57818F6F8B3D592859FD8F548FA0E9C034BFCAC7742E22EC345412E0DA8B",
+                            "bytes":  45690
+                        },
+                        {
+                            "file":  "email-mobile-390-compose-light.png",
+                            "sha256":  "30E3A11A49EBC3A8E175867C2749146C28CDF6CF6E4DF52C1BE6DD71B22F7541",
+                            "bytes":  46555
+                        },
+                        {
+                            "file":  "email-send-failure-retains-composer-mobile.png",
+                            "sha256":  "607CCC6849A381F414F979CF961FCA923CAFF381E574F4BD32375CF73667858E",
+                            "bytes":  38165
+                        },
+                        {
+                            "file":  "email-tablet-768-compose-dark.png",
+                            "sha256":  "D3F5AEB91FB45DE8187E2245C17AF79E4206D51171D77E06C134B587F23E71C7",
+                            "bytes":  64310
+                        },
+                        {
+                            "file":  "email-tablet-768-compose-light.png",
+                            "sha256":  "A3DA341AA5E615C3EF2026C0A60198B1E35FA3B6AEFE6CFF5189385735E3F3CD",
+                            "bytes":  66722
+                        }
+                    ]
+}

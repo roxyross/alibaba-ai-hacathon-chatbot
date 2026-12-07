@@ -1,0 +1,141 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "generated_utc":  "2026-10-20T18:08:38.2095226Z",
+    "browser":  "Playwright desktop-standard Chromium",
+    "evidence_count":  12,
+    "notes":  "Actual Vite Chat route; light captures show the empty state, dark captures follow a mocked SSE response. Ancillary APIs return mocked 404; no real AI provider call.",
+    "screenshots":  [
+                        {
+                            "file":  "chat-desktop-1440-dark.png",
+                            "sha256":  "e54c986cea75a86aec8dec2c9a64e3c4890ef36eaf4aa3e2f3c82e4f4cb303de",
+                            "route":  "chat",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "mocked SSE assistant response"
+                        },
+                        {
+                            "file":  "chat-desktop-1440-light.png",
+                            "sha256":  "b1566b233a9945394f96e60ffa2b6f37a7bfe79c41a84996cda1bbee50268868",
+                            "route":  "chat",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "empty composer and suggestions"
+                        },
+                        {
+                            "file":  "chat-desktop-1920-dark.png",
+                            "sha256":  "7b29f021b5717459fea196e859476c1b4bb2eaedef6e7d65e7f35c2eb85868c0",
+                            "route":  "chat",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "mocked SSE assistant response"
+                        },
+                        {
+                            "file":  "chat-desktop-1920-light.png",
+                            "sha256":  "2f2fb397e6e3636eb4dec3f14d7830be7ef65d789cc7d14077da1c3e83f69b8b",
+                            "route":  "chat",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "empty composer and suggestions"
+                        },
+                        {
+                            "file":  "chat-laptop-1024-dark.png",
+                            "sha256":  "977a854e70e08676abe2701d27746eba48f5318367e58a9b0f3089607b6a36c7",
+                            "route":  "chat",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "mocked SSE assistant response"
+                        },
+                        {
+                            "file":  "chat-laptop-1024-light.png",
+                            "sha256":  "6c453a1ae23ed75b0ff3d974a6a97acb40ccce9b7121465946d6227d80badb84",
+                            "route":  "chat",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "empty composer and suggestions"
+                        },
+                        {
+                            "file":  "chat-mobile-360-dark.png",
+                            "sha256":  "3e8ac36e394124002919d8408c6a1daae3cff6bddaaceb390f582ba0c37f23dd",
+                            "route":  "chat",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "mocked SSE assistant response"
+                        },
+                        {
+                            "file":  "chat-mobile-360-light.png",
+                            "sha256":  "75e8bf69a5006eda57e27bb4319cf2570dba7c837d0ff0b1d3669d7ee88faa1c",
+                            "route":  "chat",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "empty composer and suggestions"
+                        },
+                        {
+                            "file":  "chat-mobile-390-dark.png",
+                            "sha256":  "1ecda60b2d4662f5f0098caf2d41a2b0202a0cf960379c6315663bb65b75406b",
+                            "route":  "chat",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "mocked SSE assistant response"
+                        },
+                        {
+                            "file":  "chat-mobile-390-light.png",
+                            "sha256":  "f9120f8a84425d2142228b7e3bd08af03cc33535aeaf831663e7d5e1ee110fc7",
+                            "route":  "chat",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "empty composer and suggestions"
+                        },
+                        {
+                            "file":  "chat-tablet-768-dark.png",
+                            "sha256":  "a9f82980f24044b095690f3a925d251032076363750151dd6be0decbbaccb972",
+                            "route":  "chat",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "mocked SSE assistant response"
+                        },
+                        {
+                            "file":  "chat-tablet-768-light.png",
+                            "sha256":  "bf34a0578dfae278849806c8eb5674a300f9e4915f28e9f4c7e65a1a32b8ef98",
+                            "route":  "chat",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "result":  "PASS",
+                            "test":  "chat_redesign.spec.ts",
+                            "api":  "mocked",
+                            "state":  "empty composer and suggestions"
+                        }
+                    ]
+}

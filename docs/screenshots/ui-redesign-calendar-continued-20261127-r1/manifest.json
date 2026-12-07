@@ -1,0 +1,93 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; test used current working tree",
+    "route":  "Calendar",
+    "command":  "npx playwright test tests/e2e/calendar_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/calendar-continuation-20261127-r3",
+    "result":  "11 passed",
+    "viewports":  [
+                      "1920x1080",
+                      "1440x900",
+                      "1024x768",
+                      "768x1024",
+                      "390x844",
+                      "360x800"
+                  ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "behavior":  "API fixtures for calendar event CRUD, import/export and AI parse. No provider, live calendar service or physical microphone.",
+    "screenshot_count":  14,
+    "images":  [
+                   {
+                       "file":  "calendar-tablet-768-dark.png",
+                       "sha256":  "7A7D7222F3C4C7F77BCCC8977DECCA2E1A68635AC795E06CEE6C308359C5389E",
+                       "bytes":  66427
+                   },
+                   {
+                       "file":  "calendar-tablet-768-light.png",
+                       "sha256":  "5E80A862BBF32175C6B1CCFE85501E631C34D8569952B1936FA61AA1623F1F87",
+                       "bytes":  66029
+                   },
+                   {
+                       "file":  "calendar-mobile-390-agenda-light.png",
+                       "sha256":  "EEF525C98D2F39AA9E298A10A85AFED1F276E6003650E86A1038660A5F62BA48",
+                       "bytes":  43158
+                   },
+                   {
+                       "file":  "calendar-mobile-390-dark.png",
+                       "sha256":  "C9D31E96161B1FA342817D4588FE0C8A1474634E0FA0864DE37758111BDDA65D",
+                       "bytes":  47207
+                   },
+                   {
+                       "file":  "calendar-mobile-390-light.png",
+                       "sha256":  "8468C9011EFC5155FE66F26923D232D25BD99DB075B6D3FECB2857CB719D2F69",
+                       "bytes":  45676
+                   },
+                   {
+                       "file":  "calendar-desktop-1920-dark.png",
+                       "sha256":  "DA230761C508B89E2F12139A93FABD746D2327D301C0BB6DBE77656C47F1B532",
+                       "bytes":  121782
+                   },
+                   {
+                       "file":  "calendar-desktop-1920-light.png",
+                       "sha256":  "ED5AE039AA4090F5EC8868C4D4C28B5F8E0FA8DF7B09FAFC81B055DFF033524A",
+                       "bytes":  122996
+                   },
+                   {
+                       "file":  "calendar-laptop-1024-dark.png",
+                       "sha256":  "E81783CAF277CF0C54A8560669EA715DF14136CA4554ABF09EB4D055AF959F55",
+                       "bytes":  93841
+                   },
+                   {
+                       "file":  "calendar-laptop-1024-light.png",
+                       "sha256":  "78BB07E71E18BC59183DD1B540CDCF3859EC9E03CC4E31B98A1A969899DD5DDC",
+                       "bytes":  93094
+                   },
+                   {
+                       "file":  "calendar-desktop-1440-dark.png",
+                       "sha256":  "B56A9D4CA0A54225925013A85047AD9F070E7C7F4FE9FF7D65268F9C3B50FDA3",
+                       "bytes":  112756
+                   },
+                   {
+                       "file":  "calendar-desktop-1440-light.png",
+                       "sha256":  "76EECCB5C3F011666638D8284B7C9638E62BBE6C488813984C4C5884C0BB709E",
+                       "bytes":  114337
+                   },
+                   {
+                       "file":  "calendar-mobile-360-agenda-light.png",
+                       "sha256":  "57ADCF273C3739722AEF6A56E41B2ABED44152D544778E06C0C5E082638FFEAD",
+                       "bytes":  42126
+                   },
+                   {
+                       "file":  "calendar-mobile-360-dark.png",
+                       "sha256":  "BCCB6D52301C964D9A2E68AA2E89326AD9CE7E421489E3D29C5CD1262453F765",
+                       "bytes":  44545
+                   },
+                   {
+                       "file":  "calendar-mobile-360-light.png",
+                       "sha256":  "00671EA1DF9A5A8837BDAC313A78C2F4EB7E22E497893F56B522786D656973DB",
+                       "bytes":  44097
+                   }
+               ]
+}

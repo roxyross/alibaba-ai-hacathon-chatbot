@@ -1,0 +1,67 @@
+﻿{
+    "batch":  "ui-redesign-batch2-shared-shell-20261204",
+    "generatedAt":  "2026-12-04T20:33:12.0284899+05:00",
+    "count":  12,
+    "screenshots":  [
+                        {
+                            "file":  "auth-gate-dark-desktop.png",
+                            "bytes":  135761,
+                            "sha256":  "56b3fbc2ae971dd47c50a278f3c406a6ec538bb82e6972d670da0c2a5b325cd2"
+                        },
+                        {
+                            "file":  "auth-gate-light-desktop.png",
+                            "bytes":  130585,
+                            "sha256":  "b09d96bf050e440f5999230a13ae40c3482b3f755da57d5963797e8633a52e7a"
+                        },
+                        {
+                            "file":  "command-bar-dark-desktop.png",
+                            "bytes":  149149,
+                            "sha256":  "ad8f386b0e66f81427d81c0cfbd45d26d3e15e118167c04b9c04d9158e8bea59"
+                        },
+                        {
+                            "file":  "command-bar-light-desktop.png",
+                            "bytes":  204597,
+                            "sha256":  "b2f967b7b9ff9c62deed0838dbf379504bc40bbdb3c541c3c46ced0bcb24bd53"
+                        },
+                        {
+                            "file":  "command-bar-mobile-360.png",
+                            "bytes":  129401,
+                            "sha256":  "379ba3ef099d84b736d349b92607e7e8f46b5fa32c4e9b3fcba89e122d5ac64d"
+                        },
+                        {
+                            "file":  "cowork-dark-desktop-1440.png",
+                            "bytes":  172515,
+                            "sha256":  "815f785071ca0d686a65683094b865d0502c7312f5f92e8c48be8d190623a67b"
+                        },
+                        {
+                            "file":  "cowork-light-desktop-1440.png",
+                            "bytes":  221717,
+                            "sha256":  "cda7f21be5e425add6631c79919f476f645c88b0291fc3e96331b0b3ec8076be"
+                        },
+                        {
+                            "file":  "cowork-light-mobile-360.png",
+                            "bytes":  48079,
+                            "sha256":  "d0cd11e149cd79e140530d254142f0ef80c89320c2882f2559a6e271f1c80a9f"
+                        },
+                        {
+                            "file":  "session-delete-confirm-dialog.png",
+                            "bytes":  169763,
+                            "sha256":  "f4ed4a561d732911957f7d18215445ca0d430059e529280a56cc32138bbd3ca4"
+                        },
+                        {
+                            "file":  "session-menu-open-light.png",
+                            "bytes":  135475,
+                            "sha256":  "a40154dff565070ba03fd63021f8a9f7c81d98a9b40f5e5aa19a2e6dec54c2dd"
+                        },
+                        {
+                            "file":  "settings-modal-dark-mobile-360.png",
+                            "bytes":  42130,
+                            "sha256":  "12f848be9215437b06ac8a9c27ce6bef5b10029cae9bdedff3dcecc512d0cf7c"
+                        },
+                        {
+                            "file":  "settings-modal-light-mobile-390.png",
+                            "bytes":  43285,
+                            "sha256":  "8fd63ae472f7feb49158cb34be5010c4f8c73d86adf6eb4a8dcf68d853b652f6"
+                        }
+                    ]
+}

@@ -1,0 +1,273 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/scheduled_jobs_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/scheduled-jobs-continuation-20261127-r1",
+    "result":  "17 passed",
+    "api_fixtures":  "Scheduler and history APIs mocked; live jobs/timezone execution not exercised",
+    "images":  [
+                   {
+                       "file":  "scheduled-jobs-desktop-1440-empty-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "77BD83A46732A8836365F4E20E67B56777297ADC9A88C0752652E45AA53F0DD3"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1440-empty-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F7F84C02AD62FB4BF759205285A86F924BE78EE786C41690F542C099C6BCFEDF"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1440-loading.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "A01C3A8DB28368D66425C454F5CF08293425B777D2869C7EE0957D162832E86C"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1440-populated-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "79B204E3F11B538FD2DF2F8236E7E8F23B910A02F47D2B7B1CF4B6F5D61F08CD"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1440-populated-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "80DC6A611B46123B21F824BD2EF50FF6EE124B6CCBA6712904C0256DAE260FE6"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1920-empty-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "A49763AB143B7D3544596033F3CF894971CFBB6F93BD13AB923528BDB86608BA"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1920-empty-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "5F5A4E90D2DF38154A6FE2E7D78479B86E65A70DBE7D153B037AB6E5FE50C8B3"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1920-loading.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D794F9048A1D9A01D2F4171B5E33E098786F59F96B72D9AF596FFAAAAC54DA43"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1920-populated-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0D8D7D41CBD05B07A1D246723EAEBB8F78DD889F7ED188CD201600C196569D5C"
+                   },
+                   {
+                       "file":  "scheduled-jobs-desktop-1920-populated-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "5E11C7D4612E3279B3BF1529A63305C39E409D082B01BC766A2856025A140BBE"
+                   },
+                   {
+                       "file":  "scheduled-jobs-history-mobile-360.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "B961F18A915B9D37C7CC6674DFEAC07B7EC97374B76B6CF8A5A853E2E85E61EB"
+                   },
+                   {
+                       "file":  "scheduled-jobs-laptop-1024-empty-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F8F8BAA5FB010E25B83F734DF9F902B2A68D56EFED12B08C75EE9A176AD9C614"
+                   },
+                   {
+                       "file":  "scheduled-jobs-laptop-1024-empty-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E95FA3175B0AEA8EEB67415DB8194B18CCD2D46F8A71CE2066E22DF181ECC6F5"
+                   },
+                   {
+                       "file":  "scheduled-jobs-laptop-1024-loading.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "961E9C3CAD2AD579057D84E7D159B06796025FD05EF1A027D8266B809030D233"
+                   },
+                   {
+                       "file":  "scheduled-jobs-laptop-1024-populated-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0495C585062E340DA6CBC25541C851E567DDECC033A7D34AF4C92859CA328D47"
+                   },
+                   {
+                       "file":  "scheduled-jobs-laptop-1024-populated-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "86D99E1C65DA87840035377892625C10D627459B2AA8559F947AB640F517A6BC"
+                   },
+                   {
+                       "file":  "scheduled-jobs-load-error-desktop-1440.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "71DA1CD2F56C8A33FE2A2AA4ABE94252535B23E2C34D933D3C378F3EA1B659D0"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-360-empty-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D94FB688578DB463712ABCDDBC322C1590289B5405D296681F3FA7248A47E9B4"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-360-empty-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "076E9D6A79E16D9D1C7E1273E67AF2FDB278A53DEB75CCA05D6032871C668283"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-360-loading.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "A51B95B7EDEE18652EF532A88584139DFF61F3B74768A5452CDF506E1D47FD60"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-360-populated-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "06EE4E9B76A7DAA64122E54637B2B206BC8D7AA0D7DA7A058635DFD7F58923A2"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-360-populated-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "ACB22E394CBD35E8B5CA8EB21B6F5F83220A54CB28E4B4F1341A9EA7A79A49A3"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-390-empty-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "6CD372AFDC5ACC3170F1578C7427C719FDFB2271125823C74F41BBA354C2F6DB"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-390-empty-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "544E3628FC489DB97343954262B9049C382526C17B1A0C7F25AA38031EC515B4"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-390-loading.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "01A29A7A2AED3D469FACACF3C4EDAE5DC520C687AB862CDFE4841C47A0B5A045"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-390-populated-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "851E11DC33415235DCF465915DD86EFCD88534A8E5E3DFEF5D38E99F295282DD"
+                   },
+                   {
+                       "file":  "scheduled-jobs-mobile-390-populated-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "4CB2B121F9F27283E2026E10187A701D3B9EF9673189EE99DCBFADA8165DA027"
+                   },
+                   {
+                       "file":  "scheduled-jobs-tablet-768-empty-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "3B01C974E92F776D12D15251FE878BEB95F31345E071CB69AA1F0E8B52A55458"
+                   },
+                   {
+                       "file":  "scheduled-jobs-tablet-768-empty-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "C41A485B6E5A0ADB913A9DED43A75A7B465E138CB782025CC9E87D60BC27E1EB"
+                   },
+                   {
+                       "file":  "scheduled-jobs-tablet-768-loading.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "58B6601240F90926C6DCA0B56DEE5D80A71BB6886639C30933B516891FF9FE67"
+                   },
+                   {
+                       "file":  "scheduled-jobs-tablet-768-populated-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0B1193EC27D7AF943C4E7AEE63B8D34314B862229593A59DEEF8BB0E66D8FFDC"
+                   },
+                   {
+                       "file":  "scheduled-jobs-tablet-768-populated-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "0E1C826EE1E154B599C299098D763D3358D985E2743B8B99F73CB70ED18C8DC0"
+                   },
+                   {
+                       "file":  "scheduled-jobs-tools-menu-mobile-390.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Scheduled Jobs",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "CE72CD5AABA151AEC3A81DDB9B9E3BBE6D6B41B18BBD29BB2985A3C7E523AA81"
+                   }
+               ]
+}

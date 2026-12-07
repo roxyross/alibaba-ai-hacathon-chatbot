@@ -32,10 +32,8 @@ export default function VoicePage() {
   // Live voice state
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const [transcripts, setTranscripts] = useState<TranscriptEntry[]>([
-    { role: "assistant", text: "Hello! I am ROXY. Tap the microphone or speak anytime to start our voice session." }
-  ]);
+  const [, setIsSpeaking] = useState(false);
+  const [transcripts, setTranscripts] = useState<TranscriptEntry[]>([]);
   const [liveCaption, setLiveCaption] = useState("");
   const [voiceModel, setVoiceModel] = useState("gemini-3.8-flash");
   const [voiceModulation, setVoiceModulation] = useState("normal");
@@ -50,7 +48,7 @@ export default function VoicePage() {
   // Status feedback
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const animIntervalRef = useRef<any>(null);
+  const animIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const showNotice = (msg: string) => {
     setNotice(msg);
@@ -58,10 +56,14 @@ export default function VoicePage() {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const tok = localStorage.getItem("roxy_access_token") || localStorage.getItem("access_token");
+    const t = window.setTimeout(() => {
+      const tok =
+        localStorage.getItem("roxy.access_token") ||
+        localStorage.getItem("roxy_access_token") ||
+        localStorage.getItem("access_token");
       setAccessToken(tok);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   const fetchRecordings = useCallback(async (query?: string) => {
@@ -87,52 +89,45 @@ export default function VoicePage() {
   }, [accessToken]);
 
   useEffect(() => {
-    if (accessToken && activeTab === "library") {
+    if (!accessToken || activeTab !== "library") return;
+    const t = window.setTimeout(() => {
       void fetchRecordings(searchQuery);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [accessToken, activeTab, searchQuery, fetchRecordings]);
 
-  // Simulated animated audio levels while recording
+  // Animated indicator while microphone listening is toggled
   useEffect(() => {
-    if (isRecording) {
-      animIntervalRef.current = setInterval(() => {
-        setAudioLevels([
-          Math.floor(Math.random() * 28) + 10,
-          Math.floor(Math.random() * 38) + 12,
-          Math.floor(Math.random() * 45) + 15,
-          Math.floor(Math.random() * 32) + 10,
-          Math.floor(Math.random() * 24) + 8,
-        ]);
-      }, 120);
-    } else {
+    if (!isRecording) {
       if (animIntervalRef.current) clearInterval(animIntervalRef.current);
-      setAudioLevels([14, 22, 35, 18, 12]);
+      const t = window.setTimeout(() => setAudioLevels([14, 22, 35, 18, 12]), 0);
+      return () => window.clearTimeout(t);
     }
+    animIntervalRef.current = setInterval(() => {
+      setAudioLevels([
+        Math.floor(Math.random() * 28) + 10,
+        Math.floor(Math.random() * 38) + 12,
+        Math.floor(Math.random() * 45) + 15,
+        Math.floor(Math.random() * 32) + 10,
+        Math.floor(Math.random() * 24) + 8,
+      ]);
+    }, 120);
     return () => {
       if (animIntervalRef.current) clearInterval(animIntervalRef.current);
     };
   }, [isRecording]);
 
-  // Toggle Live Speech Recording
+  // Toggle Speech Capture — honestly report real-time duplex voice unavailability
   const toggleRecording = () => {
     if (isRecording) {
-      // Finish recording turn
       setIsRecording(false);
-      setIsProcessing(true);
-      const userSpoken = liveCaption.trim() || "What are my upcoming priorities and schedule?";
-      setTranscripts((prev) => [...prev, { role: "user", text: userSpoken }]);
+      setIsProcessing(false);
       setLiveCaption("");
-
-      // Simulate AI Assistant response
-      setTimeout(() => {
-        setIsProcessing(false);
-        const aiResponse = `I have updated your agenda and synchronized your communications in ${voiceModulation} tone. Everything is on track!`;
-        setTranscripts((prev) => [...prev, { role: "assistant", text: aiResponse }]);
-        showNotice("Response received from ROXY AI.");
-      }, 1100);
+      setErrorBanner("Real-time duplex voice streaming is unavailable in standalone web preview. Use Save Note when authenticated or connect the live audio runtime.");
     } else {
+      setErrorBanner("Live microphone & real-time WebSocket audio streaming is currently blocked in this environment (requires signed-in live media transport).");
       setIsRecording(true);
-      setLiveCaption("Listening... (tap again to finish speaking)");
+      setLiveCaption("Microphone preview state active (tap again to stop).");
     }
   };
 
@@ -248,7 +243,7 @@ export default function VoicePage() {
       </header>
 
       {/* Main Body */}
-      <main className="flex-1 overflow-y-auto p-6 space-y-4">
+      <div className="flex-1 overflow-y-auto p-6 space-y-4">
         {/* Notice Toast */}
         {notice && (
           <div className="p-3 bg-teal-50 border border-teal-200 text-teal-800 rounded-xl text-xs flex items-center justify-between">
@@ -570,7 +565,7 @@ export default function VoicePage() {
             )}
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

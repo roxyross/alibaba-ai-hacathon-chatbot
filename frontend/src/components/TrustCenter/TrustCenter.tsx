@@ -227,7 +227,9 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
 
   return (
     <div className="trust-center" role="region" aria-label="Trust and Safety Center">
-      {toastMessage && <div className="trust-toast">{toastMessage}</div>}
+      {toastMessage && <div className="trust-toast" role="status">{toastMessage}</div>}
+      {!accessToken && <div className="trust-feedback" role="alert">Sign in to load account-scoped trust and permission data.</div>}
+      {accessToken && loading && <div className="trust-feedback" role="status">Loading trust and safety data…</div>}
 
       <div className="trust-header">
         <div className="trust-header__title-row">
@@ -303,8 +305,32 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
       )}
 
       {/* Navigation Tabs */}
-      <div className="trust-tabs">
+      <div
+        className="trust-tabs"
+        role="tablist"
+        aria-label="Trust and safety sections"
+        onKeyDown={(event) => {
+          const tabIds = ['trust-tab-matrix', 'trust-tab-dlp', 'trust-tab-confirmations', 'trust-tab-permissions', 'trust-tab-history', 'trust-tab-recovery', 'trust-tab-security', 'trust-tab-readiness'];
+          const currentIndex = tabIds.indexOf(document.activeElement?.id ?? '');
+          let nextIndex = currentIndex;
+          if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabIds.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabIds.length) % tabIds.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabIds.length - 1;
+          else return;
+          event.preventDefault();
+          const nextTab = document.getElementById(tabIds[nextIndex]);
+          nextTab?.focus();
+          nextTab?.click();
+        }}
+      >
         <button
+          type="button"
+          id="trust-tab-matrix"
+          role="tab"
+          aria-selected={activeTab === 'matrix'}
+          tabIndex={activeTab === 'matrix' ? 0 : -1}
+          aria-controls="trust-panel-matrix"
           className={`trust-tab-btn ${activeTab === 'matrix' ? 'active' : ''}`}
           onClick={() => setActiveTab('matrix')}
         >
@@ -313,6 +339,12 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
         </button>
 
         <button
+          type="button"
+          id="trust-tab-dlp"
+          role="tab"
+          aria-selected={activeTab === 'dlp'}
+          tabIndex={activeTab === 'dlp' ? 0 : -1}
+          aria-controls="trust-panel-dlp"
           className={`trust-tab-btn ${activeTab === 'dlp' ? 'active' : ''}`}
           onClick={() => setActiveTab('dlp')}
         >
@@ -321,6 +353,12 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
         </button>
 
         <button
+          type="button"
+          id="trust-tab-confirmations"
+          role="tab"
+          aria-selected={activeTab === 'confirmations'}
+          tabIndex={activeTab === 'confirmations' ? 0 : -1}
+          aria-controls="trust-panel-confirmations"
           className={`trust-tab-btn ${activeTab === 'confirmations' ? 'active' : ''}`}
           onClick={() => setActiveTab('confirmations')}
         >
@@ -332,6 +370,12 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
         </button>
 
         <button
+          type="button"
+          id="trust-tab-permissions"
+          role="tab"
+          aria-selected={activeTab === 'permissions'}
+          tabIndex={activeTab === 'permissions' ? 0 : -1}
+          aria-controls="trust-panel-permissions"
           className={`trust-tab-btn ${activeTab === 'permissions' ? 'active' : ''}`}
           onClick={() => setActiveTab('permissions')}
         >
@@ -340,6 +384,12 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
         </button>
 
         <button
+          type="button"
+          id="trust-tab-history"
+          role="tab"
+          aria-selected={activeTab === 'history'}
+          tabIndex={activeTab === 'history' ? 0 : -1}
+          aria-controls="trust-panel-history"
           className={`trust-tab-btn ${activeTab === 'history' ? 'active' : ''}`}
           onClick={() => setActiveTab('history')}
         >
@@ -348,6 +398,12 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
         </button>
 
         <button
+          type="button"
+          id="trust-tab-recovery"
+          role="tab"
+          aria-selected={activeTab === 'recovery'}
+          tabIndex={activeTab === 'recovery' ? 0 : -1}
+          aria-controls="trust-panel-recovery"
           className={`trust-tab-btn ${activeTab === 'recovery' ? 'active' : ''}`}
           onClick={() => setActiveTab('recovery')}
         >
@@ -356,6 +412,12 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
         </button>
 
         <button
+          type="button"
+          id="trust-tab-security"
+          role="tab"
+          aria-selected={activeTab === 'security'}
+          tabIndex={activeTab === 'security' ? 0 : -1}
+          aria-controls="trust-panel-security"
           className={`trust-tab-btn ${activeTab === 'security' ? 'active' : ''}`}
           onClick={() => setActiveTab('security')}
         >
@@ -364,6 +426,12 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
         </button>
 
         <button
+          type="button"
+          id="trust-tab-readiness"
+          role="tab"
+          aria-selected={activeTab === 'readiness'}
+          tabIndex={activeTab === 'readiness' ? 0 : -1}
+          aria-controls="trust-panel-readiness"
           className={`trust-tab-btn ${activeTab === 'readiness' ? 'active' : ''}`}
           onClick={() => setActiveTab('readiness')}
         >
@@ -374,19 +442,19 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
 
       {/* Tab Panels */}
       {activeTab === 'matrix' && (
-        <RiskMatrixPanel accessToken={accessToken} />
+        <div id="trust-panel-matrix" role="tabpanel" aria-labelledby="trust-tab-matrix" tabIndex={0}><RiskMatrixPanel accessToken={accessToken} /></div>
       )}
 
       {activeTab === 'dlp' && (
-        <DLPScannerPanel accessToken={accessToken} />
+        <div id="trust-panel-dlp" role="tabpanel" aria-labelledby="trust-tab-dlp" tabIndex={0}><DLPScannerPanel accessToken={accessToken} /></div>
       )}
 
       {activeTab === 'confirmations' && (
-        <ConfirmationGatePanel accessToken={accessToken} onShowToast={showToast} />
+        <div id="trust-panel-confirmations" role="tabpanel" aria-labelledby="trust-tab-confirmations" tabIndex={0}><ConfirmationGatePanel accessToken={accessToken} onShowToast={showToast} /></div>
       )}
 
       {activeTab === 'permissions' && (
-        <div className="trust-section">
+        <div className="trust-section" id="trust-panel-permissions" role="tabpanel" aria-labelledby="trust-tab-permissions" tabIndex={0}>
           <div className="trust-section-bar">
             <div>
               <h2>Permission Transparency & Granular Policy Controls</h2>
@@ -461,7 +529,7 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
       )}
 
       {activeTab === 'history' && (
-        <div className="trust-section">
+        <div className="trust-section" id="trust-panel-history" role="tabpanel" aria-labelledby="trust-tab-history" tabIndex={0}>
           <div className="trust-section-bar">
             <div>
               <h2>Immutable Action Audit Feed</h2>
@@ -699,7 +767,7 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
       )}
 
       {activeTab === 'recovery' && (
-        <div className="trust-section">
+        <div className="trust-section" id="trust-panel-recovery" role="tabpanel" aria-labelledby="trust-tab-recovery" tabIndex={0}>
           <h2>Resilient Failure Recovery & Idempotent Retries</h2>
           <p className="section-subtitle">
             Failed connector or network operations are safely isolated with idempotency keys. High-impact operations (payments, external sends) are never auto-retried.
@@ -742,11 +810,11 @@ export const TrustCenter: React.FC<TrustCenterProps> = ({ accessToken: propToken
       )}
 
       {activeTab === 'security' && (
-        <AdversarialSecurityPanel accessToken={accessToken} />
+        <div id="trust-panel-security" role="tabpanel" aria-labelledby="trust-tab-security" tabIndex={0}><AdversarialSecurityPanel accessToken={accessToken} /></div>
       )}
 
       {activeTab === 'readiness' && (
-        <ProductionExitGatePanel accessToken={accessToken} />
+        <div id="trust-panel-readiness" role="tabpanel" aria-labelledby="trust-tab-readiness" tabIndex={0}><ProductionExitGatePanel accessToken={accessToken} /></div>
       )}
     </div>
   );

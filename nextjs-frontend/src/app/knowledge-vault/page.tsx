@@ -35,8 +35,9 @@ export default function KnowledgeVaultPage() {
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.documents)) {
+          type RawVaultDoc = { document_id: string; document_name: string; chunk_count?: number; last_ingested?: string };
           setDocs(
-            data.documents.map((d: any) => ({
+            (data.documents as RawVaultDoc[]).map((d) => ({
               id: d.document_id,
               filename: d.document_name,
               folder: "General",
@@ -62,7 +63,10 @@ export default function KnowledgeVaultPage() {
   }, []);
 
   useEffect(() => {
-    fetchDocs();
+    const t = window.setTimeout(() => {
+      void fetchDocs();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [fetchDocs]);
 
   const folders = ["All", "Finance", "Engineering", "Research", "General"];
@@ -97,8 +101,9 @@ export default function KnowledgeVaultPage() {
         const err = await res.json().catch(() => ({}));
         setGroundedAnswer(`⚠️ Query could not be completed: ${err.detail || "Server error"}`);
       }
-    } catch (err: any) {
-      setGroundedAnswer(`⚠️ Unable to reach Knowledge Vault service: ${err?.message || "Connection error"}.`);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Connection error";
+      setGroundedAnswer(`⚠️ Unable to reach Knowledge Vault service: ${message}.`);
     } finally {
       setIsAnswering(false);
     }
@@ -142,8 +147,9 @@ export default function KnowledgeVaultPage() {
         const err = await res.json().catch(() => ({}));
         setToastMessage({ type: "error", text: err.detail || `Upload failed: ${res.status}` });
       }
-    } catch (err: any) {
-      setToastMessage({ type: "error", text: err?.message || "Network error uploading file." });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Network error uploading file.";
+      setToastMessage({ type: "error", text: message });
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";

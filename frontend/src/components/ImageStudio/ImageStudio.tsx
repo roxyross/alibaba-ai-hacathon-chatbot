@@ -66,6 +66,8 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
   const [generations, setGenerations] = useState<MediaItem[]>([]);
   const [uploads, setUploads] = useState<MediaItem[]>([]);
   const [fetchError, setFetchError] = useState<string | null>(null);
+  const [uploadFetchError, setUploadFetchError] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
   const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
 
   const showNotification = (message: string, type: 'success' | 'error' | 'info' = 'info') => {
@@ -114,6 +116,7 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
   const fetchUploads = useCallback(async () => {
     if (!accessToken) return;
     try {
+      setUploadFetchError(null);
       const res = await fetch(`${API_BASE}/images/uploads`, {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
@@ -130,9 +133,11 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
           date: u.created_at ? new Date(u.created_at).toLocaleDateString() : 'Recently',
         }));
         setUploads(mapped);
+      } else {
+        setUploadFetchError('Failed to load uploaded reference media from the studio server.');
       }
     } catch {
-      // offline error handled gracefully
+      setUploadFetchError('Unable to connect to the uploaded reference media service.');
     }
   }, [accessToken]);
 
@@ -350,6 +355,7 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
       return;
     }
 
+    setIsUploading(true);
     try {
       const formData = new FormData();
       formData.append('file', file);
@@ -369,6 +375,7 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
     } catch {
       showNotification('Network error while uploading reference asset.', 'error');
     } finally {
+      setIsUploading(false);
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
@@ -378,9 +385,10 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
   const displayedGenerations = activeTab === 'favorites'
     ? generations.filter((g) => g.is_favorite)
     : generations;
+  const activeFetchError = activeTab === 'uploads' ? uploadFetchError : fetchError;
 
   return (
-    <div className="image-studio">
+    <div className="image-studio" aria-busy={isUploading}>
       <header className="image-studio__topbar">
         <button type="button" className="image-studio__back-btn" onClick={onBack}>
           ← Back to Chat
@@ -391,7 +399,7 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
       <div className="image-studio__body">
         {/* Left Sidebar */}
         <aside className="image-studio__sidebar">
-          <nav className="image-studio__sidebar-nav">
+          <nav className="image-studio__sidebar-nav" aria-label="Image gallery sections">
             <button
               type="button"
               className={`image-studio__sidebar-btn ${activeTab === 'generations' ? 'active' : ''}`}
@@ -421,6 +429,8 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
               type="button"
               className="image-studio__upload-media-btn"
               onClick={() => fileInputRef.current?.click()}
+              disabled={isUploading}
+              aria-label={isUploading ? 'Uploading reference' : 'Upload Reference'}
             >
               📁 Upload Reference
             </button>
@@ -429,6 +439,7 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
               ref={fileInputRef}
               style={{ display: 'none' }}
               accept="image/*,video/*"
+              disabled={isUploading}
               onChange={handleFileUpload}
             />
           </div>
@@ -440,25 +451,31 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
           {notification && (
             <div
               className={`image-studio__notice image-studio__notice--${notification.type}`}
-              role="status"
+              role={notification.type === 'error' ? 'alert' : 'status'}
+              aria-live={notification.type === 'error' ? 'assertive' : 'polite'}
             >
               <span>{notification.type === 'success' ? '✓' : notification.type === 'error' ? '⚠️' : 'ℹ️'}</span>
               <span>{notification.message}</span>
             </div>
           )}
+          {isUploading && (
+            <div className="image-studio__notice image-studio__notice--info" role="status" aria-live="polite">
+              Uploading reference asset…
+            </div>
+          )}
 
           {/* Connection Error Banner */}
-          {fetchError && (
+          {activeFetchError && (
             <div className="image-studio__error-banner" role="alert">
               <div>
-                <strong>Connection Error:</strong> {fetchError}
+                <strong>Connection Error:</strong> {activeFetchError}
               </div>
               <button
                 type="button"
                 className="image-studio__retry-btn"
                 onClick={() => {
-                  fetchGenerations();
-                  fetchUploads();
+                  if (activeTab === 'uploads') void fetchUploads();
+                  else void fetchGenerations();
                 }}
               >
                 ↻ Retry Connection
@@ -491,6 +508,8 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
                   className="image-studio__plus-btn"
                   onClick={() => setShowPlusPopup((v) => !v)}
                   title="Creative Model Controls"
+                aria-label="Creative model controls"
+                aria-expanded={showPlusPopup}
                 >
                   ⚙️
                 </button>
@@ -551,6 +570,7 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
               <input
                 type="text"
                 className="image-studio__text-input"
+                aria-label="Image prompt"
                 placeholder={
                   interimPrompt
                     ? `Listening: "${interimPrompt}"`
@@ -637,6 +657,7 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
                   type="button"
                   className={`image-studio__style-chip ${selectedStyle === chip.id ? 'active' : ''}`}
                   onClick={() => setSelectedStyle(chip.id)}
+                  aria-pressed={selectedStyle === chip.id}
                 >
                   {chip.label}
                 </button>
@@ -658,13 +679,19 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
                 type="button"
                 className="image-studio__black-upload-btn"
                 onClick={() => fileInputRef.current?.click()}
+                disabled={isUploading}
+                aria-label={isUploading ? 'Uploading reference' : 'Upload Reference'}
               >
                 + Upload Reference
               </button>
             </div>
 
             {activeTab === 'generations' || activeTab === 'favorites' ? (
-              displayedGenerations.length === 0 ? (
+              fetchError && displayedGenerations.length === 0 ? (
+                <div className="image-studio__empty-state" role="status">
+                  <p>Generation gallery unavailable until the connection is restored.</p>
+                </div>
+              ) : displayedGenerations.length === 0 ? (
                 <div className="image-studio__empty-state">
                   <div className="image-studio__empty-icon">🎨</div>
                   <p>
@@ -731,6 +758,10 @@ export const ImageStudio: React.FC<ImageStudioProps> = ({ accessToken, onBack })
                   ))}
                 </div>
               )
+            ) : uploadFetchError && uploads.length === 0 ? (
+              <div className="image-studio__empty-state" role="status">
+                <p>Reference uploads unavailable until the connection is restored.</p>
+              </div>
             ) : uploads.length === 0 ? (
               <div className="image-studio__empty-state">
                 <div className="image-studio__empty-icon">📤</div>

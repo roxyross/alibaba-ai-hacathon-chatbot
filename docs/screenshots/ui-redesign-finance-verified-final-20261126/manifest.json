@@ -1,0 +1,129 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "branch":  "design/roxy-ui-ux-redesign",
+    "test_command":  "npx playwright test tests/e2e/finance_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/finance-redesign-verified-20261126",
+    "result":  "14 passed",
+    "note":  "Finance API requests were mocked with empty and deterministic populated records. No real Plaid, Raast, payment, or live bank operations were executed. Fresh browser output from the tested working tree at this HEAD.",
+    "screenshots":  [
+                        {
+                            "file":  "finance-tablet-768-empty-dark.png",
+                            "sha256":  "9950AF5FC294C69BA7FE08CE9594FED23AC326E3759B20A264DB8FA58CDC81F7",
+                            "bytes":  73284
+                        },
+                        {
+                            "file":  "finance-tablet-768-empty-light.png",
+                            "sha256":  "4C5979AC0BA1D21C30AC58BD323B68F5B86138F508312360FF8EC4EED03E50A2",
+                            "bytes":  74817
+                        },
+                        {
+                            "file":  "finance-mobile-360-empty-dark.png",
+                            "sha256":  "E0C5A416AF1887FEAB59C8CE538A8E454FD1C809B3AB578B9A788A0FA253013E",
+                            "bytes":  43086
+                        },
+                        {
+                            "file":  "finance-mobile-360-empty-light.png",
+                            "sha256":  "AAE98627EEAE6C662433DDB7B965B64C3F19FBF40DC2A4C9DD0E2B394E1C91DD",
+                            "bytes":  44438
+                        },
+                        {
+                            "file":  "finance-desktop-1920-empty-dark.png",
+                            "sha256":  "D82A91FCECE95ACDE2398BF5DFDFBA3B236E6EE5741CD117439C84F6059C3177",
+                            "bytes":  132794
+                        },
+                        {
+                            "file":  "finance-desktop-1920-empty-light.png",
+                            "sha256":  "70969BB865280938AF85A784985299A037F2BD47D93A30D3358C91B7B87E4492",
+                            "bytes":  137360
+                        },
+                        {
+                            "file":  "finance-mobile-390-empty-dark.png",
+                            "sha256":  "3BB63EB09CE732A291E9E8746930F31AC206482998EB40E375260D886B1ECAEC",
+                            "bytes":  48189
+                        },
+                        {
+                            "file":  "finance-mobile-390-empty-light.png",
+                            "sha256":  "D00D360B1722E32A6B7D6627DB57C26FD0E79FFB45EAB00C70337065B7C65B8E",
+                            "bytes":  50476
+                        },
+                        {
+                            "file":  "finance-desktop-1440-empty-dark.png",
+                            "sha256":  "F94EEA82740639BB5F6EF4661F01096D4231B67515CFCDE78AF991C6EE779E97",
+                            "bytes":  118078
+                        },
+                        {
+                            "file":  "finance-desktop-1440-empty-light.png",
+                            "sha256":  "B1669588A2E62A24A3BA84C22D82F5D143BB17996150518B6B2FC74F60AC544B",
+                            "bytes":  121650
+                        },
+                        {
+                            "file":  "finance-laptop-1024-empty-dark.png",
+                            "sha256":  "3A0B22CE9537E938B566D3ED36D9773B6D245B7E2330A0187C337336FEB64E53",
+                            "bytes":  96183
+                        },
+                        {
+                            "file":  "finance-laptop-1024-empty-light.png",
+                            "sha256":  "E007074561C1833801E866977ECA91F41F09DD383A7964843AC4FB972D505B1A",
+                            "bytes":  100621
+                        },
+                        {
+                            "file":  "finance-tablet-768-populated-dark.png",
+                            "sha256":  "7C3EED1D3840FFE8E883E57350064E6FBF6F57F116D1C9BAC901A20D0C1D313C",
+                            "bytes":  71128
+                        },
+                        {
+                            "file":  "finance-tablet-768-populated-light.png",
+                            "sha256":  "8FF395F3E44ADC789E45FC180E89A46D6DAFEE44D38A7E00DB3FD7A5BCF078C8",
+                            "bytes":  72726
+                        },
+                        {
+                            "file":  "finance-mobile-390-populated-dark.png",
+                            "sha256":  "E77AA30C11D78CD860F63EA7710230D41AC5076A5C40BDBD675652B8ED07FA0A",
+                            "bytes":  48413
+                        },
+                        {
+                            "file":  "finance-mobile-390-populated-light.png",
+                            "sha256":  "30A67F4823827200783A9591251274B49841ECCCEBBD971BB5889DA5778A63E3",
+                            "bytes":  50062
+                        },
+                        {
+                            "file":  "finance-laptop-1024-populated-dark.png",
+                            "sha256":  "65F84D9FCBE5175CEAB60C8D975E495CF2D19BBD6397EB7972C923F2B5E21A31",
+                            "bytes":  101119
+                        },
+                        {
+                            "file":  "finance-laptop-1024-populated-light.png",
+                            "sha256":  "4C312C7C72D0EB7F2190E7746DE158C818092B7EE8215DD32D79F7717F1CEA5E",
+                            "bytes":  103957
+                        },
+                        {
+                            "file":  "finance-mobile-360-populated-dark.png",
+                            "sha256":  "368C1554B2D8649C8E78FCCBA47617E81C7BF30626D5D58F155C8CC5A6AAB126",
+                            "bytes":  44197
+                        },
+                        {
+                            "file":  "finance-mobile-360-populated-light.png",
+                            "sha256":  "393BBACBEC995CDB2A7807270D102DD0BE6788E56F7EFC106745C492FD6F9889",
+                            "bytes":  45665
+                        },
+                        {
+                            "file":  "finance-desktop-1920-populated-dark.png",
+                            "sha256":  "AFFA3C35E23CCBE0425BA957CDE28A8CC3AB182F27008699CB7937F4E69CC764",
+                            "bytes":  135272
+                        },
+                        {
+                            "file":  "finance-desktop-1920-populated-light.png",
+                            "sha256":  "FF0DD284006DCC011D4ABE59CA58ACC9F0F9E9CB0E2EFBC8023D8C5AFCDF42E0",
+                            "bytes":  139473
+                        },
+                        {
+                            "file":  "finance-desktop-1440-populated-dark.png",
+                            "sha256":  "394BF8C6CE357D9E4F07610FFA2A9C85179FE11FADCE344C994A0C6C0484EE35",
+                            "bytes":  120986
+                        },
+                        {
+                            "file":  "finance-desktop-1440-populated-light.png",
+                            "sha256":  "B936D9684549ECBD0C48C7ADCA8C90656DA55672B1676956D071ACE8B7EABB39",
+                            "bytes":  126236
+                        }
+                    ]
+}

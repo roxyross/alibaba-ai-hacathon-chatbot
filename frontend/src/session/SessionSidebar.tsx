@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
   PanelLeftClose,
   PanelLeftOpen,
@@ -43,9 +44,14 @@ import {
   FolderCheck,
   Check,
   Copy,
+  UserRound,
+  Settings,
+  Palette,
+  ChevronLeft,
+  LogOut,
 } from 'lucide-react';
 import { useSessions, ChatSession } from './useSessions';
-import { useTranslation, LOCALES, Locale } from '../i18n';
+import { useTranslation, LOCALES } from '../i18n';
 import { useAuth } from '../auth';
 import './SessionSidebar.css';
 
@@ -220,6 +226,7 @@ interface SessionSidebarProps {
   sessions?: ChatSession[];
   loading?: boolean;
   error?: string | null;
+  onRetrySessions?: () => void;
   onRename?: (id: string, title: string) => Promise<ChatSession>;
   onRemove?: (id: string) => Promise<void>;
   onTogglePin?: (id: string, pinned: boolean) => Promise<ChatSession>;
@@ -231,6 +238,7 @@ interface SessionSidebarProps {
   initialSearchQuery?: string;
   isAuthenticated?: boolean;
   onOpenAuth?: (mode: 'signin' | 'signup', msg?: string) => void;
+  onOpenSettings?: (tab?: 'profile' | 'persona') => void;
 }
 
 interface GroupedSessions {
@@ -282,6 +290,7 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
   sessions: propSessions,
   loading: propLoading,
   error: propError,
+  onRetrySessions,
   onRename: propRename,
   onRemove: propRemove,
   onTogglePin: propTogglePin,
@@ -293,6 +302,7 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
   initialSearchQuery = '',
   isAuthenticated = false,
   onOpenAuth,
+  onOpenSettings,
 }) => {
   const localHook = useSessions();
   const sessions = propSessions !== undefined ? propSessions : localHook.sessions;
@@ -302,22 +312,68 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
   const remove = propRemove || localHook.remove;
   const togglePinBackend = propTogglePin || localHook.togglePin;
   const toggleArchiveBackend = propToggleArchive || localHook.toggleArchive;
-  const { authedFetch } = useAuth();
+  const { authedFetch, user, signOut } = useAuth();
 
   const { t, locale, setLocale, locales } = useTranslation();
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
-  const langMenuRef = useRef<HTMLDivElement>(null);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [accountSubmenu, setAccountSubmenu] = useState<'main' | 'accounts' | 'language'>('main');
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+  const accountPopoverRef = useRef<HTMLDivElement>(null);
+  const accountTriggerRef = useRef<HTMLButtonElement>(null);
+  const accountMenuId = React.useId();
+  const [accountMenuPosition, setAccountMenuPosition] = useState<React.CSSProperties>({});
+
+  const toggleAccountMenu = () => {
+    if (accountMenuOpen) {
+      closeAccountMenu();
+      return;
+    }
+    const rect = accountTriggerRef.current?.getBoundingClientRect();
+    if (rect) {
+      const width = Math.min(300, window.innerWidth - 24);
+      const collapsedRail = isCollapsed && !isMobileScreen;
+      const preferredLeft = collapsedRail ? rect.right + 8 : rect.left;
+      const left = Math.max(8, Math.min(preferredLeft, window.innerWidth - width - 8));
+      setAccountMenuPosition({ left, bottom: Math.max(8, window.innerHeight - rect.top + 6) });
+    }
+    setAccountSubmenu('main');
+    setAccountMenuOpen(true);
+  };
+
+  const closeAccountMenu = (restoreFocus = false) => {
+    setAccountMenuOpen(false);
+    setAccountSubmenu('main');
+    if (restoreFocus) requestAnimationFrame(() => accountTriggerRef.current?.focus());
+  };
 
   useEffect(() => {
-    if (!langMenuOpen) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
-        setLangMenuOpen(false);
+    if (!accountMenuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!accountMenuRef.current?.contains(target) && !accountPopoverRef.current?.contains(target)) closeAccountMenu();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeAccountMenu(true);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [langMenuOpen]);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [accountMenuOpen]);
+
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+    const firstItem = accountPopoverRef.current?.querySelector<HTMLElement>('[data-account-menu-item]');
+    firstItem?.focus();
+  }, [accountMenuOpen, accountSubmenu]);
+
+  const displayName = user?.email?.split('@')[0]?.replace(/[._-]+/g, ' ') || 'Guest session';
+  const initials = displayName.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('') || 'R';
 
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState('');
@@ -328,8 +384,12 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
   const isSecondaryActive = SECONDARY_VIEWS.includes(activeView);
 
   const [movingSession, setMovingSession] = useState<ChatSession | null>(null);
+  const [confirmDeleteSession, setConfirmDeleteSession] = useState<ChatSession | null>(null);
+  const [isDeletingSession, setIsDeletingSession] = useState(false);
+  const [sessionActionError, setSessionActionError] = useState<string | null>(null);
   const [projectToast, setProjectToast] = useState<string | null>(null);
   const [copyConvToast, setCopyConvToast] = useState<string | null>(null);
+  const menuTriggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(() => {
     try {
@@ -466,8 +526,12 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        const currentId = activeMenuId;
         setActiveMenuId(null);
         setRenamingId(null);
+        if (currentId) {
+          requestAnimationFrame(() => menuTriggerRefs.current[currentId]?.focus());
+        }
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -705,9 +769,11 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
               e.preventDefault();
               if (renameValue.trim() && renameValue.trim() !== s.title) {
                 try {
+                  setSessionActionError(null);
                   await rename(s.id, renameValue.trim());
                 } catch {
-                  alert('Rename failed. Please retry.');
+                  setSessionActionError('Failed to rename conversation. Please retry.');
+                  return;
                 }
               }
               setRenamingId(null);
@@ -767,6 +833,7 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
         {!isRenaming && (
           <div className="session-sidebar__menu-container">
             <button
+              ref={(el) => { menuTriggerRefs.current[s.id] = el; }}
               type="button"
               className={`session-sidebar__item-menu-btn ${activeMenuId === s.id ? 'session-sidebar__item-menu-btn--active' : ''}`}
               onClick={(e) => {
@@ -886,16 +953,11 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
                   className="session-sidebar__dropdown-item session-sidebar__dropdown-item--delete"
                   role="menuitem"
                   aria-label="Delete conversation"
-                  onClick={async (e) => {
+                  onClick={(e) => {
                     e.stopPropagation();
                     setActiveMenuId(null);
-                    if (window.confirm('Delete this conversation permanently?')) {
-                      try {
-                        await remove(s.id);
-                      } catch {
-                        alert('Delete failed. Please retry.');
-                      }
-                    }
+                    setSessionActionError(null);
+                    setConfirmDeleteSession(s);
                   }}
                 >
                   <Trash2 size={13} strokeWidth={2} />
@@ -926,6 +988,55 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
     }
     if (onViewChange) onViewChange('chat');
   };
+
+  const renderAccountMenu = () => accountMenuOpen && createPortal((
+    <div className="session-sidebar__account-menu" id={accountMenuId} ref={accountPopoverRef} style={accountMenuPosition} role="dialog" aria-label="Account menu">
+      {accountSubmenu === 'main' ? (
+        <>
+          <button type="button" className="session-sidebar__account-identity" data-account-menu-item onClick={() => setAccountSubmenu('accounts')}>
+            <span className="session-sidebar__avatar">{initials}</span>
+            <span className="session-sidebar__identity-copy">
+              <strong>{displayName}</strong>
+              <span>{user?.email || 'Guest session'}</span>
+              <small>{user ? 'Signed in' : 'Not signed in'}</small>
+            </span>
+            <ChevronRight size={15} aria-hidden="true" />
+          </button>
+          <div className="session-sidebar__account-menu-separator" />
+          <button type="button" className="session-sidebar__account-menu-item" data-account-menu-item onClick={() => { closeAccountMenu(); onOpenSettings?.('profile'); }}><UserRound size={16} /><span>Profile and account</span></button>
+          <button type="button" className="session-sidebar__account-menu-item" onClick={() => { closeAccountMenu(); onOpenSettings?.(); }}><Settings size={16} /><span>Settings</span></button>
+          <button type="button" className="session-sidebar__account-menu-item" onClick={() => { closeAccountMenu(); onOpenSettings?.('persona'); }}><Palette size={16} /><span>Personalization</span></button>
+          <button type="button" className="session-sidebar__account-menu-item" onClick={() => setAccountSubmenu('language')}><Globe size={16} /><span>Language</span><span className="session-sidebar__account-menu-trailing">{LOCALES[locale].nativeName}</span></button>
+          <div className="session-sidebar__account-menu-separator" />
+          <button type="button" className="session-sidebar__account-menu-item" onClick={() => { closeAccountMenu(); onViewChange?.('usage'); }}><BarChart2 size={16} /><span>Usage and limits</span></button>
+          <button type="button" className="session-sidebar__account-menu-item" onClick={() => { closeAccountMenu(); onViewChange?.('billing'); }}><Receipt size={16} /><span>Billing and subscription</span></button>
+          <button type="button" className="session-sidebar__account-menu-item" onClick={() => { closeAccountMenu(); onViewChange?.('pricing'); }}><Zap size={16} /><span>Upgrade plan</span></button>
+          <div className="session-sidebar__account-menu-separator" />
+          {user ? (
+            <button type="button" className="session-sidebar__account-menu-item session-sidebar__account-menu-item--danger" onClick={() => { closeAccountMenu(); signOut(); }}><LogOut size={16} /><span>Log out</span></button>
+          ) : (
+            <button type="button" className="session-sidebar__account-menu-item" onClick={() => { closeAccountMenu(); onOpenAuth?.('signin'); }}><LogIn size={16} /><span>Sign in</span></button>
+          )}
+        </>
+      ) : accountSubmenu === 'accounts' ? (
+        <>
+          <button type="button" className="session-sidebar__account-menu-back" data-account-menu-item onClick={() => setAccountSubmenu('main')}><ChevronLeft size={16} /> Account</button>
+          <div className="session-sidebar__account-menu-separator" />
+          <div className="session-sidebar__account-current"><span className="session-sidebar__avatar">{initials}</span><span><strong>{displayName}</strong><small>{user?.email || 'Guest session'} · Current</small></span></div>
+          <button type="button" className="session-sidebar__account-menu-item" disabled title="Multiple account sessions are not supported"><Plus size={16} /><span>Add another account</span><small>Unavailable</small></button>
+          <p className="session-sidebar__account-limitation">This sign-in supports one active account at a time. Add and switch accounts are unavailable.</p>
+        </>
+      ) : (
+        <>
+          <button type="button" className="session-sidebar__account-menu-back" data-account-menu-item onClick={() => setAccountSubmenu('main')}><ChevronLeft size={16} /> Language</button>
+          <div className="session-sidebar__account-menu-separator" />
+          <div className="session-sidebar__account-language-list">
+            {locales.map((loc) => <button key={loc.code} type="button" data-locale={loc.code} className="session-sidebar__account-menu-item" aria-current={locale === loc.code ? 'true' : undefined} onClick={() => { setLocale(loc.code); closeAccountMenu(); }}><span>{loc.flag}</span><span>{loc.nativeName}</span><small>{loc.name}</small>{locale === loc.code && <Check size={15} />}</button>)}
+          </div>
+        </>
+      )}
+    </div>
+  ), document.body);
 
   // If collapsed, render the sleek icon rail ONLY on desktop
   if (isCollapsed && !isMobileScreen) {
@@ -1152,47 +1263,11 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
           </div>
         )}
 
-        {/* Rail bottom controls */}
-        <div className="session-sidebar__rail-bottom">
-          <button
-            type="button"
-            className="session-sidebar__rail-btn"
-            onClick={() => {
-              const next: Locale = locale === 'en' ? 'ur' : locale === 'ur' ? 'ar' : 'en';
-              setLocale(next);
-            }}
-            aria-label={`Language: ${LOCALES[locale].nativeName}`}
-            data-tooltip={`Language: ${LOCALES[locale].nativeName}`}
-          >
-            <Globe size={16} strokeWidth={1.8} />
+        <div className="session-sidebar__rail-bottom session-sidebar__account-anchor" ref={accountMenuRef}>
+          <button ref={accountTriggerRef} type="button" className="session-sidebar__rail-account" aria-label={`Account menu for ${user?.email || 'guest session'}`} aria-expanded={accountMenuOpen} aria-controls={accountMenuId} onClick={toggleAccountMenu}>
+            <span className="session-sidebar__avatar">{initials}</span>
           </button>
-          <button
-            type="button"
-            className={`session-sidebar__rail-btn ${activeView === 'usage' ? 'session-sidebar__rail-btn--active' : ''}`}
-            onClick={() => onViewChange?.('usage')}
-            aria-label={t('nav.usage')}
-            data-tooltip={t('nav.usage')}
-          >
-            <BarChart2 size={16} strokeWidth={1.8} />
-          </button>
-          <button
-            type="button"
-            className={`session-sidebar__rail-btn ${activeView === 'billing' ? 'session-sidebar__rail-btn--active' : ''}`}
-            onClick={() => onViewChange?.('billing')}
-            aria-label="Billing"
-            data-tooltip="Billing"
-          >
-            <Receipt size={16} strokeWidth={1.8} />
-          </button>
-          <button
-            type="button"
-            className={`session-sidebar__rail-btn ${activeView === 'pricing' ? 'session-sidebar__rail-btn--active' : ''}`}
-            onClick={() => onViewChange?.('pricing')}
-            aria-label="Upgrade Plans"
-            data-tooltip="Upgrade Plans"
-          >
-            <Zap size={16} strokeWidth={2.2} color="#0d9488" />
-          </button>
+          {renderAccountMenu()}
         </div>
       </aside>
     );
@@ -1532,6 +1607,20 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
           </>
         )}
 
+        {/* Inline action error banner */}
+        {sessionActionError && (
+          <div className="session-sidebar__status-box session-sidebar__status-box--error" role="alert">
+            <span>{sessionActionError}</span>
+            <button
+              type="button"
+              className="session-sidebar__retry-btn"
+              onClick={() => setSessionActionError(null)}
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
         {/* Loading / Error states */}
         {loading && (
           <div className="session-sidebar__status-box">
@@ -1541,8 +1630,11 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
         )}
 
         {error && (
-          <div className="session-sidebar__status-box session-sidebar__status-box--error">
+          <div className="session-sidebar__status-box session-sidebar__status-box--error" role="alert">
             <span>{error}</span>
+            <button type="button" className="session-sidebar__retry-btn" onClick={() => (onRetrySessions || (() => { void localHook.refresh(); }))()}>
+              Retry conversations
+            </button>
           </div>
         )}
 
@@ -1620,81 +1712,22 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
         )}
       </div>
 
-      {/* 4. Footer: Account, Language & Upgrade Row */}
+      {/* 4. Footer: Upgrade CTA & Account Controls */}
       {onViewChange && (
-        <div className="session-sidebar__account-row">
-          <div className="session-sidebar__lang-wrap" ref={langMenuRef}>
-            <button
-              type="button"
-              className={`session-sidebar__account-link session-sidebar__lang-btn ${langMenuOpen ? 'session-sidebar__account-link--active' : ''}`}
-              onClick={() => setLangMenuOpen((v) => !v)}
-              title={`${t('common.language')}: ${LOCALES[locale].nativeName}`}
-              aria-label={t('common.language')}
-              aria-expanded={langMenuOpen}
-            >
-              <Globe size={15} strokeWidth={1.8} />
-              <span className="session-sidebar__lang-label">{LOCALES[locale].nativeName}</span>
+        <div className="session-sidebar__footer" role="contentinfo" aria-label="Account and upgrade controls">
+          <div className="session-sidebar__account-anchor" ref={accountMenuRef}>
+            <button ref={accountTriggerRef} type="button" className="session-sidebar__account-trigger" aria-label={`Account menu for ${user?.email || 'guest session'}`} aria-expanded={accountMenuOpen} aria-controls={accountMenuId} onClick={toggleAccountMenu}>
+              <span className="session-sidebar__avatar">{initials}</span>
+              <span className="session-sidebar__account-trigger-copy"><strong>{displayName}</strong><small>{user?.email || 'Guest session'}</small></span>
+              <MoreHorizontal size={17} aria-hidden="true" />
             </button>
-
-            {langMenuOpen && (
-              <div className="session-sidebar__lang-popover" role="menu">
-                <div className="session-sidebar__lang-popover-header">
-                  <span>{t('common.language')}</span>
-                </div>
-                <div className="session-sidebar__lang-popover-list">
-                  {locales.map((loc) => (
-                    <button
-                      key={loc.code}
-                      type="button"
-                      className={`session-sidebar__lang-popover-item ${locale === loc.code ? 'session-sidebar__lang-popover-item--active' : ''}`}
-                      onClick={() => {
-                        setLocale(loc.code);
-                        setLangMenuOpen(false);
-                      }}
-                      role="menuitem"
-                    >
-                      <span className="session-sidebar__lang-flag">{loc.flag}</span>
-                      <span className="session-sidebar__lang-name">{loc.nativeName}</span>
-                      <span className="session-sidebar__lang-sub">({loc.name})</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+            {renderAccountMenu()}
           </div>
-
-          <button
-            type="button"
-            className={`session-sidebar__account-link ${activeView === 'usage' ? 'session-sidebar__account-link--active' : ''}`}
-            onClick={() => onViewChange('usage')}
-            title={t('nav.usage')}
-          >
-            <BarChart2 size={15} strokeWidth={1.8} />
-            <span>{t('nav.usage')}</span>
-          </button>
-          <button
-            type="button"
-            className={`session-sidebar__account-link ${activeView === 'billing' ? 'session-sidebar__account-link--active' : ''}`}
-            onClick={() => onViewChange('billing')}
-            title={t('nav.billing')}
-          >
-            <Receipt size={15} strokeWidth={1.8} />
-            <span>{t('nav.billing')}</span>
-          </button>
-          <button
-            type="button"
-            className={`session-sidebar__upgrade-pill ${activeView === 'pricing' ? 'session-sidebar__upgrade-pill--active' : ''}`}
-            onClick={() => onViewChange('pricing')}
-            title={t('common.upgrade')}
-          >
-            <Zap size={13} strokeWidth={2.4} />
-            <span>{t('common.upgrade')}</span>
-          </button>
         </div>
       )}
 
       {/* Move to Project Modal Dialog */}
-      {movingSession && (
+      {movingSession && typeof document !== 'undefined' && createPortal(
         <div
           className="session-sidebar__modal-backdrop"
           onClick={() => setMovingSession(null)}
@@ -1751,7 +1784,81 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
+      )}
+
+      {/* Delete Conversation Confirmation Dialog */}
+      {confirmDeleteSession && typeof document !== 'undefined' && createPortal(
+        <div
+          className="session-sidebar__modal-backdrop"
+          onClick={() => { if (!isDeletingSession) setConfirmDeleteSession(null); }}
+          role="presentation"
+        >
+          <div
+            className="session-sidebar__modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-session-dialog-title"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && !isDeletingSession) {
+                e.preventDefault();
+                setConfirmDeleteSession(null);
+              }
+            }}
+          >
+            <div className="session-sidebar__modal-header">
+              <h3 id="delete-session-dialog-title" className="session-sidebar__modal-title">
+                Delete Conversation
+              </h3>
+              <button
+                type="button"
+                className="session-sidebar__modal-close"
+                disabled={isDeletingSession}
+                onClick={() => setConfirmDeleteSession(null)}
+                aria-label="Close dialog"
+              >
+                <X size={15} />
+              </button>
+            </div>
+            <p className="session-sidebar__modal-desc">
+              Permanently delete <strong>&ldquo;{confirmDeleteSession.title || 'Untitled conversation'}&rdquo;</strong>? This action cannot be undone.
+            </p>
+            <div className="session-sidebar__modal-actions" style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                className="session-sidebar__modal-cancel"
+                disabled={isDeletingSession}
+                onClick={() => setConfirmDeleteSession(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="session-sidebar__modal-cancel"
+                style={{ background: '#dc2626', color: '#ffffff', borderColor: '#dc2626' }}
+                disabled={isDeletingSession}
+                onClick={async () => {
+                  setIsDeletingSession(true);
+                  setSessionActionError(null);
+                  try {
+                    await remove(confirmDeleteSession.id);
+                    setConfirmDeleteSession(null);
+                  } catch {
+                    setSessionActionError('Failed to delete conversation. Please retry.');
+                    setConfirmDeleteSession(null);
+                  } finally {
+                    setIsDeletingSession(false);
+                  }
+                }}
+              >
+                {isDeletingSession ? 'Deleting...' : 'Confirm Delete'}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body,
       )}
 
       {/* Floating feedback toast */}

@@ -63,6 +63,8 @@ interface CodingStudioProps {
   onBack?: () => void;
   accessToken?: string | null;
   onSendToChat?: (text: string) => void;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
 }
 
 const DEFAULT_PYTHON_CODE = `# Welcome to ROXY Autonomous Developer Studio!
@@ -77,7 +79,13 @@ if __name__ == "__main__":
     print(f"Result for n=10: {result}")
 `;
 
-export const CodingStudio: React.FC<CodingStudioProps> = ({ onBack, accessToken, onSendToChat }) => {
+export const CodingStudio: React.FC<CodingStudioProps> = ({
+  onBack,
+  accessToken,
+  onSendToChat,
+  theme,
+  onToggleTheme,
+}) => {
   const [viewMode, setViewMode] = useState<'ide' | 'playground'>('ide');
   const [activeTab, setActiveTab] = useState<'playground' | 'ai' | 'snippets'>('playground');
 
@@ -411,6 +419,8 @@ export const CodingStudio: React.FC<CodingStudioProps> = ({ onBack, accessToken,
         onBack={onBack}
         accessToken={accessToken}
         onSendToChat={onSendToChat}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
       />
     );
   }

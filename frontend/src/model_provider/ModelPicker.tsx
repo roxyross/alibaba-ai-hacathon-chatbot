@@ -240,7 +240,7 @@ const DEFAULT_PROVIDERS: ProviderModels[] = [
 ];
 
 export const ModelPicker: React.FC<ModelPickerProps> = ({ value, onChange }) => {
-  const { providers } = useModels();
+  const { providers, error } = useModels();
 
   const grouped = useMemo(() => {
     const list = providers.length > 0 ? providers : DEFAULT_PROVIDERS;
@@ -267,7 +267,7 @@ export const ModelPicker: React.FC<ModelPickerProps> = ({ value, onChange }) => 
       : 'gemini/gemini-4-argon';
 
   return (
-    <div className="model-picker">
+    <div className={`model-picker${error ? ' model-picker--error' : ''}`}>
       <label className="model-picker__label" htmlFor="model-picker-select">
         Model
       </label>
@@ -296,6 +296,7 @@ export const ModelPicker: React.FC<ModelPickerProps> = ({ value, onChange }) => 
           </optgroup>
         ))}
       </select>
+      {error && <span className="model-picker__error" role="status">Model catalog unavailable; configured options are shown.</span>}
     </div>
   );
 };

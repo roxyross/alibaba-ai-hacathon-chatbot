@@ -199,6 +199,15 @@
   background: var(--color-input-bg, #f0f4f3);
 }
 
+.plus-menu__item:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.plus-menu__item {
+  min-height: 44px;
+}
+
 .plus-menu__divider {
   height: 1px;
   background: var(--color-border, #e2e8e6);
@@ -222,6 +231,7 @@
   font-size: 0.78rem;
   background: var(--color-surface, #ffffff);
   color: var(--color-text, #1e292b);
+  min-height: 44px;
 }
 
 .sched-view__input {
@@ -809,6 +819,296 @@
   cursor: wait;
 }
 
+/* Route-level accessibility, responsive sizing and visual states. */
+.sched-view :is(button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--color-accent, #0d9488);
+  outline-offset: 2px;
+}
+
+.sched-view__loading-state {
+  display: flex;
+  min-height: 10rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-muted, #64748b);
+}
+
+.sched-view__input {
+  min-width: 0;
+}
+
+.sched-view__plus-btn,
+.sched-view__mic-btn,
+.sched-view__send-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+
+.sched-view .voice-input-control__btn {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border: 1px solid var(--color-border, #e2e8e6);
+  background: var(--color-input-bg, #f0f4f3);
+  color: var(--color-text, #1e292b);
+}
+
+.sched-view .voice-input-control__btn:hover:not(:disabled) {
+  background: rgba(13, 148, 136, 0.12);
+  border-color: var(--color-accent, #0d9488);
+}
+
+.sched-view__plus-menu {
+  max-width: calc(100vw - 1rem);
+  max-height: min(70vh, 32rem);
+  max-height: min(70dvh, 32rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sched-job-row__name,
+.sched-job-row__desc,
+.sched-job-row__meta,
+.sched-history-item,
+.sched-notice__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sched-job-row__actions .job-btn {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.sched-error-banner__retry-btn,
+.sched-notice__close,
+.sched-modal__close,
+.sched-modal__btn-secondary,
+.sched-modal__footer .job-btn {
+  min-height: 44px;
+}
+
+.sched-modal-overlay {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sched-modal {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  flex-shrink: 0;
+}
+
+.sched-modal__body {
+  min-height: 0;
+}
+
+.sched-modal__error {
+  padding: 1rem;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 0.6rem;
+  background: rgba(239, 68, 68, 0.08);
+  color: #991b1b;
+  line-height: 1.5;
+}
+
+:root[data-theme="dark"] .sched-modal__error,
+.dark .sched-modal__error {
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .sched-notice--success,
+.dark .sched-notice--success {
+  color: #6ee7b7;
+}
+
+:root[data-theme="dark"] .sched-notice--error,
+.dark .sched-notice--error {
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .sched-error-banner__title,
+.dark .sched-error-banner__title {
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .sched-history-error,
+.dark .sched-history-error {
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.25);
+}
+
+/* Keep populated job rows readable when the theme is switched after navigation. */
+:root[data-theme="dark"] .sched-job-row {
+  background: #172121;
+  border-color: #2c3a3a;
+}
+
+:root[data-theme="dark"] .sched-job-row__name {
+  color: #e2e8e7;
+}
+
+:root[data-theme="dark"] .sched-job-row__desc,
+:root[data-theme="dark"] .sched-job-row__meta {
+  color: #b3c1c1;
+}
+
+:root[data-theme="dark"] .sched-job-row .job-btn {
+  background: #212c2c;
+  border-color: #405151;
+  color: #e2e8e7;
+}
+
+:root[data-theme="dark"] .sched-job-row .job-btn--run,
+:root[data-theme="dark"] .sched-job-row .job-btn--active {
+  background: rgba(20, 184, 166, 0.16);
+  border-color: #14b8a6;
+  color: #5eead4;
+}
+
+:root[data-theme="dark"] .sched-job-row .job-btn--pause {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+
+:root[data-theme="dark"] .sched-job-row .job-btn--delete {
+  color: #fda4af;
+}
+
+@media (max-width: 768px) {
+  .sched-view__header {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .sched-view__header-left {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .sched-view__title {
+    font-size: 1.15rem;
+  }
+
+  .sched-view__body {
+    padding: 1rem 0.75rem 2rem;
+    gap: 1rem;
+  }
+
+  .sched-job-row__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+
+  .sched-job-row__actions .job-btn {
+    min-width: 0;
+  }
+
+  .sched-view__input-bar {
+    gap: 0.35rem;
+    padding-left: 0.45rem;
+  }
+
+  .sched-view__plus-menu {
+    position: fixed;
+    top: auto;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    max-width: none;
+    max-height: min(70vh, 32rem);
+    max-height: min(70dvh, 32rem);
+    z-index: 110;
+  }
+}
+
+@media (max-width: 480px) {
+  .sched-view__header {
+    padding: 0.6rem 0.65rem;
+  }
+
+  .sched-view__header-left {
+    min-width: 0;
+  }
+
+  .sched-view__title {
+    font-size: 1rem;
+  }
+
+  .sched-view__status-pill {
+    margin-left: 0.2rem;
+  }
+
+  .sched-view__input-bar {
+    flex-wrap: wrap;
+    align-items: center;
+    border-radius: 1rem;
+  }
+
+  .sched-view__input {
+    flex: 1 1 calc(100% - 9rem);
+    min-height: 44px;
+  }
+
+  .sched-view__plus-wrap {
+    order: 1;
+  }
+
+  .sched-view__input-bar > :is(.sched-view__mic-btn, button.sched-view__send-btn) {
+    order: 2;
+  }
+
+  .sched-job-row__meta {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .sched-modal-overlay {
+    align-items: flex-start;
+    padding: 0.5rem;
+  }
+
+  .sched-modal {
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: 0.85rem;
+  }
+
+  .sched-modal__header,
+  .sched-modal__body,
+  .sched-modal__footer {
+    padding: 0.9rem 1rem;
+  }
+
+  .sched-modal__footer {
+    flex-wrap: wrap;
+  }
+
+  .sched-modal__footer > button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sched-view *,
+  .sched-view *::before,
+  .sched-view *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 [data-theme="dark"] .sched-error-banner {
   background: rgba(239, 68, 68, 0.12);
   border-color: rgba(239, 68, 68, 0.45);
@@ -817,4 +1117,3 @@
 [data-theme="dark"] .sched-error-banner__msg {
   color: #94a3b8;
 }
-

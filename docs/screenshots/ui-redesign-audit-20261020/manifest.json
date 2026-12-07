@@ -1,0 +1,57 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted working-tree changes",
+    "test_command":  "npx playwright test tests/e2e/audit_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/audit-redesign-20261020",
+    "result":  "6 passed",
+    "coverage":  "1920x1080, 1440x900, 1024x768, 768x1024, 390x844, 360x800; light/dark; empty timeline; verified empty-chain state; risk-gate request and blocked response; horizontal overflow",
+    "api_mode":  "Audit, auth, observability and risk endpoints mocked; no backend verification or export/live audit data",
+    "screenshots":  [
+                        {
+                            "file":  "audit-desktop-1440-dark.png",
+                            "sha256":  "5FEDD74FB61AD22F23C882BBD99501EEFA3D956118F845327B0C404B9DF1DCE9"
+                        },
+                        {
+                            "file":  "audit-desktop-1440-light.png",
+                            "sha256":  "1B6346758024D674F4FD15AF5DA2BCFE92223D7306CF008CDF697343818C7EBB"
+                        },
+                        {
+                            "file":  "audit-desktop-1920-dark.png",
+                            "sha256":  "2224652C95710A3F188B39F59AACEB978CDC95824A45662B49A1030EA66D692B"
+                        },
+                        {
+                            "file":  "audit-desktop-1920-light.png",
+                            "sha256":  "748A54D62D09E9DB839C6A8F0BBDA5EA92EE98FD7979764BFDAA92826DFE1D1B"
+                        },
+                        {
+                            "file":  "audit-laptop-1024-dark.png",
+                            "sha256":  "25DA6D762EED38313DE314B74860A8F64C4C74718C2480A6EFFDB8DE9DD910FB"
+                        },
+                        {
+                            "file":  "audit-laptop-1024-light.png",
+                            "sha256":  "F774E562FF650E82634EBDB730AABB77055A809D008C3CCE6EC9D45597B1CD2C"
+                        },
+                        {
+                            "file":  "audit-mobile-360-dark.png",
+                            "sha256":  "86F33A44AEA452C6665CF697C74546655764A5606F6A2B0EC1CB3EB6FA97ECFA"
+                        },
+                        {
+                            "file":  "audit-mobile-360-light.png",
+                            "sha256":  "C108341AA8A108A0B613A0E88803BB1CDDC7BE66AD1E17BF8F535E7F7EB702A5"
+                        },
+                        {
+                            "file":  "audit-mobile-390-dark.png",
+                            "sha256":  "3CE191414CE978DE5295672F122668240BA83593A855DB86058E60FB279C109C"
+                        },
+                        {
+                            "file":  "audit-mobile-390-light.png",
+                            "sha256":  "461DE69F716E07E892468ADF632E932DCEB77E66D30EB9A56613114540DA196C"
+                        },
+                        {
+                            "file":  "audit-tablet-768-dark.png",
+                            "sha256":  "ADC980397295FCFA7D291ACCF29C136F6284E4045089FD54EDE6C5F0080B9195"
+                        },
+                        {
+                            "file":  "audit-tablet-768-light.png",
+                            "sha256":  "A89ADB05AF645C4A81A6E1011CB5ED78F605B7D45331624661009D9C93A18D0F"
+                        }
+                    ]
+}

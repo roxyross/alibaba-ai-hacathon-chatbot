@@ -1,0 +1,183 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current Chat implementation",
+    "route":  "Chat",
+    "command":  "npx playwright test tests/e2e/chat_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/chat-continuation-20261127-r8",
+    "result":  "29 passed",
+    "viewports":  [
+                      "1920x1080",
+                      "1440x900",
+                      "1024x768",
+                      "768x1024",
+                      "390x844",
+                      "360x800"
+                  ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "coverage":  "Responsive empty state and task workspace at required sizes; history search/switch/error; task handoff; long Markdown; attachment and microphone denial; conversation scroll restoration across session switch; model selection persistence and catalog error feedback. APIs, clipboard and speech are mocked/stubbed.",
+    "screenshot_count":  32,
+    "images":  [
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-00d1e-and-theme-fit-at-mobile-390-desktop-standard--chat-mobile-390-dark.png",
+                       "sha256":  "C56801604C274C7BED24910E4C61448DAC1BC9FBA8D65F6C468504C7A5F80BFB",
+                       "bytes":  38864
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-00d1e-and-theme-fit-at-mobile-390-desktop-standard--chat-mobile-390-light.png",
+                       "sha256":  "D2B2CDAA803A3824813072395DE07027B71D90019603E7C5D1C94932C01BBFF4",
+                       "bytes":  84635
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-09e7a-and-theme-fit-at-mobile-360-desktop-standard--chat-mobile-360-dark.png",
+                       "sha256":  "46E0C638616D620358261778403CE8E7E2AC2EDF63FD018BA7DF9B692EA7E062",
+                       "bytes":  39167
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-09e7a-and-theme-fit-at-mobile-360-desktop-standard--chat-mobile-360-light.png",
+                       "sha256":  "EE27F0A034A07331004EA63D65CCF4CB3EC8FD9A44D6D3018DB150F30DF3009E",
+                       "bytes":  79464
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-5913b-nd-theme-fit-at-laptop-1024-desktop-standard--chat-laptop-1024-dark.png",
+                       "sha256":  "A2B82E37ADDB8F373CC458202BADEF05D1544503EA5B7C627049BB6D5B6B6A8C",
+                       "bytes":  82595
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-5913b-nd-theme-fit-at-laptop-1024-desktop-standard--chat-laptop-1024-light.png",
+                       "sha256":  "F29FC33162B354547D834A15C6437133562B8BE0ECCEF393FD7BC4FDFA77CCC6",
+                       "bytes":  150551
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-59f29-d-theme-fit-at-desktop-1920-desktop-standard--chat-desktop-1920-dark.png",
+                       "sha256":  "29C51C24A26B0357B61C12D1687E22FCB9368835EE8434DDF3C4D0512AFE86C4",
+                       "bytes":  99530
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-59f29-d-theme-fit-at-desktop-1920-desktop-standard--chat-desktop-1920-light.png",
+                       "sha256":  "5CF6715947A388ADAE53077A42DEDCAECD3A6BA192A28F66F480C29BFA3F0691",
+                       "bytes":  170597
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-64a54-and-theme-fit-at-tablet-768-desktop-standard--chat-tablet-768-dark.png",
+                       "sha256":  "716B451A7F8689389A5B552AFAAE87A41E10D66AB74ED9D1E8FF6E8C79FC76A5",
+                       "bytes":  45799
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-64a54-and-theme-fit-at-tablet-768-desktop-standard--chat-tablet-768-light.png",
+                       "sha256":  "D76EB6FCBC270F86BEA19EAD31F65F4A40EC041E9C086CBD2BAE1EE47ACC36EB",
+                       "bytes":  114600
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-b8faa-d-theme-fit-at-desktop-1440-desktop-standard--chat-desktop-1440-dark.png",
+                       "sha256":  "7F95623F51451A07631E00D5A2800647CD16ECD4531FC9151C31A1E3C32F7981",
+                       "bytes":  89026
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-empty-s-b8faa-d-theme-fit-at-desktop-1440-desktop-standard--chat-desktop-1440-light.png",
+                       "sha256":  "A66863CC9857522EB590BC05702ADEC47E64283E835616E7F6A0CAFEA3E7CCD9",
+                       "bytes":  158890
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-history-9f89d-e-sessions-request-succeeds-desktop-standard--chat-history-retry-error.png",
+                       "sha256":  "CDB9C70E16B1B716A38CD59ACEF937A82E3D814FAA600372F8FBAE1B8191A712",
+                       "bytes":  171138
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-history-9f89d-e-sessions-request-succeeds-desktop-standard--chat-history-retry-recovered.png",
+                       "sha256":  "BE076525B3D38E19382B0169C5E72BF1015FE5F7D9FACAE4F50602B45705C797",
+                       "bytes":  121116
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-renders-08582-e-level-horizontal-overflow-desktop-standard--chat-long-history-mobile-code.png",
+                       "sha256":  "492592052AECDE8037FDB98D7A4E60E68B5016143068C76A5EDA23EBBEFE9EA3",
+                       "bytes":  40720
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-renders-08582-e-level-horizontal-overflow-desktop-standard--chat-long-history-mobile.png",
+                       "sha256":  "FEC750635C027434AA5EBC7B7DAAA6FEF401E237034A1B326674985A6932291A",
+                       "bytes":  43540
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-surface-4d136-etries-the-last-user-prompt-desktop-standard--chat-retry-failure-visible.png",
+                       "sha256":  "A521744DAF37ED5D66ED8EA5A355A0BC28F8BB6142413A139D1E5DC4BE57FFE6",
+                       "bytes":  102780
+                   },
+                   {
+                       "file":  "chat_redesign-Chat-surface-4d136-etries-the-last-user-prompt-desktop-standard--chat-retry-recovered.png",
+                       "sha256":  "416F3603B00916DD816F156F99BDFF9819EE295A0EC4D190763E4CFC9A1D4348",
+                       "bytes":  104939
+                   },
+                   {
+                       "file":  "chat_redesign-conversation-84a77-switching-back-to-a-session-desktop-standard--chat-scroll-alpha-restored-mobile.png",
+                       "sha256":  "957858A194E585B49EDC09755331E67042A7F8873AB746FAD578E21FD33CFF6A",
+                       "bytes":  68104
+                   },
+                   {
+                       "file":  "chat_redesign-conversation-84a77-switching-back-to-a-session-desktop-standard--chat-scroll-alpha-saved-mobile.png",
+                       "sha256":  "96F0D5EB628811BC1E3697C60F0FBE6859A733261C62A469FA55F8ABB8C3FCF6",
+                       "bytes":  53086
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-50b0e-sation-at-laptop-1024-light-desktop-standard--chat-task-workspace-laptop-1024-light.png",
+                       "sha256":  "DFC180BF6BE458409FE70D4D5DC1F6E028386C84077A28C81DA2CF38A52BFFE9",
+                       "bytes":  112653
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-55310-ation-at-desktop-1440-light-desktop-standard--chat-task-workspace-desktop-1440-light.png",
+                       "sha256":  "3D9F64B66BFB6FBC49B3AA29AB09BF0AFCE10B580D810F8E7392F564C157FF6B",
+                       "bytes":  131345
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-82184-rsation-at-tablet-768-light-desktop-standard--chat-task-workspace-tablet-768-light.png",
+                       "sha256":  "3D733A17053C44BBE92D695995E4C393E11E3FC513560DDCC665F7CC046824A7",
+                       "bytes":  82491
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-852d8-sation-at-desktop-1440-dark-desktop-standard--chat-task-workspace-desktop-1440-dark.png",
+                       "sha256":  "46A9D84485DE3E573998E1CCB2DE689488749A390256FA744FA4F07A0A07F648",
+                       "bytes":  124544
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-9140c-rsation-at-mobile-360-light-desktop-standard--chat-task-workspace-mobile-360-light.png",
+                       "sha256":  "18C0FDBD5FD566F169FD69F9D1F5BDF4CDE3E2562C86600E92D8E2FA0F7E7216",
+                       "bytes":  59044
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-990f0-ation-at-desktop-1920-light-desktop-standard--chat-task-workspace-desktop-1920-light.png",
+                       "sha256":  "502947263B790B02E282D549694FD17855EFE8F3DC8D2B876D76F65AB379C1B1",
+                       "bytes":  140683
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-b5768-ersation-at-tablet-768-dark-desktop-standard--chat-task-workspace-tablet-768-dark.png",
+                       "sha256":  "62E0910CDA0D6481A8000A2D43D2E357472012129A1500E7CE2442341673DB6B",
+                       "bytes":  77725
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-c68cf-ersation-at-mobile-390-dark-desktop-standard--chat-task-workspace-mobile-390-dark.png",
+                       "sha256":  "E3037D28C7F6D26107B1D7DBFBE300598D71334EFD493108CCD5EB2C01BF6CF8",
+                       "bytes":  55692
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-e150c-rsation-at-mobile-390-light-desktop-standard--chat-task-workspace-mobile-390-light.png",
+                       "sha256":  "0D965DACBA18C472F7A3E0CEC10F548FCCF4690B72FB1EBA723786120B77025F",
+                       "bytes":  56586
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-e4a02-rsation-at-laptop-1024-dark-desktop-standard--chat-task-workspace-laptop-1024-dark.png",
+                       "sha256":  "E8D97A6C332E11B03D87CFC0AD503FFDC4DB6DC381BD52CBCE3FDB79CAB33784",
+                       "bytes":  108529
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-e9b2c-sation-at-desktop-1920-dark-desktop-standard--chat-task-workspace-desktop-1920-dark.png",
+                       "sha256":  "C630198557AE3CD93E84AB23F47BC120BF98AF5C9DEEEBD683E5C5F2EDE41FB0",
+                       "bytes":  131123
+                   },
+                   {
+                       "file":  "chat_redesign-Existing-tas-f1133-ersation-at-mobile-360-dark-desktop-standard--chat-task-workspace-mobile-360-dark.png",
+                       "sha256":  "9B3FA85A05DA62D0BDC84E55E4419F34B565135F39E6A9A293B3FCC36C4FD77F",
+                       "bytes":  53805
+                   }
+               ]
+}

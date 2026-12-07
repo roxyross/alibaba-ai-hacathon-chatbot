@@ -1,0 +1,416 @@
+{
+  "commitSha": "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+  "shortSha": "72112ea-wt",
+  "branch": "design/roxy-ui-ux-redesign",
+  "capturedAt": "2026-10-19T17:08:34.308Z",
+  "timezone": "Asia/Karachi",
+  "browser": "Chromium (Playwright E2E Engine)",
+  "testedViewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "name": "desktop-fhd-1920"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "desktop-standard-1440"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "tablet-portrait-768"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "mobile-iphone-390"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "name": "mobile-iphone-375"
+    }
+  ],
+  "isMocked": true,
+  "authMethod": "Test-Isolated Deterministic JWT Mock (Bearer Authorization)",
+  "skippedSurfaces": [],
+  "testCommand": "RUN_SHA=72112ea-wt npx playwright test tests/e2e/capture_redesign_screens.spec.ts --project=desktop-standard",
+  "testStatus": "PASSED",
+  "captures": [
+    {
+      "filename": "01-desktop-1440-chat-light.png",
+      "surface": "Desktop Chat (Light Mode)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-10-19T17:07:57.123Z",
+      "status": "captured"
+    },
+    {
+      "filename": "02-desktop-1440-chat-dark.png",
+      "surface": "Desktop Chat (Dark Mode)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": "html[data-theme=\"dark\"]",
+      "capturedAt": "2026-10-19T17:07:57.732Z",
+      "status": "captured"
+    },
+    {
+      "filename": "03-desktop-1440-sidebar-expanded-long-history.png",
+      "surface": "Expanded Sidebar (Top of Long History)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__scroll-area",
+      "capturedAt": "2026-10-19T17:07:59.534Z",
+      "status": "captured"
+    },
+    {
+      "filename": "04-desktop-1440-sidebar-scrolled-middle.png",
+      "surface": "Sidebar Scrolled (Middle Position)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__scroll-area",
+      "capturedAt": "2026-10-19T17:08:00.061Z",
+      "status": "captured"
+    },
+    {
+      "filename": "05-desktop-1440-sidebar-scrolled-bottom.png",
+      "surface": "Sidebar Scrolled (Bottom, Legacy Archives)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__scroll-area",
+      "capturedAt": "2026-10-19T17:08:00.480Z",
+      "status": "captured"
+    },
+    {
+      "filename": "06-desktop-1440-sidebar-tool-groups-collapsed.png",
+      "surface": "Sidebar Tool Groups Collapsed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__section-toggle",
+      "capturedAt": "2026-10-19T17:08:01.177Z",
+      "status": "captured"
+    },
+    {
+      "filename": "07-desktop-1440-sidebar-projects-filtered.png",
+      "surface": "Sidebar Project Filter Active (AI Engineering)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__project-active-filter",
+      "capturedAt": "2026-10-19T17:08:01.922Z",
+      "status": "captured"
+    },
+    {
+      "filename": "08-desktop-1440-search-tooltip.png",
+      "surface": "Search Conversations Input & Shortcut Hint",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__search-box",
+      "capturedAt": "2026-10-19T17:08:03.629Z",
+      "status": "captured"
+    },
+    {
+      "filename": "09-desktop-1440-sidebar-toggle-tooltip.png",
+      "surface": "Sidebar Toggle Collapse Tooltip",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__collapse-btn",
+      "capturedAt": "2026-10-19T17:08:04.083Z",
+      "status": "captured"
+    },
+    {
+      "filename": "10-desktop-1440-collapsed-rail.png",
+      "surface": "Collapsed Sidebar Icon Rail",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar--collapsed",
+      "capturedAt": "2026-10-19T17:08:04.631Z",
+      "status": "captured"
+    },
+    {
+      "filename": "11-desktop-1440-new-task-modal.png",
+      "surface": "New Task Configuration Modal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".new-task-modal__window",
+      "capturedAt": "2026-10-19T17:08:06.921Z",
+      "status": "captured"
+    },
+    {
+      "filename": "12-desktop-1440-settings-modal.png",
+      "surface": "Settings & System Preferences Modal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".settings-card",
+      "capturedAt": "2026-10-19T17:08:08.257Z",
+      "status": "captured"
+    },
+    {
+      "filename": "13-desktop-1440-code-studio.png",
+      "surface": "Code Studio (IDE)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".code-studio-root",
+      "capturedAt": "2026-10-19T17:08:10.408Z",
+      "status": "captured"
+    },
+    {
+      "filename": "14-desktop-1440-cowork.png",
+      "surface": "Cowork Pair Agent Workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".cowork-workspace",
+      "capturedAt": "2026-10-19T17:08:12.112Z",
+      "status": "captured"
+    },
+    {
+      "filename": "15-desktop-1440-browser-studio.png",
+      "surface": "Autonomous Browser Studio",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".browser-studio",
+      "capturedAt": "2026-10-19T17:08:13.224Z",
+      "status": "captured"
+    },
+    {
+      "filename": "16-desktop-1440-device-hub.png",
+      "surface": "Universal App Control & Device Hub",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".device-hub",
+      "capturedAt": "2026-10-19T17:08:14.171Z",
+      "status": "captured"
+    },
+    {
+      "filename": "17-desktop-1440-deep-research.png",
+      "surface": "Deep Research Hub",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".research-hub",
+      "capturedAt": "2026-10-19T17:08:14.953Z",
+      "status": "captured"
+    },
+    {
+      "filename": "18-desktop-1440-knowledge-vault.png",
+      "surface": "Knowledge Vault & Document Base",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".knowledge-vault",
+      "capturedAt": "2026-10-19T17:08:15.739Z",
+      "status": "captured"
+    },
+    {
+      "filename": "19-desktop-1440-finance-dashboard.png",
+      "surface": "Finance & Banking Dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".fin-view",
+      "capturedAt": "2026-10-19T17:08:16.578Z",
+      "status": "captured"
+    },
+    {
+      "filename": "20-desktop-1440-billing-plans.png",
+      "surface": "Billing & Plans Dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".billing-view",
+      "capturedAt": "2026-10-19T17:08:17.234Z",
+      "status": "captured"
+    },
+    {
+      "filename": "21-desktop-1440-image-studio.png",
+      "surface": "Image Studio Creative Workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".image-studio",
+      "capturedAt": "2026-10-19T17:08:18.137Z",
+      "status": "captured"
+    },
+    {
+      "filename": "22-desktop-1440-conversation-menu.png",
+      "surface": "Conversation Context Three-Dot Menu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".session-sidebar__dropdown",
+      "capturedAt": "2026-10-19T17:08:19.007Z",
+      "status": "captured"
+    },
+    {
+      "filename": "23-desktop-1440-chat-empty-state.png",
+      "surface": "Chat Empty State with Suggestion Cards",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".chat-window__hero",
+      "capturedAt": "2026-10-19T17:08:21.351Z",
+      "status": "captured"
+    },
+    {
+      "filename": "24-desktop-1440-chat-streaming-state.png",
+      "surface": "Chat Streaming & Agent Timeline Activity State",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".chat-window__messages",
+      "capturedAt": "2026-10-19T17:08:22.079Z",
+      "status": "captured"
+    },
+    {
+      "filename": "25-desktop-1440-chat-error-state.png",
+      "surface": "Chat Generation Error Card with Retry Turn",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "assertedLocator": ".chat-window__error-card",
+      "capturedAt": "2026-10-19T17:08:24.587Z",
+      "status": "captured"
+    },
+    {
+      "filename": "26-desktop-1920-chat-expanded.png",
+      "surface": "Desktop Full HD 1920x1080 Chat Workspace",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-10-19T17:08:26.323Z",
+      "status": "captured"
+    },
+    {
+      "filename": "27-desktop-1920-sidebar-full-hierarchy.png",
+      "surface": "Desktop Full HD 1920x1080 Full Sidebar Hierarchy",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "assertedLocator": ".session-sidebar",
+      "capturedAt": "2026-10-19T17:08:26.431Z",
+      "status": "captured"
+    },
+    {
+      "filename": "28-tablet-768-chat-portrait.png",
+      "surface": "Tablet Portrait Chat (768x1024)",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-10-19T17:08:28.479Z",
+      "status": "captured"
+    },
+    {
+      "filename": "29-tablet-768-drawer-open.png",
+      "surface": "Tablet Navigation Drawer Open (768x1024)",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "assertedLocator": ".app--sidebar-open .session-sidebar",
+      "capturedAt": "2026-10-19T17:08:29.161Z",
+      "status": "captured"
+    },
+    {
+      "filename": "30-mobile-375-chat.png",
+      "surface": "Mobile Chat View (375x812)",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-10-19T17:08:31.314Z",
+      "status": "captured"
+    },
+    {
+      "filename": "31-mobile-375-drawer-open.png",
+      "surface": "Mobile Navigation Drawer Open (375x812)",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "assertedLocator": ".app--sidebar-open .session-sidebar",
+      "capturedAt": "2026-10-19T17:08:31.898Z",
+      "status": "captured"
+    },
+    {
+      "filename": "32-mobile-375-drawer-scrolled.png",
+      "surface": "Mobile Navigation Drawer Scrolled (375x812)",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "assertedLocator": ".session-sidebar__scroll-area",
+      "capturedAt": "2026-10-19T17:08:32.352Z",
+      "status": "captured"
+    },
+    {
+      "filename": "33-mobile-390-chat.png",
+      "surface": "Mobile Chat View (390x844)",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "assertedLocator": ".chat-window",
+      "capturedAt": "2026-10-19T17:08:33.652Z",
+      "status": "captured"
+    },
+    {
+      "filename": "34-mobile-390-drawer-open.png",
+      "surface": "Mobile Navigation Drawer Open (390x844)",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "assertedLocator": ".app--sidebar-open .session-sidebar",
+      "capturedAt": "2026-10-19T17:08:34.273Z",
+      "status": "captured"
+    }
+  ]
+}

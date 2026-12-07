@@ -1,0 +1,30 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "capture_date":  "2026-11-26",
+    "browser":  "Playwright desktop-standard",
+    "screenshots":  [
+                        {
+                            "file":  "chat-retry-failure-visible.png",
+                            "sha256":  "C3E6E878EF419C3A2B2A2CA15E23BA4AA325DA9933CECEC4FECCA8DC0324D49B",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "stream error with retry action",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model/provider call"
+                        },
+                        {
+                            "file":  "chat-retry-recovered.png",
+                            "sha256":  "50D42851B27B55FF7CC38900958D56132C16B5EE29C5CFAF87379FD2AB521EAE",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "mock stream recovered after retry",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model/provider call"
+                        }
+                    ],
+    "notes":  "Two fresh screenshots visually inspected. First request returns mocked HTTP 503; retry returns a mocked SSE response."
+}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Calculator as CalculatorIcon } from 'lucide-react';
 import { VoiceInputControl } from '../common/VoiceInputControl';
 import './Calculator.css';
 
@@ -415,9 +416,9 @@ export const Calculator: React.FC<CalculatorProps> = ({
           </button>
           <div className="calculator-header__info">
             <h2 className="calculator-title">
-              <span>🧮</span> ROXY Calculator
+              <span aria-hidden="true"><CalculatorIcon size={19} strokeWidth={1.9} /></span> ROXY Calculator
             </h2>
-            <span className="calculator-badge">Backend Python Skill Active</span>
+            <span className="calculator-badge">Local &amp; Python modes</span>
           </div>
         </div>
 
@@ -457,7 +458,9 @@ export const Calculator: React.FC<CalculatorProps> = ({
                 ref={inputRef}
                 type="text"
                 value={expression}
-                placeholder="0 (or click mic to speak calculation)"
+                aria-label="Math expression"
+                inputMode="decimal"
+                placeholder="Enter expression"
                 onChange={(e) => setExpression(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
@@ -586,11 +589,21 @@ export const Calculator: React.FC<CalculatorProps> = ({
                 <div
                   key={item.id}
                   className="calculator-history-item"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Load calculation ${item.expression} = ${item.result}`}
                   onClick={() => {
                     setExpression(item.expression);
                     setResult(item.result);
                   }}
                   title="Click to load into calculator"
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setExpression(item.expression);
+                      setResult(item.result);
+                    }
+                  }}
                 >
                   <div className="calculator-history-expr">{item.expression}</div>
                   <div className="calculator-history-res">

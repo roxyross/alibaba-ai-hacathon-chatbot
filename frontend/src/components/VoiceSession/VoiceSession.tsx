@@ -1081,6 +1081,19 @@ export const VoiceSession: React.FC<{ accessToken?: string | null; onBack?: () =
       {/* VIEW 2: VOICE NOTES & TRANSCRIPTS LIBRARY */}
       {activeTab === 'library' && (
         <div className="vs__library" aria-label="Voice Notes Library">
+          {error && (
+            <div className="vs__error" role="alert">
+              <span>{error}</span>
+              <button
+                className="vs__error-dismiss"
+                type="button"
+                onClick={() => setError(null)}
+                aria-label="Dismiss error"
+              >
+                ×
+              </button>
+            </div>
+          )}
           {fetchError && (
             <div className="vs__error-banner" role="alert">
               <span>⚠️ {fetchError}</span>

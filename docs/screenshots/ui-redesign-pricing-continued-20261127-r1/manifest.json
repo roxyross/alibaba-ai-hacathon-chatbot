@@ -1,0 +1,106 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/pricing_ui_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/pricing-ui-continued-20261127-r4",
+    "result":  "7 passed",
+    "checks":  "Pricing and providers selector fit and remain reachable; currency, provider selection, and truthful Team/free-error states checked",
+    "api_fixtures":  "Billing API responses mocked; no checkout/provider/charge",
+    "images":  [
+                   {
+                       "file":  "pricing-desktop-1440-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E07A29F0CE888357B7A9C0001232376A792474EBD2D492F2C1265A606D63460A"
+                   },
+                   {
+                       "file":  "pricing-desktop-1440-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "41AC98EAA6536C2873592B89DFE00F46082D27BAF062DD7EDF1BBB5F48FE13BA"
+                   },
+                   {
+                       "file":  "pricing-desktop-1920-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F9CEABC6B3061FF892B7BB89F41D773CC8674278A700A45FB3AF172A660C85B2"
+                   },
+                   {
+                       "file":  "pricing-desktop-1920-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "ADD647543A4FE0BBC745853B1B48FB98B12C5A4103BD432849B44C5905439FB5"
+                   },
+                   {
+                       "file":  "pricing-laptop-1024-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "79488FE28AC6D6C3B14E565AD7E8AF81AD69885966879086F97A8AF4D84DC7FB"
+                   },
+                   {
+                       "file":  "pricing-laptop-1024-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "277E94A11F19FF8531C65DBAAA35A6505A4D24DE95FDC96565A2464CD434072A"
+                   },
+                   {
+                       "file":  "pricing-mobile-360-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "05D4F4E6AE0A53DC04683367F12F1D4A2B9A7A8AC9BC88F4EB0BA5FC39966D8C"
+                   },
+                   {
+                       "file":  "pricing-mobile-360-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F9EF43E50B9C3C8135507EBEE478B398BCDA64E8171A2807F39A211C40A4BE56"
+                   },
+                   {
+                       "file":  "pricing-mobile-390-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "A3C3B83BAB4D855114EB6BFE00F5B8E0D7CC88FBC2D5B3C2F7AB85E5D52FB622"
+                   },
+                   {
+                       "file":  "pricing-mobile-390-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "7C57D9466EBEFC693C558AF7461E56C47F606D98EA507186590B745A5162C9A1"
+                   },
+                   {
+                       "file":  "pricing-tablet-768-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "575167822F020622BE6461FBE78295CC2CD0C82B4A447C43D200DEC25E35AC89"
+                   },
+                   {
+                       "file":  "pricing-tablet-768-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Pricing",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "05FB3BCFACBB3180F03401B46CE148D9614693FBB7554731E31247DDD1CEF8F4"
+                   }
+               ]
+}

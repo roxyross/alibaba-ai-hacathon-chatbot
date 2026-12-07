@@ -1,0 +1,57 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted working-tree changes",
+    "test_command":  "npx playwright test tests/e2e/memory_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/memory-redesign-final-20261020",
+    "result":  "6 passed",
+    "coverage":  "1920x1080, 1440x900, 1024x768, 768x1024, 390x844, 360x800; light/dark; empty vault; create memory with tags and importance; curator/privacy tabs; dialog focus/Escape/restore; keyboard tab navigation",
+    "api_mode":  "Memory/auth/assistant APIs mocked; no live data or backend verification",
+    "screenshots":  [
+                        {
+                            "file":  "memory-desktop-1440-dark.png",
+                            "sha256":  "789E74D0C5E5FAC593504C728C3A713AFBEA3AE395F5856117660DC08D385912"
+                        },
+                        {
+                            "file":  "memory-desktop-1440-light.png",
+                            "sha256":  "0652A3D63746CF27E92954F4BC67CEB2041276CBA66383A6DFCD3B1558D6A7A1"
+                        },
+                        {
+                            "file":  "memory-desktop-1920-dark.png",
+                            "sha256":  "AF2C1F7D8F5F021F826D8E2C79F975C3E7E6415E42FEF6B7762EFF375A0921DA"
+                        },
+                        {
+                            "file":  "memory-desktop-1920-light.png",
+                            "sha256":  "6B5E379773906F8233099D0964046113F0568381F9B289B09FB4A945A1E75D83"
+                        },
+                        {
+                            "file":  "memory-laptop-1024-dark.png",
+                            "sha256":  "9BDE051D2587747099775D57A2562818D32394348D3A0A71F5E9648AE6B3EF42"
+                        },
+                        {
+                            "file":  "memory-laptop-1024-light.png",
+                            "sha256":  "7C053BEE26AB4BFE71C257335CE0A1632677611042DB0CBDC80EAF5F0EEB05A8"
+                        },
+                        {
+                            "file":  "memory-mobile-360-dark.png",
+                            "sha256":  "A1B9CC5A765FADACF734CF7AE26A071C886964D95550D0D800AB50A245DD161F"
+                        },
+                        {
+                            "file":  "memory-mobile-360-light.png",
+                            "sha256":  "C3F75A6E6BC6D110DA994C3F1C014C2E5B17EFC7A6CF9172ABE6A2ED69309FC4"
+                        },
+                        {
+                            "file":  "memory-mobile-390-dark.png",
+                            "sha256":  "91B2242D57577B066C036E537F60BA8EB509B266D61154B6B3E56FC071D0BFB5"
+                        },
+                        {
+                            "file":  "memory-mobile-390-light.png",
+                            "sha256":  "77B5100CD45DC2D7B004135FEFE2BF28201F474FC03B3CFB8CD095B7EAF7BD91"
+                        },
+                        {
+                            "file":  "memory-tablet-768-dark.png",
+                            "sha256":  "7D17B797FD3F89851A1A745E2DE58F9BABF13D7D3350A765F29F182C7F7F9038"
+                        },
+                        {
+                            "file":  "memory-tablet-768-light.png",
+                            "sha256":  "247FAFF8606E3AF7BB5B5147674ABB51B3A13AEB79FA9D14E10FF6D1E32E90A6"
+                        }
+                    ]
+}

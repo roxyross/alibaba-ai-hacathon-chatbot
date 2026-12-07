@@ -38,7 +38,7 @@ export default function WorkspaceHubPage() {
   const [newProjectName, setNewProjectName] = useState("");
   const [newProjectDesc, setNewProjectDesc] = useState("");
   const [projects, setProjects] = useState<ProjectItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [notification, setNotification] = useState<string | null>(null);
 
@@ -71,8 +71,9 @@ export default function WorkspaceHubPage() {
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.projects)) {
+          type RawProject = { id: string; name: string; description?: string; status?: ProjectItem["status"]; last_updated?: string; tasks_count?: number; completed_count?: number };
           setProjects(
-            data.projects.map((p: any) => ({
+            (data.projects as RawProject[]).map((p) => ({
               id: p.id,
               name: p.name,
               description: p.description || "",
@@ -94,7 +95,10 @@ export default function WorkspaceHubPage() {
   }, [filter]);
 
   useEffect(() => {
-    fetchProjects();
+    const t = window.setTimeout(() => {
+      void fetchProjects();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [fetchProjects]);
 
   const handleOpenProject = async (p: ProjectItem) => {
@@ -309,7 +313,7 @@ export default function WorkspaceHubPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -362,7 +366,7 @@ export default function WorkspaceHubPage() {
       )}
 
       {/* Filter Tabs */}
-      <div className="flex gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
         {["All", "Active", "In Progress", "Completed", "Archived"].map((tab) => (
           <button
             key={tab}

@@ -1,0 +1,89 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Voice Session / Voice Notes",
+    "fullSuite":  "9 passed",
+    "focusedAfterScreenshot":  "1 passed",
+    "command":  "npx playwright test tests/e2e/voice_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1",
+    "environment":  "Playwright Chromium; API fixtures; speech synthesis stubbed for fallback assertion; microphone permission denied, no physical audio",
+    "inspected":  [
+                      "mobile-390 permission denied light/dark",
+                      "mobile-390 expanded Voice Note and delete failure rollback"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "voice-desktop-1440-permission-denied-dark.png",
+                            "sha256":  "B5F7AF4C9EFB26CCED05A9BE4728B7BA746142416E792DEBCE08F6E725E6E7B6",
+                            "bytes":  94298
+                        },
+                        {
+                            "file":  "voice-desktop-1440-permission-denied-light.png",
+                            "sha256":  "FEEF4665EBB1529084ABE803B5A0E164877470FD49B6D9AACB4A2911CAA27611",
+                            "bytes":  99254
+                        },
+                        {
+                            "file":  "voice-desktop-1920-permission-denied-dark.png",
+                            "sha256":  "6D843381D49761CA521FF04DA1C2BDF22525DFD3E203D88FA3ECF27845986BF7",
+                            "bytes":  100042
+                        },
+                        {
+                            "file":  "voice-desktop-1920-permission-denied-light.png",
+                            "sha256":  "CC6108C028CBBAD5898739AD81E9CD1D8853F46E0AFC7C8A63FD3414B3EAC25F",
+                            "bytes":  104298
+                        },
+                        {
+                            "file":  "voice-laptop-1024-permission-denied-dark.png",
+                            "sha256":  "34F18AECDAD341226F8C3CF07DAA44058421475124CA33962653ADA00AC3C67D",
+                            "bytes":  87710
+                        },
+                        {
+                            "file":  "voice-laptop-1024-permission-denied-light.png",
+                            "sha256":  "DC0FADC66D8E8B63A9006B4E19800DF7B94BA0E123E2E5EE4E8CA4BBA4787E57",
+                            "bytes":  91118
+                        },
+                        {
+                            "file":  "voice-mobile-360-permission-denied-dark.png",
+                            "sha256":  "91920D37EF79A47EB39DC850711E58763B0A15C8B7B5DD608180264A33C1615E",
+                            "bytes":  45476
+                        },
+                        {
+                            "file":  "voice-mobile-360-permission-denied-light.png",
+                            "sha256":  "E573E5A0C9A6842485BD3A90E2F8F47677C1354EE7B54EB7183A5ECEA5E0FD7D",
+                            "bytes":  46637
+                        },
+                        {
+                            "file":  "voice-mobile-390-permission-denied-dark.png",
+                            "sha256":  "E981D658FB7FD2542B60A7CB576332DB74B5BE2358B601280A418AEE7E8A02F5",
+                            "bytes":  46199
+                        },
+                        {
+                            "file":  "voice-mobile-390-permission-denied-light.png",
+                            "sha256":  "313D55BC33BDF52D8221A39978C9AFD306D0E3905201349214DA7F22898B02C4",
+                            "bytes":  47762
+                        },
+                        {
+                            "file":  "voice-note-browser-speech-fallback-mobile.png",
+                            "sha256":  "09C3FD05D35F6770E10E87F4E162213B06DA08AF52E31CE32011D4A13D64787E",
+                            "bytes":  54547
+                        },
+                        {
+                            "file":  "voice-note-delete-failure-rollback-mobile.png",
+                            "sha256":  "9FE612FEBB87C26A4367BD065E0736FB674B4518F511A196FA3BB25CB5BAD40F",
+                            "bytes":  55425
+                        },
+                        {
+                            "file":  "voice-note-expanded-mobile.png",
+                            "sha256":  "20F01D8AC3817D961FFC3FDCF88CCA512DE432EF8E29ACB774C6257E908CA66C",
+                            "bytes":  52873
+                        },
+                        {
+                            "file":  "voice-tablet-768-permission-denied-dark.png",
+                            "sha256":  "834A78E143DC33106BA70ED872F638760B63AA86BB694712D480AEB02B452B59",
+                            "bytes":  52992
+                        },
+                        {
+                            "file":  "voice-tablet-768-permission-denied-light.png",
+                            "sha256":  "3222ADE9507031CA0B6D832A0231EEA684403089595B7BA8932937A943AE4B1B",
+                            "bytes":  59339
+                        }
+                    ]
+}

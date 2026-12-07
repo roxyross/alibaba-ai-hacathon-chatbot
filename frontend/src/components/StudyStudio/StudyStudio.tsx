@@ -540,9 +540,32 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
       )}
 
       {/* Tabs */}
-      <nav className="study-studio__tabs">
+      <nav
+        className="study-studio__tabs"
+        role="tablist"
+        aria-label="Study workspace tabs"
+        onKeyDown={(event) => {
+          const tabIds = ['study-tab-decks', 'study-tab-generator', 'study-tab-quiz'];
+          const currentIndex = tabIds.indexOf(document.activeElement?.id ?? '');
+          let nextIndex = currentIndex;
+          if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabIds.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabIds.length) % tabIds.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabIds.length - 1;
+          else return;
+          event.preventDefault();
+          const nextTab = document.getElementById(tabIds[nextIndex]);
+          nextTab?.focus();
+          nextTab?.click();
+        }}
+      >
         <button
           type="button"
+          id="study-tab-decks"
+          role="tab"
+          aria-selected={activeTab === 'decks'}
+          tabIndex={activeTab === 'decks' ? 0 : -1}
+          aria-controls="study-panel-decks"
           className={`study-studio__tab ${activeTab === 'decks' ? 'active' : ''}`}
           onClick={() => setActiveTab('decks')}
         >
@@ -550,6 +573,11 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
         </button>
         <button
           type="button"
+          id="study-tab-generator"
+          role="tab"
+          aria-selected={activeTab === 'generator'}
+          tabIndex={activeTab === 'generator' ? 0 : -1}
+          aria-controls="study-panel-generator"
           className={`study-studio__tab ${activeTab === 'generator' ? 'active' : ''}`}
           onClick={() => setActiveTab('generator')}
         >
@@ -557,6 +585,11 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
         </button>
         <button
           type="button"
+          id="study-tab-quiz"
+          role="tab"
+          aria-selected={activeTab === 'quiz'}
+          tabIndex={activeTab === 'quiz' ? 0 : -1}
+          aria-controls="study-panel-quiz"
           className={`study-studio__tab ${activeTab === 'quiz' ? 'active' : ''}`}
           onClick={() => setActiveTab('quiz')}
         >
@@ -566,13 +599,14 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
 
       {/* Tab 1: Flashcard Decks */}
       {activeTab === 'decks' && (
-        <section className="study-studio__content">
+        <section className="study-studio__content" id="study-panel-decks" role="tabpanel" aria-labelledby="study-tab-decks" tabIndex={0}>
           <div className="study-studio__toolbar">
             <div className="study-studio__search-box">
               <Search size={16} color="#9ca3af" />
               <input
                 type="text"
                 placeholder="Search decks, tags, or concepts..."
+                aria-label="Search study decks"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -728,7 +762,7 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
 
       {/* Tab 2: AI Study Generator */}
       {activeTab === 'generator' && (
-        <section className="study-studio__content">
+        <section className="study-studio__content" id="study-panel-generator" role="tabpanel" aria-labelledby="study-tab-generator" tabIndex={0}>
           <div className="study-studio__panel">
             <h3 style={{ margin: '0 0 1rem 0', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Sparkles size={20} color="#60a5fa" /> AI Flashcard Synthesis
@@ -856,7 +890,7 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
 
       {/* Tab 3: Practice Quizzes */}
       {activeTab === 'quiz' && (
-        <section className="study-studio__content">
+        <section className="study-studio__content" id="study-panel-quiz" role="tabpanel" aria-labelledby="study-tab-quiz" tabIndex={0}>
           <div className="study-studio__panel">
             <h3 style={{ margin: '0 0 1rem 0', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <HelpCircle size={20} color="#60a5fa" /> AI Practice Quiz Generator

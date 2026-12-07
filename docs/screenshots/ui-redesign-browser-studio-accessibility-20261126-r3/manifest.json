@@ -1,0 +1,115 @@
+﻿{
+    "testedHead":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "capturedOn":  "2026-11-26",
+    "route":  "Browser Studio SPA view",
+    "run":  "npx playwright test tests/e2e/browser_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/browser-studio-accessibility-20261126-r2",
+    "result":  "7 passed",
+    "accessibility":  "Saved task dialog keyboard open, Escape dismissal, focus restoration; measured code payload contrast \u003e=4.5:1 in light and dark",
+    "apiMode":  "Mocked fixtures; no live browser runtime or external site",
+    "screenshots":  [
+                        {
+                            "file":  "browser-studio-desktop-1440-dark.png",
+                            "sha256":  "5D5D47B524D8788E3F940DC879E0D7B8EF3C74F936EF611C118CE85A5724989C",
+                            "viewport":  "1440x900",
+                            "theme":  "dark",
+                            "state":  "inspector error after mocked 503",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-149d4--and-layout-at-desktop-1440-desktop-standard\\browser-studio-desktop-1440-dark.png"
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1440-light.png",
+                            "sha256":  "6F01A4291F17B35DAA938966F6AA0B4CAA2FB8FA96459A0649F998256CA54812",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "state":  "empty inspector",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-149d4--and-layout-at-desktop-1440-desktop-standard\\browser-studio-desktop-1440-light.png"
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1920-dark.png",
+                            "sha256":  "0B51D39A242BF5F2373D393C614D9FA5484CFFA37D4710A853B48A83D887DE95",
+                            "viewport":  "1920x1080",
+                            "theme":  "dark",
+                            "state":  "inspector error after mocked 503",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-62a15--and-layout-at-desktop-1920-desktop-standard\\browser-studio-desktop-1920-dark.png"
+                        },
+                        {
+                            "file":  "browser-studio-desktop-1920-light.png",
+                            "sha256":  "573DAEDF08B898A4B06431B3A73368B5AECCEBE21C26DB627E7B0BD1FB845B28",
+                            "viewport":  "1920x1080",
+                            "theme":  "light",
+                            "state":  "empty inspector",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-62a15--and-layout-at-desktop-1920-desktop-standard\\browser-studio-desktop-1920-light.png"
+                        },
+                        {
+                            "file":  "browser-studio-laptop-1024-dark.png",
+                            "sha256":  "E1DA9590C4D9526BCD4B0D4A5EF25C2351DA74102B60988D550037A44A88C335",
+                            "viewport":  "1024x768",
+                            "theme":  "dark",
+                            "state":  "inspector error after mocked 503",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-bc658-s-and-layout-at-laptop-1024-desktop-standard\\browser-studio-laptop-1024-dark.png"
+                        },
+                        {
+                            "file":  "browser-studio-laptop-1024-light.png",
+                            "sha256":  "5B562D3D1E6029914C9767A4C7DB7A6CC15E96F33AD4C90314EB47CDE6251B76",
+                            "viewport":  "1024x768",
+                            "theme":  "light",
+                            "state":  "empty inspector",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-bc658-s-and-layout-at-laptop-1024-desktop-standard\\browser-studio-laptop-1024-light.png"
+                        },
+                        {
+                            "file":  "browser-studio-mobile-360-dark.png",
+                            "sha256":  "232071440D90968166CBA651439B25DFE479E977BB1F05515DCC30A58554988C",
+                            "viewport":  "360x800",
+                            "theme":  "dark",
+                            "state":  "inspector error after mocked 503",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-9bcda-ls-and-layout-at-mobile-360-desktop-standard\\browser-studio-mobile-360-dark.png"
+                        },
+                        {
+                            "file":  "browser-studio-mobile-360-light.png",
+                            "sha256":  "C5D9358FC601DC7AE8B30EA154FE3B7C32D4F60AD5322C94A27FD0184A4D1F17",
+                            "viewport":  "360x800",
+                            "theme":  "light",
+                            "state":  "empty inspector",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-9bcda-ls-and-layout-at-mobile-360-desktop-standard\\browser-studio-mobile-360-light.png"
+                        },
+                        {
+                            "file":  "browser-studio-mobile-390-dark.png",
+                            "sha256":  "2B81FCADBDB18285FA0ABB1746EBC4E526A7C4FB9A7AB9EE84B66490B3B35373",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "state":  "inspector error after mocked 503",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-7dce8-ls-and-layout-at-mobile-390-desktop-standard\\browser-studio-mobile-390-dark.png"
+                        },
+                        {
+                            "file":  "browser-studio-mobile-390-light.png",
+                            "sha256":  "1C145980167FAACBA9E3CB8152FF07B0C3B80D4D889D8005413B148E89B810FC",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "state":  "empty inspector",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-7dce8-ls-and-layout-at-mobile-390-desktop-standard\\browser-studio-mobile-390-light.png"
+                        },
+                        {
+                            "file":  "browser-studio-tablet-768-dark.png",
+                            "sha256":  "E6F15E40EC8C5200C7AF30120EECA7F8F86C7F06246DF622C927BCC9026E5869",
+                            "viewport":  "768x1024",
+                            "theme":  "dark",
+                            "state":  "inspector error after mocked 503",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-e6745-ls-and-layout-at-tablet-768-desktop-standard\\browser-studio-tablet-768-dark.png"
+                        },
+                        {
+                            "file":  "browser-studio-tablet-768-light.png",
+                            "sha256":  "B70F12DDF4A2FB38136B2F347B5B477F937C64CFE33462DF664647C64AB93019",
+                            "viewport":  "768x1024",
+                            "theme":  "light",
+                            "state":  "empty inspector",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-Br-e6745-ls-and-layout-at-tablet-768-desktop-standard\\browser-studio-tablet-768-light.png"
+                        },
+                        {
+                            "file":  "browser-task-details-dialog-1440.png",
+                            "sha256":  "68E027F496DA5B92DBFBD4F514EABD214B48B6935D6D6887C667718A313D64EC",
+                            "viewport":  "1440x900",
+                            "theme":  "light (dialog)",
+                            "state":  "saved-task details dialog, fixture data",
+                            "testSource":  "D:\\USER\\Documents\\alibaba-ai-hacathon-chatbot\\roxy-personal-ai\\frontend\\test-results\\browser-studio-accessibility-20261126-r2\\browser_studio_redesign-sa-27ef7-and-restore-focus-on-Escape-desktop-standard\\browser-task-details-dialog-1440.png"
+                        }
+                    ]
+}

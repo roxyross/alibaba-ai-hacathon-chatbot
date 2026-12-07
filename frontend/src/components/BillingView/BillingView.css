@@ -280,7 +280,9 @@
   background: var(--color-surface, #ffffff);
   border: 1px solid var(--color-border, #e2e8e6);
   border-radius: 0.75rem;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .billing-table__header {
@@ -335,6 +337,14 @@
   background: #059669;
 }
 
+[data-theme="dark"] .inv-status {
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .status-dot {
+  background: #34d399;
+}
+
 .inv-download-btn {
   background: none;
   border: 1px solid var(--color-border, #e2e8e6);
@@ -361,6 +371,8 @@
   justify-content: center;
   z-index: 100;
   padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .billing-modal {
@@ -369,6 +381,9 @@
   border-radius: 1rem;
   padding: 1.75rem;
   max-width: 440px;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
   width: 100%;
 }
 
@@ -444,6 +459,15 @@
   max-width: 400px;
 }
 
+.billing-view button {
+  min-height: 44px;
+}
+
+.billing-view button:focus-visible {
+  outline: 3px solid var(--color-accent, #0d9488);
+  outline-offset: 2px;
+}
+
 /* ============================================================
    Billing View Mobile & Tablet Responsiveness
    ============================================================ */
@@ -482,15 +506,25 @@
     gap: 0.75rem;
   }
 
-  .billing-invoices-table-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    max-width: 100%;
+  .billing-table__header,
+  .billing-table__row {
+    min-width: 760px;
   }
 
   .billing-modal {
     padding: 1.25rem;
     max-width: 95vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billing-view *,
+  .billing-view *::before,
+  .billing-view *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

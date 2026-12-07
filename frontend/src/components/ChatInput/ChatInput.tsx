@@ -99,6 +99,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 }) => {
   const [value, setValue] = useState('');
   const [dictationState, setDictationState] = useState<DictationState>('idle');
+  const [voiceError, setVoiceError] = useState<string | null>(null);
   const [liveTranscript, setLiveTranscript] = useState<string>('');
   const [audioLevels, setAudioLevels] = useState<number[]>([12, 18, 14, 24, 16, 28, 20, 32, 18, 22, 16, 26, 14, 20, 15, 24]);
   const [showToolsMenu, setShowToolsMenu] = useState(false);
@@ -124,7 +125,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const mimeTypeRef = useRef<string>('');
   const animFrameRef = useRef<number | null>(null);
 
-  // Close flyout menu on click outside
+  // Close flyout menu on click outside or Escape
   useEffect(() => {
     if (!showToolsMenu) return;
     const handleClickOutside = (e: MouseEvent) => {
@@ -138,8 +139,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         setShowToolsMenu(false);
       }
     };
+    const handleKeyDownMenu = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setShowToolsMenu(false);
+        actionBtnRef.current?.focus();
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDownMenu);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDownMenu);
+    };
   }, [showToolsMenu]);
 
   // Listen for prompt edit requests from ChatMessage action menu
@@ -272,6 +284,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const startDictation = async () => {
     if (disabled || isStreaming || disabledNoModel) return;
 
+    setVoiceError(null);
     baseValueRef.current = value;
     dictationTranscriptRef.current = '';
     setLiveTranscript('');
@@ -336,8 +349,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         };
         animFrameRef.current = requestAnimationFrame(updateWaveform);
       }
-    } catch {
-      // Microphone access error
+    } catch (error) {
+      const denied = error instanceof DOMException && error.name === 'NotAllowedError';
+      setVoiceError(denied
+        ? 'Microphone access was denied. Allow microphone access or type your message instead.'
+        : 'The microphone could not be started. Check your device settings or type your message instead.');
       setDictationState('idle');
       return;
     }
@@ -659,13 +675,39 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             <div className="chat-input__flyout-text">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <span className="chat-input__flyout-title" style={{ fontWeight: 600 }}>Add files</span>
-                <span className="chat-input__flyout-badge">Upload</span>
+                <span className="chat-input__flyout-badge">Attach</span>
               </div>
-              <span className="chat-input__flyout-subtitle">Upload files, PDFs, PPTs, videos, images, code from device</span>
+              <span className="chat-input__flyout-subtitle">Text and code contents are added to the prompt; other file types are referenced by name only.</span>
             </div>
           </button>
 
-          {/* 2. Add folder (upload entire folder) */}
+          {/* 2. Upload to Document Vault (when provided) */}
+          {_onAttachmentClick && (
+            <button
+              type="button"
+              className="chat-input__flyout-item"
+              role="menuitem"
+              onClick={() => {
+                setShowToolsMenu(false);
+                _onAttachmentClick();
+              }}
+            >
+              <div className="chat-input__flyout-icon chat-input__flyout-icon--blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <line x1="9" y1="15" x2="15" y2="15" />
+                </svg>
+              </div>
+              <div className="chat-input__flyout-text">
+                <span className="chat-input__flyout-title">Upload &amp; index documents</span>
+                <span className="chat-input__flyout-subtitle">Open Documents Vault for PDF, DOCX &amp; binary file uploads</span>
+              </div>
+            </button>
+          )}
+
+          {/* 3. Add folder (upload entire folder) */}
           <button
             type="button"
             className="chat-input__flyout-item"
@@ -682,7 +724,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             </div>
             <div className="chat-input__flyout-text">
               <span className="chat-input__flyout-title">Add folder</span>
-              <span className="chat-input__flyout-subtitle">Upload complete directory from device</span>
+              <span className="chat-input__flyout-subtitle">Select a directory. Text and code contents are added to the prompt; other files are referenced by name only.</span>
             </div>
           </button>
 
@@ -956,6 +998,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       )}
 
       {/* Attached Files Chips Bar */}
+      {voiceError && <p className="chat-input__voice-error" role="alert">{voiceError}</p>}
       {attachedFiles.length > 0 && (
         <div className="chat-input__attached-bar">
           {attachedFiles.map((file, idx) => (
@@ -1069,7 +1112,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               type="button"
               className="chat-input__action-btn"
               onClick={() => fileInputRef.current?.click()}
-              title="Add files from device (PDFs, PPTs, images, videos, code)"
+              title="Attach files from device. Text and code contents are added to the prompt; other file types are referenced by name only."
               aria-label="Add files from device"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

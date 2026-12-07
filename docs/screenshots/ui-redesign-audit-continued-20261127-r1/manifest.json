@@ -1,0 +1,99 @@
+﻿{
+    "testedRevision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "branch":  "design/roxy-ui-ux-redesign",
+    "suite":  "Audit Studio Playwright (API-fixture-backed)",
+    "command":  "npx playwright test tests/e2e/audit_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/audit-continuation-20261127-r3",
+    "result":  "8 passed",
+    "screenshots":  [
+                        {
+                            "file":  "audit-ledger-integrity-compromised.png",
+                            "testOutput":  "audit_redesign-Audit-ledge-1f255-ain-response-as-compromised-desktop-standard\\audit-ledger-integrity-compromised.png",
+                            "sha256":  "DEF93148830C567B3D1E608AD71F70611D6F6DD027DF8D99CD39E94DCE8A52F2",
+                            "bytes":  95150
+                        },
+                        {
+                            "file":  "audit-mobile-360-dark.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-348a5-onsive-layout-at-mobile-360-desktop-standard\\audit-mobile-360-dark.png",
+                            "sha256":  "89AE3A1694DFE26A72EF0953879FA8466BEBACFCD4AC4F05062650DD65C6638C",
+                            "bytes":  40019
+                        },
+                        {
+                            "file":  "audit-mobile-360-light.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-348a5-onsive-layout-at-mobile-360-desktop-standard\\audit-mobile-360-light.png",
+                            "sha256":  "233A2A97138FF63C43752EB5AAC74BCC05DA084BF1CC0B0961A263D4A0347668",
+                            "bytes":  50472
+                        },
+                        {
+                            "file":  "audit-desktop-1920-dark.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-6352e-sive-layout-at-desktop-1920-desktop-standard\\audit-desktop-1920-dark.png",
+                            "sha256":  "ECE2469D25537F8C3EF03F4234AF98657C7FBBBCC9AC716C94DB3C34DB218F18",
+                            "bytes":  138862
+                        },
+                        {
+                            "file":  "audit-desktop-1920-light.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-6352e-sive-layout-at-desktop-1920-desktop-standard\\audit-desktop-1920-light.png",
+                            "sha256":  "B4547C4F64C1967DC8FC45B2BB3A3B9162FED45B928C4D368DD30FCEB15DCAF4",
+                            "bytes":  127695
+                        },
+                        {
+                            "file":  "audit-desktop-1440-dark.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-7214f-sive-layout-at-desktop-1440-desktop-standard\\audit-desktop-1440-dark.png",
+                            "sha256":  "BEDF13CC61196C9FB7FA4346EFF05561AB4300BA456FFF409BC4B35794D91C8D",
+                            "bytes":  126589
+                        },
+                        {
+                            "file":  "audit-desktop-1440-light.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-7214f-sive-layout-at-desktop-1440-desktop-standard\\audit-desktop-1440-light.png",
+                            "sha256":  "CD3706F6EFDC713D7448F1828BBCC231D41A6CC4B6765C17ABC701C6D39DE7B0",
+                            "bytes":  116683
+                        },
+                        {
+                            "file":  "audit-tablet-768-dark.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-96c42-onsive-layout-at-tablet-768-desktop-standard\\audit-tablet-768-dark.png",
+                            "sha256":  "DB136998DC7ED5ADA60A40A341F44DE7773626D1174597776176A6E0D617C3FB",
+                            "bytes":  64346
+                        },
+                        {
+                            "file":  "audit-tablet-768-light.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-96c42-onsive-layout-at-tablet-768-desktop-standard\\audit-tablet-768-light.png",
+                            "sha256":  "E4E00B65F596AA50464BB47A102DFE5915F9766A83CF998DBA4EBC94410D94BC",
+                            "bytes":  66348
+                        },
+                        {
+                            "file":  "audit-mobile-390-dark.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-ce2bb-onsive-layout-at-mobile-390-desktop-standard\\audit-mobile-390-dark.png",
+                            "sha256":  "325C0292F48B12761E40988A74F7D7A33747B383EE3156A86563C74A1D03F75E",
+                            "bytes":  42889
+                        },
+                        {
+                            "file":  "audit-mobile-390-light.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-ce2bb-onsive-layout-at-mobile-390-desktop-standard\\audit-mobile-390-light.png",
+                            "sha256":  "4766A4053E4845E32AA41D16C48137D2C0BBE3B6A98A6A894ED86BE93A8AEC1D",
+                            "bytes":  51782
+                        },
+                        {
+                            "file":  "audit-laptop-1024-dark.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-cfe60-nsive-layout-at-laptop-1024-desktop-standard\\audit-laptop-1024-dark.png",
+                            "sha256":  "1960F7F92B9B7723129FAD79E0EE4C3A45114CA9A2EEF88470AB965FC6818AE6",
+                            "bytes":  94878
+                        },
+                        {
+                            "file":  "audit-laptop-1024-light.png",
+                            "testOutput":  "audit_redesign-Audit-Studi-cfe60-nsive-layout-at-laptop-1024-desktop-standard\\audit-laptop-1024-light.png",
+                            "sha256":  "4ACAEE4220D602B2E99B4427E07CB6492DE728ACD554711CC1778CC5889FAAE2",
+                            "bytes":  95013
+                        },
+                        {
+                            "file":  "audit-event-expanded.png",
+                            "testOutput":  "audit_redesign-Audit-timel-93499-s-and-expands-event-details-desktop-standard\\audit-event-expanded.png",
+                            "sha256":  "C8A60DE1A33A38138DED895D625F29A62AD7D9D86BB38B1A5E9EE6D007C0627C",
+                            "bytes":  96621
+                        },
+                        {
+                            "file":  "audit-events-load-error.png",
+                            "testOutput":  "audit_redesign-Audit-timel-93499-s-and-expands-event-details-desktop-standard\\audit-events-load-error.png",
+                            "sha256":  "CCAEEA6B8F75D9E1337FAD8D5ACF94A241DECAB67FA1D3430C0606DAE43DE100",
+                            "bytes":  114452
+                        }
+                    ]
+}

@@ -1,0 +1,132 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Billing",
+    "command":  "npx playwright test tests/e2e/billing_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/billing-continuation-20261127-r2",
+    "result":  "12 passed",
+    "environment":  "Playwright Chromium; subscription/payment-method/invoice responses are fixtures; no charge or provider call",
+    "inspected":  [
+                      "mobile-390 populated invoice view light theme"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "billing-desktop-1440-empty-dark.png",
+                            "sha256":  "F394BE4C5C8BBA6D6F5D49FD74A15E9CBB60903DF74115D7808E44761E9ABAD1",
+                            "bytes":  95913
+                        },
+                        {
+                            "file":  "billing-desktop-1440-empty-light.png",
+                            "sha256":  "33C8A5B2C07EEEC2FDCDF749F5701308CC702B0EF2B2398E92D51A02EF448115",
+                            "bytes":  99656
+                        },
+                        {
+                            "file":  "billing-desktop-1440-populated-dark.png",
+                            "sha256":  "250398DC7432B2248DBECE7114BE28FB2BDB87E03484820D568D3B3AED4AB8AF",
+                            "bytes":  96452
+                        },
+                        {
+                            "file":  "billing-desktop-1440-populated-light.png",
+                            "sha256":  "315933B34A403E1995B603E805DACC8ABD5734C08C78AD789E3563C8B1CDFF1B",
+                            "bytes":  100312
+                        },
+                        {
+                            "file":  "billing-desktop-1920-empty-dark.png",
+                            "sha256":  "9912269C609FBCFA8C627C16D01A2AA44E39F6D60BFB7910063903C518D2192E",
+                            "bytes":  103102
+                        },
+                        {
+                            "file":  "billing-desktop-1920-empty-light.png",
+                            "sha256":  "D776BA7CF5967D4480DC6E1EFF3B6B09BEBE481190E855A269E9E6FB21EE24C2",
+                            "bytes":  107040
+                        },
+                        {
+                            "file":  "billing-desktop-1920-populated-dark.png",
+                            "sha256":  "388A203B45FBCE97AF09647879216470467E15D3F0CF9551F4FE8E75EAFAC959",
+                            "bytes":  103374
+                        },
+                        {
+                            "file":  "billing-desktop-1920-populated-light.png",
+                            "sha256":  "78602231B5035028268CE30B5B6372CC585B9BA96C99521E1D2487888EAC582D",
+                            "bytes":  107564
+                        },
+                        {
+                            "file":  "billing-laptop-1024-empty-dark.png",
+                            "sha256":  "AA9065295508128EE1F9EBD1157A3DE0B6A9BD1E655803D5A6FB37D9D7CED063",
+                            "bytes":  87167
+                        },
+                        {
+                            "file":  "billing-laptop-1024-empty-light.png",
+                            "sha256":  "DFF22B9E3F7FF655BB41BB4ED7ED6EE4B2424363760FE05CA9340A16F2C97399",
+                            "bytes":  88668
+                        },
+                        {
+                            "file":  "billing-laptop-1024-populated-dark.png",
+                            "sha256":  "E8E844D6AB16974F3BEA8ABEDC2F859BB014DBEBAFF326E7FDB8805A96A0A622",
+                            "bytes":  87985
+                        },
+                        {
+                            "file":  "billing-laptop-1024-populated-light.png",
+                            "sha256":  "7B5D742D0367D0261D286B231E29A653036F7F1C7E7186E1DA6683A5CF815ADD",
+                            "bytes":  89752
+                        },
+                        {
+                            "file":  "billing-mobile-360-empty-dark.png",
+                            "sha256":  "BA49516D82D2AA4497379D52359234ED0BECE56C19209D811016EFA112147C15",
+                            "bytes":  37699
+                        },
+                        {
+                            "file":  "billing-mobile-360-empty-light.png",
+                            "sha256":  "0F880987896548704ED68F91FC16615A7DA792B3C73797A4532E4EF57F1D2E26",
+                            "bytes":  38747
+                        },
+                        {
+                            "file":  "billing-mobile-360-populated-dark.png",
+                            "sha256":  "0992EBFE082F97652200C72CBCC6244E4B6DF5DC930C0A490555FA0F5FAB145F",
+                            "bytes":  39311
+                        },
+                        {
+                            "file":  "billing-mobile-360-populated-light.png",
+                            "sha256":  "BAE4DFE620725666D29B5703B99BADBE25009F37B8C38F14FAA5FAF5C69F86BF",
+                            "bytes":  40342
+                        },
+                        {
+                            "file":  "billing-mobile-390-empty-dark.png",
+                            "sha256":  "232447A5BAB07774E6E153E826777DBC95D48F67B0CE1E4A926C07946BB16FF1",
+                            "bytes":  38853
+                        },
+                        {
+                            "file":  "billing-mobile-390-empty-light.png",
+                            "sha256":  "8C4DB1C7A4E071A251DA37669B79CAADEA0393FFB398D9453EFBC70C0BE08AE1",
+                            "bytes":  39935
+                        },
+                        {
+                            "file":  "billing-mobile-390-populated-dark.png",
+                            "sha256":  "392342A928397781980376CA81C1F79AAFD2AF1D3255D1B1157DA002BC052126",
+                            "bytes":  40623
+                        },
+                        {
+                            "file":  "billing-mobile-390-populated-light.png",
+                            "sha256":  "9D9DE0F5788425E0EFCF220EB749082B08E8CF7B7377018D6AF01E7662F938E3",
+                            "bytes":  41835
+                        },
+                        {
+                            "file":  "billing-tablet-768-empty-dark.png",
+                            "sha256":  "184399803AB5CA01F7D1D324F032A80ADD8DAA8520183C3BB9726E022C83DD73",
+                            "bytes":  50245
+                        },
+                        {
+                            "file":  "billing-tablet-768-empty-light.png",
+                            "sha256":  "811EBDB7F1D9B6A194C01CC878D728DB1117EDDA4BE18333EFE3A5C161621AD1",
+                            "bytes":  51596
+                        },
+                        {
+                            "file":  "billing-tablet-768-populated-dark.png",
+                            "sha256":  "7D4DB694A9E27B4F7551ECDFD8CB159860F4F2F8812D355167A6185A1386DFA1",
+                            "bytes":  50537
+                        },
+                        {
+                            "file":  "billing-tablet-768-populated-light.png",
+                            "sha256":  "DA59C7F09D3B8F0A7BBBAA7B61DE347CFA84E0211E0F5DEF3DC3442166D9F6CC",
+                            "bytes":  52103
+                        }
+                    ]
+}

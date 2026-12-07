@@ -66,15 +66,19 @@ export const RoxyCommandBar: React.FC<RoxyCommandBarProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // Focus input automatically upon opening
+  // Focus input automatically upon opening and restore focus on close
   useEffect(() => {
-    if (isOpen) {
-      setQuery('');
-      setSelectedIndex(0);
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 50);
-    }
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setQuery('');
+    setSelectedIndex(0);
+    const timer = window.setTimeout(() => {
+      inputRef.current?.focus();
+    }, 30);
+    return () => {
+      window.clearTimeout(timer);
+      previouslyFocused?.focus();
+    };
   }, [isOpen]);
 
   // Master command registry
@@ -347,6 +351,7 @@ export const RoxyCommandBar: React.FC<RoxyCommandBarProps> = ({
       }}
       role="dialog"
       aria-modal="true"
+      aria-label="ROXY Command Palette"
       dir={dir}
     >
       <div className="roxy-command-palette">
@@ -535,13 +540,16 @@ export const RoxyCommandBar: React.FC<RoxyCommandBarProps> = ({
         )}
 
         {/* Command Search Results List */}
-        <div className="roxy-command-palette__list" ref={listRef}>
+        <div className="roxy-command-palette__list" ref={listRef} role="listbox" aria-label="Available commands">
           {filteredCommands.length > 0 ? (
             filteredCommands.map((cmd, idx) => {
               const isSelected = idx === selectedIndex;
               return (
-                <div
+                <button
                   key={cmd.id}
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
                   data-cmd-index={idx}
                   className={`roxy-command-item ${
                     isSelected ? 'roxy-command-item--selected' : ''
@@ -569,7 +577,7 @@ export const RoxyCommandBar: React.FC<RoxyCommandBarProps> = ({
                     )}
                     <ArrowRight size={14} className="roxy-command-item__arrow" />
                   </div>
-                </div>
+                </button>
               );
             })
           ) : (

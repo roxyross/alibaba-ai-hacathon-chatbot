@@ -32,14 +32,14 @@ interface DeepResearchResponse {
   topic?: string;
   summary: string;
   sub_queries: string[];
-  findings: any[];
+  findings: Array<string | { claim?: string; theme?: string }>;
   sources: SourceItem[];
   citations: string[];
   confidence: string;
   depth: string;
 }
 
-function formatFindingText(f: any): string {
+function formatFindingText(f: string | { claim?: string; theme?: string } | null | undefined): string {
   if (!f) return '';
   if (typeof f === 'string') return f;
   if (typeof f === 'object') {
@@ -81,7 +81,7 @@ export default function ResearchPage() {
   const [query, setQuery] = useState("");
   const [depth, setDepth] = useState<"quick" | "deep" | "academic">("deep");
   const [autoSave, setAutoSave] = useState(true);
-  const [customTags, setCustomTags] = useState("");
+  const [customTags] = useState("");
   const [isResearching, setIsResearching] = useState(false);
   const [researchStage, setResearchStage] = useState("");
   const [activeReport, setActiveReport] = useState<ResearchReportItem | DeepResearchResponse | null>(null);
@@ -106,10 +106,14 @@ export default function ResearchPage() {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const tok = localStorage.getItem("roxy_access_token") || localStorage.getItem("access_token");
+    const t = window.setTimeout(() => {
+      const tok =
+        localStorage.getItem("roxy.access_token") ||
+        localStorage.getItem("roxy_access_token") ||
+        localStorage.getItem("access_token");
       setAccessToken(tok);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   const loadReports = useCallback(async () => {
@@ -134,9 +138,11 @@ export default function ResearchPage() {
   }, [accessToken]);
 
   useEffect(() => {
-    if (accessToken && activeTab === "saved_reports") {
+    if (!accessToken || activeTab !== "saved_reports") return;
+    const t = window.setTimeout(() => {
       void loadReports();
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [accessToken, activeTab, loadReports]);
 
   // Launch Deep Research
@@ -304,7 +310,7 @@ export default function ResearchPage() {
       </header>
 
       {/* Main Body */}
-      <main className="flex-1 overflow-y-auto p-6 space-y-4">
+      <div className="flex-1 overflow-y-auto p-6 space-y-4">
         {/* Notice Toast */}
         {notice && (
           <div className="p-3 bg-teal-50 border border-teal-200 text-teal-800 rounded-xl text-xs flex items-center justify-between">
@@ -423,7 +429,7 @@ export default function ResearchPage() {
                     <span className="text-xs text-slate-500 font-semibold">Depth:</span>
                     <select
                       value={depth}
-                      onChange={(e) => setDepth(e.target.value as any)}
+                      onChange={(e) => setDepth(e.target.value as "quick" | "deep" | "academic")}
                       className="text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:border-[#0d9488]"
                     >
                       <option value="quick">Quick Brief</option>
@@ -686,7 +692,7 @@ export default function ResearchPage() {
             )}
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

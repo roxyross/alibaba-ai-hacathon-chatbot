@@ -1,6 +1,6 @@
 /* ChatWindow — Modern ChatGPT/Claude Style Chat Interface with Developer Task Workspace */
 
-import React, { useCallback, useRef, useState, useEffect } from 'react';
+import React, { useCallback, useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { Code2, Zap } from 'lucide-react';
 import { ChatMessage } from '../ChatMessage';
 import { ChatInput } from '../ChatInput';
@@ -21,6 +21,7 @@ interface ChatWindowProps extends ChatState {
   mode?: 'chat' | 'task';
   accessToken?: string | null;
   activeSessionId?: string | null;
+  loadedHistorySessionId?: string | null;
   taskTitle?: string;
   onNavigateView?: (view: 'finance' | 'jobs' | 'email' | 'calculator' | 'calendar') => void;
   onStop?: () => void;
@@ -45,6 +46,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   mode = 'chat',
   accessToken,
   activeSessionId,
+  loadedHistorySessionId,
   taskTitle,
   onNavigateView,
   onStop,
@@ -54,26 +56,46 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 }) => {
   const bottomRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const restoredSessionRef = useRef<string | null>(null);
+  const lastActiveSessionRef = useRef<string | null>(activeSessionId ?? null);
+  const shouldAutoScrollRef = useRef(true);
 
-  // Developer Workspace open state in task mode
+  // Developer Workspace open state (task mode or triggered from a code block)
   const [isWorkspaceOpen, setIsWorkspaceOpen] = useState(false);
+  const [pendingWorkspaceAction, setPendingWorkspaceAction] = useState<{
+    id: number;
+    type: 'editor' | 'terminal' | 'diff';
+    detail: { code?: string; language?: string; filename?: string };
+  } | null>(null);
   // Draft prompt pre-filled when user edits an earlier message
   const [composerDraft, setComposerDraft] = useState<string>('');
 
   // Auto-open workspace when code actions or events are dispatched from Chat code blocks
   useEffect(() => {
-    const handleAutoOpenWorkspace = () => {
+    const handleOpenEditor = (event: Event) => {
+      const customEvent = event as CustomEvent<{ code?: string; language?: string; filename?: string }>;
       setIsWorkspaceOpen(true);
+      setPendingWorkspaceAction({ id: Date.now(), type: 'editor', detail: customEvent.detail ?? {} });
+    };
+    const handleRunTerminal = (event: Event) => {
+      const customEvent = event as CustomEvent<{ code?: string; language?: string }>;
+      setIsWorkspaceOpen(true);
+      setPendingWorkspaceAction({ id: Date.now(), type: 'terminal', detail: customEvent.detail ?? {} });
+    };
+    const handleOpenDiff = (event: Event) => {
+      const customEvent = event as CustomEvent<{ filename?: string }>;
+      setIsWorkspaceOpen(true);
+      setPendingWorkspaceAction({ id: Date.now(), type: 'diff', detail: customEvent.detail ?? {} });
     };
 
-    window.addEventListener('roxy-open-editor' as any, handleAutoOpenWorkspace);
-    window.addEventListener('roxy-run-terminal' as any, handleAutoOpenWorkspace);
-    window.addEventListener('roxy-open-diff' as any, handleAutoOpenWorkspace);
+    window.addEventListener('roxy-open-editor', handleOpenEditor);
+    window.addEventListener('roxy-run-terminal', handleRunTerminal);
+    window.addEventListener('roxy-open-diff', handleOpenDiff);
 
     return () => {
-      window.removeEventListener('roxy-open-editor' as any, handleAutoOpenWorkspace);
-      window.removeEventListener('roxy-run-terminal' as any, handleAutoOpenWorkspace);
-      window.removeEventListener('roxy-open-diff' as any, handleAutoOpenWorkspace);
+      window.removeEventListener('roxy-open-editor', handleOpenEditor);
+      window.removeEventListener('roxy-run-terminal', handleRunTerminal);
+      window.removeEventListener('roxy-open-diff', handleOpenDiff);
     };
   }, []);
 
@@ -81,6 +103,54 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const scrollToBottom = useCallback(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, []);
+
+  const handleMessagesScroll = useCallback(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const distanceFromBottom = container.scrollHeight - container.clientHeight - container.scrollTop;
+    shouldAutoScrollRef.current = distanceFromBottom < 96;
+    if (activeSessionId) {
+      try {
+        sessionStorage.setItem(`roxy_chat_scroll_${activeSessionId}`, String(container.scrollTop));
+      } catch {
+        // Scroll restoration is a convenience; private browsing storage limits should not block chat.
+      }
+    }
+  }, [activeSessionId]);
+
+  useLayoutEffect(() => {
+    if (lastActiveSessionRef.current !== (activeSessionId ?? null)) {
+      lastActiveSessionRef.current = activeSessionId ?? null;
+      restoredSessionRef.current = null;
+    }
+    if (!activeSessionId) {
+      restoredSessionRef.current = null;
+      shouldAutoScrollRef.current = true;
+      return;
+    }
+    if (loadedHistorySessionId !== activeSessionId || restoredSessionRef.current === activeSessionId) return;
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    let savedPosition: number | null = null;
+    try {
+      const saved = sessionStorage.getItem(`roxy_chat_scroll_${activeSessionId}`);
+      if (saved !== null && Number.isFinite(Number(saved))) savedPosition = Number(saved);
+    } catch {
+      // Continue with the normal latest-message view when session storage is unavailable.
+    }
+    if (savedPosition === null) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'instant' });
+      shouldAutoScrollRef.current = true;
+    } else {
+      container.scrollTo({
+        top: Math.max(0, Math.min(savedPosition, container.scrollHeight - container.clientHeight)),
+        behavior: 'instant',
+      });
+      const distanceFromBottom = container.scrollHeight - container.clientHeight - container.scrollTop;
+      shouldAutoScrollRef.current = distanceFromBottom < 96;
+    }
+    restoredSessionRef.current = activeSessionId;
+  }, [activeSessionId, loadedHistorySessionId, messages.length]);
 
   // Reply now: reliably locate the active streaming response, scroll into view, and focus
   const handleReplyNow = useCallback(() => {
@@ -107,10 +177,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   }, []);
 
   useEffect(() => {
-    if (isStreaming || messages.length > 0) {
+    if (activeSessionId && loadedHistorySessionId !== activeSessionId) return;
+    if (activeSessionId && restoredSessionRef.current !== activeSessionId) return;
+    if ((isStreaming || messages.length > 0) && shouldAutoScrollRef.current) {
       scrollToBottom();
     }
-  }, [messages, isStreaming, scrollToBottom]);
+  }, [messages, isStreaming, scrollToBottom, activeSessionId, loadedHistorySessionId]);
 
   const modelPickerSlot = onModelChange ? (
     <ModelPicker value={modelSelection ?? null} onChange={onModelChange} />
@@ -292,7 +364,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         </div>
       ) : (
         /* ─── Active Conversation View with Optional Side-by-Side Workspace ─── */
-        <div className={`chat-window__container ${isWorkspaceOpen && mode === 'task' ? 'chat-window__container--split' : ''}`}>
+        <div className={`chat-window__container ${isWorkspaceOpen ? 'chat-window__container--split' : ''}`}>
           <div className="chat-window__chat-pane">
             <section
               ref={scrollContainerRef}
@@ -300,6 +372,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               aria-label="Messages"
               aria-live="polite"
               aria-atomic="false"
+              onScroll={handleMessagesScroll}
             >
               {/* In-chat Context Pill & Action Bar */}
               <div className="chat-window__context-bar">
@@ -328,7 +401,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 )}
 
                 <div className="chat-window__context-actions">
-                  {mode === 'task' && (
+                  {(mode === 'task' || isWorkspaceOpen) && (
                     <button
                       type="button"
                       className={`chat-window__workspace-toggle ${isWorkspaceOpen ? 'chat-window__workspace-toggle--active' : ''}`}
@@ -499,7 +572,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           </div>
 
           {/* Docked / Split Developer Workspace Pane */}
-          {isWorkspaceOpen && mode === 'task' && (
+          {isWorkspaceOpen && (
             <div className="chat-window__workspace-pane">
               <TaskWorkspacePanel
                 isOpen={isWorkspaceOpen}
@@ -508,6 +581,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 activeSessionId={activeSessionId}
                 taskTitle={taskTitle}
                 onSendToChat={onSend}
+                pendingAction={pendingWorkspaceAction}
+                onConsumePendingAction={() => setPendingWorkspaceAction(null)}
               />
             </div>
           )}

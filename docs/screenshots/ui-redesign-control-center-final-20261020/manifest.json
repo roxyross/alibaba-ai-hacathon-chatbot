@@ -1,0 +1,57 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted working-tree changes",
+    "test_command":  "npx playwright test tests/e2e/control_center_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/control-center-redesign-final-20261020",
+    "result":  "7 passed",
+    "coverage":  "1920x1080, 1440x900, 1024x768, 768x1024, 390x844, 360x800 in light/dark; mocked healthy/degraded subsystem data; keyboard tile activation; diagnostic dialog details/Escape/focus restore; mocked 503 health failure truthfully shown; dark tile background settled to theme surface token; page overflow",
+    "api_mode":  "Diagnostics/auth/proposals APIs mocked; no live health telemetry or account changes",
+    "screenshots":  [
+                        {
+                            "file":  "control-desktop-1440-dark.png",
+                            "sha256":  "0BC93E71705589D421A9C7221B056279D78099AF7B62B06B7106F6994246AC98"
+                        },
+                        {
+                            "file":  "control-desktop-1440-light.png",
+                            "sha256":  "6B281B5199734B4908233CD3DAEA302BB4AF1148D76FB905755F7783D1F55B45"
+                        },
+                        {
+                            "file":  "control-desktop-1920-dark.png",
+                            "sha256":  "88DAABC57CCAF7BE5819580FDD70EFE60AB87A38DB3F79CED8392930083C808D"
+                        },
+                        {
+                            "file":  "control-desktop-1920-light.png",
+                            "sha256":  "769E046EEC8E6131A7071B5827EFB54C495159436447A33B74D4F22CE4D59988"
+                        },
+                        {
+                            "file":  "control-laptop-1024-dark.png",
+                            "sha256":  "6F1E11402BA01186DC4D441ED8B5A15DA695DF9E48B7D2AE1B60BA206540607F"
+                        },
+                        {
+                            "file":  "control-laptop-1024-light.png",
+                            "sha256":  "FAFE380386F6B29A62FF03F5AFD5EAA4EE522D055A256DE824741922CBB84B69"
+                        },
+                        {
+                            "file":  "control-mobile-360-dark.png",
+                            "sha256":  "AC00DCD941E50EE24630E2181922514688BF4B07C6DACE7D63B7A3DBE5BCE62E"
+                        },
+                        {
+                            "file":  "control-mobile-360-light.png",
+                            "sha256":  "1EBFF61DEEEA76055778A14E3A6764D46FC423594DCB715AA515245D96E8BDB4"
+                        },
+                        {
+                            "file":  "control-mobile-390-dark.png",
+                            "sha256":  "8FD4E43D274E317471F4422F58D75A8BA9D08DD3B3D42D0C05989F77F57A3856"
+                        },
+                        {
+                            "file":  "control-mobile-390-light.png",
+                            "sha256":  "F39960B9BCE0956D21FE53984CA97D0E4E4FB6D7BBDD952738922856EA493A9F"
+                        },
+                        {
+                            "file":  "control-tablet-768-dark.png",
+                            "sha256":  "713C382F1C422283116B5AFF25FDC24DE87EF75521364E4F2CA3B2D5F39B195C"
+                        },
+                        {
+                            "file":  "control-tablet-768-light.png",
+                            "sha256":  "64FA1D54C70A4B4B2F51E663C4A0668CC3DF4B155A735EDF3834339DBF6A10EB"
+                        }
+                    ]
+}

@@ -62,55 +62,15 @@ export interface TaskWorkspacePanelProps {
   activeSessionId?: string | null;
   taskTitle?: string;
   onSendToChat?: (text: string) => void;
+  pendingAction?: {
+    id: number;
+    type: 'editor' | 'terminal' | 'diff';
+    detail: { code?: string; language?: string; filename?: string };
+  } | null;
+  onConsumePendingAction?: () => void;
 }
 
-const DEFAULT_WORKSPACE_FILES: WorkspaceFile[] = [
-  {
-    id: 'file-1',
-    name: 'App.tsx',
-    path: 'src/App.tsx',
-    language: 'typescript',
-    content: `import React, { useState } from 'react';\nimport './App.css';\n\nexport function App() {\n  const [count, setCount] = useState(0);\n\n  return (\n    <div className="container">\n      <h1>ROXY Task Workspace</h1>\n      <p>Developer Project Active.</p>\n      <button onClick={() => setCount((c) => c + 1)}>\n        Clicks: {count}\n      </button>\n    </div>\n  );\n}`,
-    originalContent: `import React, { useState } from 'react';\nimport './App.css';\n\nexport function App() {\n  const [count, setCount] = useState(0);\n\n  return (\n    <div className="container">\n      <h1>ROXY Task Workspace</h1>\n      <p>Developer Project Active.</p>\n      <button onClick={() => setCount((c) => c + 1)}>\n        Clicks: {count}\n      </button>\n    </div>\n  );\n}`,
-    isModified: false,
-  },
-  {
-    id: 'file-2',
-    name: 'auth.ts',
-    path: 'src/api/auth.ts',
-    language: 'typescript',
-    content: `// Authentication service & token validation\nexport interface AuthSession {\n  token: string;\n  userId: string;\n  expiresAt: number;\n}\n\nexport async function validateSession(token: string): Promise<boolean> {\n  if (!token) return false;\n  const parts = token.split('.');\n  return parts.length === 3;\n}\n\nexport function getAuthHeaders(session?: AuthSession | null): Record<string, string> {\n  return session ? { Authorization: \`Bearer \${session.token}\` } : {};\n}`,
-    originalContent: `// Authentication service & token validation\nexport interface AuthSession {\n  token: string;\n  userId: string;\n  expiresAt: number;\n}\n\nexport async function validateSession(token: string): Promise<boolean> {\n  if (!token) return false;\n  const parts = token.split('.');\n  return parts.length === 3;\n}\n\nexport function getAuthHeaders(session?: AuthSession | null): Record<string, string> {\n  return session ? { Authorization: \`Bearer \${session.token}\` } : {};\n}`,
-    isModified: false,
-  },
-  {
-    id: 'file-3',
-    name: 'routes.py',
-    path: 'backend/routes.py',
-    language: 'python',
-    content: `from fastapi import APIRouter, HTTPException, Depends\nfrom typing import Dict, Any\n\nrouter = APIRouter(prefix="/v1", tags=["api"])\n\n@router.get("/health")\ndef health_check() -> Dict[str, str]:\n    """Health check endpoint."""\n    return {"status": "ok", "service": "roxy-agent"}\n\n@router.post("/process")\ndef process_task(data: Dict[str, Any]) -> Dict[str, Any]:\n    """Process verified developer task."""\n    if not data.get("task_id"):\n        raise HTTPException(status_code=400, detail="task_id required")\n    return {"result": "success", "processed": True}`,
-    originalContent: `from fastapi import APIRouter, HTTPException, Depends\nfrom typing import Dict, Any\n\nrouter = APIRouter(prefix="/v1", tags=["api"])\n\n@router.get("/health")\ndef health_check() -> Dict[str, str]:\n    """Health check endpoint."""\n    return {"status": "ok", "service": "roxy-agent"}\n\n@router.post("/process")\ndef process_task(data: Dict[str, Any]) -> Dict[str, Any]:\n    """Process verified developer task."""\n    if not data.get("task_id"):\n        raise HTTPException(status_code=400, detail="task_id required")\n    return {"result": "success", "processed": True}`,
-    isModified: false,
-  },
-  {
-    id: 'file-4',
-    name: 'package.json',
-    path: 'package.json',
-    language: 'json',
-    content: `{\n  "name": "roxy-task-workspace",\n  "version": "1.0.0",\n  "type": "module",\n  "scripts": {\n    "dev": "vite",\n    "build": "tsc && vite build",\n    "test": "vitest"\n  },\n  "dependencies": {\n    "react": "^18.3.1",\n    "react-dom": "^18.3.1"\n  }\n}`,
-    originalContent: `{\n  "name": "roxy-task-workspace",\n  "version": "1.0.0",\n  "type": "module",\n  "scripts": {\n    "dev": "vite",\n    "build": "tsc && vite build",\n    "test": "vitest"\n  },\n  "dependencies": {\n    "react": "^18.3.1",\n    "react-dom": "^18.3.1"\n  }\n}`,
-    isModified: false,
-  },
-  {
-    id: 'file-5',
-    name: 'README.md',
-    path: 'README.md',
-    language: 'markdown',
-    content: `# Roxy AI Task Workspace\n\nAutonomous Coding Agent developer environment.\n\n- Real sandboxed execution\n- Multi-file editor\n- Unified Diff Review\n- Real-time terminal output\n`,
-    originalContent: `# Roxy AI Task Workspace\n\nAutonomous Coding Agent developer environment.\n\n- Real sandboxed execution\n- Multi-file editor\n- Unified Diff Review\n- Real-time terminal output\n`,
-    isModified: false,
-  },
-];
+const DEFAULT_WORKSPACE_FILES: WorkspaceFile[] = [];
 
 export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
   isOpen,
@@ -119,8 +79,10 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
   activeSessionId,
   taskTitle = 'Developer Task',
   onSendToChat: _onSendToChat,
+  pendingAction,
+  onConsumePendingAction,
 }) => {
-  const [activeTab, setActiveTab] = useState<'files' | 'editor' | 'terminal' | 'diff' | 'preview'>('editor');
+  const [activeTab, setActiveTab] = useState<'files' | 'editor' | 'terminal' | 'diff' | 'preview'>('files');
 
   // Files state with localStorage persistence per session
   const storageKey = `roxy_task_files_${activeSessionId || 'default'}`;
@@ -133,15 +95,15 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
     }
   });
 
-  const [activeFileId, setActiveFileId] = useState<string>('file-1');
-  const [openTabs, setOpenTabs] = useState<string[]>(['file-1', 'file-2']);
+  const [activeFileId, setActiveFileId] = useState<string>('');
+  const [openTabs, setOpenTabs] = useState<string[]>([]);
   const [fileSearch, setFileSearch] = useState('');
   const [newFileName, setNewFileName] = useState('');
   const [showNewFileInput, setShowNewFileInput] = useState(false);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
   // Editor state
-  const activeFile = files.find((f) => f.id === activeFileId) || files[0];
+  const activeFile = files.find((f) => f.id === activeFileId) || files[0] || null;
   const [editorCode, setEditorCode] = useState(activeFile ? activeFile.content : '');
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
   const [findQuery, setFindQuery] = useState('');
@@ -161,10 +123,26 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
 
   // Sync editorCode whenever activeFile changes
   useEffect(() => {
-    if (activeFile) {
-      setEditorCode(activeFile.content);
+    setEditorCode(activeFile ? activeFile.content : '');
+  }, [activeFileId, activeFile?.id]);
+
+  // Reload scratchpad files only when activeSessionId / storageKey changes
+  const lastStorageKeyRef = useRef(storageKey);
+  useEffect(() => {
+    if (lastStorageKeyRef.current === storageKey) return;
+    lastStorageKeyRef.current = storageKey;
+    try {
+      const saved = localStorage.getItem(storageKey);
+      const loaded: WorkspaceFile[] = saved ? JSON.parse(saved) : DEFAULT_WORKSPACE_FILES;
+      setFiles(loaded);
+      setActiveFileId(loaded[0]?.id ?? '');
+      setOpenTabs(loaded.length > 0 ? [loaded[0].id] : []);
+    } catch {
+      setFiles(DEFAULT_WORKSPACE_FILES);
+      setActiveFileId('');
+      setOpenTabs([]);
     }
-  }, [activeFileId]);
+  }, [storageKey]);
 
   // Persist files to localStorage
   useEffect(() => {
@@ -175,56 +153,47 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
     }
   }, [files, storageKey]);
 
-  // External Window Events listener (synchronization from Chat code blocks)
+  // Consume code-block actions forwarded from ChatWindow
+  const lastActionIdRef = useRef<number | null>(null);
   useEffect(() => {
-    const handleOpenEditor = (e: CustomEvent<{ code: string; language?: string; filename?: string }>) => {
-      const { code, language = 'python', filename = 'script.py' } = e.detail;
-      setFiles((prev) => {
-        const existing = prev.find((f) => f.name === filename);
-        if (!existing) {
-          const newFile: WorkspaceFile = {
-            id: `file-${Date.now()}`,
-            name: filename,
-            path: `src/${filename}`,
-            language: language,
-            content: code,
-            originalContent: code,
-            isModified: false,
-          };
-          setActiveFileId(newFile.id);
-          setOpenTabs((tabs) => (tabs.includes(newFile.id) ? tabs : [...tabs, newFile.id]));
-          return [...prev, newFile];
-        } else {
-          setActiveFileId(existing.id);
-          setOpenTabs((tabs) => (tabs.includes(existing!.id) ? tabs : [...tabs, existing!.id]));
-          return prev.map((f) =>
-            f.id === existing!.id ? { ...f, content: code, isModified: f.originalContent !== code } : f
-          );
-        }
-      });
+    if (!pendingAction || pendingAction.id === lastActionIdRef.current) return;
+    lastActionIdRef.current = pendingAction.id;
+    const { type, detail } = pendingAction;
+
+    if (type === 'editor') {
+      const { code = '', language = 'python', filename = 'script.py' } = detail;
+      const existing = files.find((f) => f.name === filename);
+      const targetId = existing ? existing.id : `file-${pendingAction.id}`;
+      if (existing) {
+        setFiles((prev) =>
+          prev.map((f) =>
+            f.id === existing.id ? { ...f, content: code, isModified: f.originalContent !== code } : f
+          )
+        );
+      } else {
+        const newFile: WorkspaceFile = {
+          id: targetId,
+          name: filename,
+          path: `scratchpad/${filename}`,
+          language,
+          content: code,
+          originalContent: code,
+          isModified: false,
+        };
+        setFiles((prev) => [...prev, newFile]);
+      }
+      setActiveFileId(targetId);
+      setOpenTabs((tabs) => (tabs.includes(targetId) ? tabs : [...tabs, targetId]));
       setActiveTab('editor');
-    };
-
-    const handleRunTerminal = (e: CustomEvent<{ code: string; language?: string }>) => {
-      const { code, language = 'python' } = e.detail;
+    } else if (type === 'terminal') {
+      const { code = '', language = 'python' } = detail;
       setActiveTab('terminal');
-      executeCodePayload(code, language);
-    };
-
-    const handleOpenDiff = (_e: CustomEvent<{ filename: string; diffContent?: string }>) => {
+      void executeCodePayload(code, language);
+    } else if (type === 'diff') {
       setActiveTab('diff');
-    };
-
-    window.addEventListener('roxy-open-editor' as any, handleOpenEditor as any);
-    window.addEventListener('roxy-run-terminal' as any, handleRunTerminal as any);
-    window.addEventListener('roxy-open-diff' as any, handleOpenDiff as any);
-
-    return () => {
-      window.removeEventListener('roxy-open-editor' as any, handleOpenEditor as any);
-      window.removeEventListener('roxy-run-terminal' as any, handleRunTerminal as any);
-      window.removeEventListener('roxy-open-diff' as any, handleOpenDiff as any);
-    };
-  }, []);
+    }
+    onConsumePendingAction?.();
+  }, [pendingAction, files, onConsumePendingAction]);
 
   // Update file content
   const handleEditorChange = (newContent: string) => {
@@ -233,10 +202,10 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
       prev.map((f) =>
         f.id === activeFileId
           ? {
-              ...f,
-              content: newContent,
-              isModified: f.originalContent !== newContent,
-            }
+            ...f,
+            content: newContent,
+            isModified: f.originalContent !== newContent,
+          }
           : f
       )
     );
@@ -414,13 +383,13 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
           prev.map((item) =>
             item.id === execId
               ? {
-                  ...item,
-                  stdout: data.stdout || '(no output)',
-                  stderr: data.stderr || '',
-                  exit_code: data.exit_code,
-                  duration_ms: data.execution_time_ms || elapsed,
-                  status: data.exit_code === 0 ? 'success' : 'error',
-                }
+                ...item,
+                stdout: data.stdout || '(no output)',
+                stderr: data.stderr || '',
+                exit_code: data.exit_code,
+                duration_ms: data.execution_time_ms || elapsed,
+                status: data.exit_code === 0 ? 'success' : 'error',
+              }
               : item
           )
         );
@@ -430,12 +399,12 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
           prev.map((item) =>
             item.id === execId
               ? {
-                  ...item,
-                  stderr: `Execution error (${res.status}): ${errText}`,
-                  exit_code: 1,
-                  duration_ms: elapsed,
-                  status: 'error',
-                }
+                ...item,
+                stderr: `Execution error (${res.status}): ${errText}`,
+                exit_code: 1,
+                duration_ms: elapsed,
+                status: 'error',
+              }
               : item
           )
         );
@@ -447,12 +416,12 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
           prev.map((item) =>
             item.id === execId
               ? {
-                  ...item,
-                  stderr: 'Execution stopped by user.',
-                  exit_code: 130,
-                  duration_ms: elapsed,
-                  status: 'stopped',
-                }
+                ...item,
+                stderr: 'Execution stopped by user.',
+                exit_code: 130,
+                duration_ms: elapsed,
+                status: 'stopped',
+              }
               : item
           )
         );
@@ -461,12 +430,12 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
           prev.map((item) =>
             item.id === execId
               ? {
-                  ...item,
-                  stderr: err instanceof Error ? err.message : 'Execution failed.',
-                  exit_code: 1,
-                  duration_ms: elapsed,
-                  status: 'error',
-                }
+                ...item,
+                stderr: err instanceof Error ? err.message : 'Execution failed.',
+                exit_code: 1,
+                duration_ms: elapsed,
+                status: 'error',
+              }
               : item
           )
         );
@@ -495,11 +464,13 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
     // Determine target code based on active file or command
     if (cmd.startsWith('python') || cmd.startsWith('py')) {
       const pyFile = files.find((f) => f.language === 'python') || activeFile;
-      executeCodePayload(pyFile ? pyFile.content : `print("Hello from ROXY Terminal")`, 'python');
+      if (!pyFile) return;
+      executeCodePayload(pyFile.content, 'python');
     } else if (cmd.startsWith('node') || cmd.startsWith('npm')) {
       const jsFile = files.find((f) => f.language === 'javascript' || f.language === 'typescript') || activeFile;
-      executeCodePayload(jsFile ? jsFile.content : `console.log("Hello from ROXY Node")`, 'javascript');
-    } else {
+      if (!jsFile) return;
+      executeCodePayload(jsFile.content, 'javascript');
+    } else if (activeFile) {
       executeCodePayload(activeFile.content, activeFile.language);
     }
   };
@@ -524,8 +495,8 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
       <div className="task-workspace__header">
         <div className="task-workspace__title-wrap">
           <Code2 size={16} className="task-workspace__icon" />
-          <span className="task-workspace__title">Coding Studio Workspace</span>
-          <span className="task-workspace__branch-pill">main</span>
+          <span className="task-workspace__title">Task Scratchpad</span>
+          <span className="task-workspace__branch-pill">Local</span>
         </div>
 
         {/* Tab switchers */}
@@ -662,32 +633,52 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
             <div className="task-workspace__file-tree">
               <div className="task-workspace__tree-root">
                 <FolderOpen size={14} className="task-workspace__folder-icon" />
-                <span className="task-workspace__tree-root-label">roxy-project /</span>
+                <span className="task-workspace__tree-root-label">session-scratchpad /</span>
               </div>
-              {filteredFiles.map((file) => (
-                <div
-                  key={file.id}
-                  className={`task-workspace__file-item ${file.id === activeFileId ? 'task-workspace__file-item--active' : ''}`}
-                  onClick={() => handleSelectFile(file.id)}
-                >
-                  <FileCode size={14} className="task-workspace__file-icon" />
-                  <span className="task-workspace__file-name">{file.name}</span>
-                  <span className="task-workspace__file-path">{file.path}</span>
-                  {file.isModified && <span className="task-workspace__dirty-badge">Modified</span>}
-
-                  <button
-                    type="button"
-                    className="task-workspace__file-del-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setDeleteConfirmId(file.id);
-                    }}
-                    title="Delete file"
-                  >
-                    <Trash2 size={13} />
-                  </button>
+              {filteredFiles.length === 0 ? (
+                <div className="task-workspace__empty-state">
+                  <p>
+                    {files.length === 0
+                      ? 'No scratchpad files yet. Open a code block from chat or create a new file.'
+                      : 'No files match your filter.'}
+                  </p>
+                  {files.length === 0 && (
+                    <button
+                      type="button"
+                      className="task-workspace__btn-primary-sm"
+                      onClick={() => setShowNewFileInput(true)}
+                    >
+                      <Plus size={13} />
+                      <span>Create File</span>
+                    </button>
+                  )}
                 </div>
-              ))}
+              ) : (
+                filteredFiles.map((file) => (
+                  <div
+                    key={file.id}
+                    className={`task-workspace__file-item ${file.id === activeFileId ? 'task-workspace__file-item--active' : ''}`}
+                    onClick={() => handleSelectFile(file.id)}
+                  >
+                    <FileCode size={14} className="task-workspace__file-icon" />
+                    <span className="task-workspace__file-name">{file.name}</span>
+                    <span className="task-workspace__file-path">{file.path}</span>
+                    {file.isModified && <span className="task-workspace__dirty-badge">Modified</span>}
+
+                    <button
+                      type="button"
+                      className="task-workspace__file-del-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setDeleteConfirmId(file.id);
+                      }}
+                      title="Delete file"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                ))
+              )}
             </div>
 
             {deleteConfirmId && (
@@ -717,133 +708,153 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
         {/* ─── TAB 2: EDITOR ─── */}
         {activeTab === 'editor' && (
           <div className="task-workspace__editor-view">
-            {/* Open Tab bar */}
-            <div className="task-workspace__open-tabs">
-              {openTabs.map((tid) => {
-                const f = files.find((item) => item.id === tid);
-                if (!f) return null;
-                const isActive = tid === activeFileId;
-                return (
-                  <div
-                    key={tid}
-                    className={`task-workspace__editor-tab ${isActive ? 'task-workspace__editor-tab--active' : ''}`}
-                    onClick={() => setActiveFileId(tid)}
-                  >
-                    <span className="task-workspace__tab-name">{f.name}</span>
-                    {f.isModified && <span className="task-workspace__tab-dot" />}
+            {!activeFile ? (
+              <div className="task-workspace__empty-state task-workspace__empty-state--centered">
+                <FileCode size={28} />
+                <p>No file open in the scratchpad editor.</p>
+                <button
+                  type="button"
+                  className="task-workspace__btn-primary-sm"
+                  onClick={() => {
+                    setActiveTab('files');
+                    setShowNewFileInput(true);
+                  }}
+                >
+                  <Plus size={13} />
+                  <span>New Scratchpad File</span>
+                </button>
+              </div>
+            ) : (
+              <>
+                {/* Open Tab bar */}
+                <div className="task-workspace__open-tabs">
+                  {openTabs.map((tid) => {
+                    const f = files.find((item) => item.id === tid);
+                    if (!f) return null;
+                    const isActive = tid === activeFileId;
+                    return (
+                      <div
+                        key={tid}
+                        className={`task-workspace__editor-tab ${isActive ? 'task-workspace__editor-tab--active' : ''}`}
+                        onClick={() => setActiveFileId(tid)}
+                      >
+                        <span className="task-workspace__tab-name">{f.name}</span>
+                        {f.isModified && <span className="task-workspace__tab-dot" />}
+                        <button
+                          type="button"
+                          className="task-workspace__tab-close"
+                          onClick={(e) => handleCloseTab(e, tid)}
+                          aria-label="Close tab"
+                        >
+                          <X size={12} />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Editor Action Bar */}
+                <div className="task-workspace__editor-bar">
+                  <div className="task-workspace__editor-bar-left">
+                    <span className="task-workspace__lang-badge">{activeFile?.language || 'text'}</span>
+                    <span className="task-workspace__file-loc">{activeFile?.path}</span>
+                    {saveStatus && <span className="task-workspace__save-status">{saveStatus}</span>}
+                  </div>
+
+                  <div className="task-workspace__editor-bar-right">
                     <button
                       type="button"
-                      className="task-workspace__tab-close"
-                      onClick={(e) => handleCloseTab(e, tid)}
-                      aria-label="Close tab"
+                      className="task-workspace__tool-btn"
+                      onClick={() => setShowFindBar((v) => !v)}
+                      title="Find in code"
                     >
-                      <X size={12} />
+                      <Search size={13} />
+                      <span>Find</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="task-workspace__tool-btn"
+                      onClick={() => {
+                        navigator.clipboard.writeText(editorCode);
+                        setCopiedCode(true);
+                        setTimeout(() => setCopiedCode(false), 2000);
+                      }}
+                      title="Copy code"
+                    >
+                      <Copy size={13} />
+                      <span>{copiedCode ? 'Copied' : 'Copy'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="task-workspace__tool-btn task-workspace__tool-btn--accent"
+                      onClick={handleSaveSnippet}
+                      title="Save file snippet to library"
+                    >
+                      <Save size={13} />
+                      <span>Save</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="task-workspace__tool-btn task-workspace__tool-btn--primary"
+                      onClick={() => {
+                        setActiveTab('terminal');
+                        executeCodePayload(editorCode, activeFile?.language || 'python');
+                      }}
+                      title="Run active file in terminal"
+                    >
+                      <Play size={13} />
+                      <span>Run</span>
                     </button>
                   </div>
-                );
-              })}
-            </div>
+                </div>
 
-            {/* Editor Action Bar */}
-            <div className="task-workspace__editor-bar">
-              <div className="task-workspace__editor-bar-left">
-                <span className="task-workspace__lang-badge">{activeFile?.language || 'text'}</span>
-                <span className="task-workspace__file-loc">{activeFile?.path}</span>
-                {saveStatus && <span className="task-workspace__save-status">{saveStatus}</span>}
-              </div>
-
-              <div className="task-workspace__editor-bar-right">
-                <button
-                  type="button"
-                  className="task-workspace__tool-btn"
-                  onClick={() => setShowFindBar((v) => !v)}
-                  title="Find in code"
-                >
-                  <Search size={13} />
-                  <span>Find</span>
-                </button>
-                <button
-                  type="button"
-                  className="task-workspace__tool-btn"
-                  onClick={() => {
-                    navigator.clipboard.writeText(editorCode);
-                    setCopiedCode(true);
-                    setTimeout(() => setCopiedCode(false), 2000);
-                  }}
-                  title="Copy code"
-                >
-                  <Copy size={13} />
-                  <span>{copiedCode ? 'Copied' : 'Copy'}</span>
-                </button>
-                <button
-                  type="button"
-                  className="task-workspace__tool-btn task-workspace__tool-btn--accent"
-                  onClick={handleSaveSnippet}
-                  title="Save file snippet to library"
-                >
-                  <Save size={13} />
-                  <span>Save</span>
-                </button>
-                <button
-                  type="button"
-                  className="task-workspace__tool-btn task-workspace__tool-btn--primary"
-                  onClick={() => {
-                    setActiveTab('terminal');
-                    executeCodePayload(editorCode, activeFile?.language || 'python');
-                  }}
-                  title="Run active file in terminal"
-                >
-                  <Play size={13} />
-                  <span>Run</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Find bar */}
-            {showFindBar && (
-              <div className="task-workspace__find-bar">
-                <input
-                  type="text"
-                  placeholder="Find in code…"
-                  value={findQuery}
-                  onChange={(e) => setFindQuery(e.target.value)}
-                  className="task-workspace__find-input"
-                  autoFocus
-                />
-                <span className="task-workspace__find-count">
-                  {findQuery
-                    ? `${(editorCode.match(new RegExp(findQuery, 'gi')) || []).length} matches`
-                    : ''}
-                </span>
-                <button
-                  type="button"
-                  className="task-workspace__find-close"
-                  onClick={() => setShowFindBar(false)}
-                >
-                  ✕
-                </button>
-              </div>
-            )}
-
-            {/* Code Textarea with Line Numbers */}
-            <div className="task-workspace__editor-pane">
-              <div className="task-workspace__gutter" aria-hidden="true">
-                {editorCode.split('\n').map((_, i) => (
-                  <div key={i} className="task-workspace__gutter-num">
-                    {i + 1}
+                {/* Find bar */}
+                {showFindBar && (
+                  <div className="task-workspace__find-bar">
+                    <input
+                      type="text"
+                      placeholder="Find in code…"
+                      value={findQuery}
+                      onChange={(e) => setFindQuery(e.target.value)}
+                      className="task-workspace__find-input"
+                      autoFocus
+                    />
+                    <span className="task-workspace__find-count">
+                      {findQuery
+                        ? `${(editorCode.match(new RegExp(findQuery, 'gi')) || []).length} matches`
+                        : ''}
+                    </span>
+                    <button
+                      type="button"
+                      className="task-workspace__find-close"
+                      onClick={() => setShowFindBar(false)}
+                    >
+                      ✕
+                    </button>
                   </div>
-                ))}
-              </div>
-              <textarea
-                value={editorCode}
-                onChange={(e) => handleEditorChange(e.target.value)}
-                className="task-workspace__textarea"
-                spellCheck={false}
-                autoCapitalize="off"
-                autoComplete="off"
-                aria-label="Code editor"
-              />
-            </div>
+                )}
+
+                {/* Code Textarea with Line Numbers */}
+                <div className="task-workspace__editor-pane">
+                  <div className="task-workspace__gutter" aria-hidden="true">
+                    {editorCode.split('\n').map((_, i) => (
+                      <div key={i} className="task-workspace__gutter-num">
+                        {i + 1}
+                      </div>
+                    ))}
+                  </div>
+                  <textarea
+                    value={editorCode}
+                    onChange={(e) => handleEditorChange(e.target.value)}
+                    className="task-workspace__textarea"
+                    spellCheck={false}
+                    autoCapitalize="off"
+                    autoComplete="off"
+                    aria-label="Code editor"
+                  />
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -864,7 +875,7 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
                   >
                     Stop Execution
                   </button>
-                ) : (
+                ) : activeFile ? (
                   <button
                     type="button"
                     className="task-workspace__btn-primary-sm"
@@ -873,7 +884,7 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
                     <Play size={12} />
                     <span>Run {activeFile.name}</span>
                   </button>
-                )}
+                ) : null}
                 <button
                   type="button"
                   className="task-workspace__btn-secondary-sm"
@@ -906,10 +917,10 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
                       {item.status === 'running'
                         ? 'Running…'
                         : item.status === 'success'
-                        ? 'Exit 0'
-                        : item.status === 'stopped'
-                        ? 'Stopped'
-                        : 'Error'}
+                          ? 'Exit 0'
+                          : item.status === 'stopped'
+                            ? 'Stopped'
+                            : 'Error'}
                     </span>
                   </div>
 
@@ -945,7 +956,7 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
               <button
                 type="submit"
                 className="task-workspace__term-send-btn"
-                disabled={isRunningCmd || !terminalCmd.trim()}
+                disabled={isRunningCmd || !terminalCmd.trim() || !activeFile}
               >
                 Send
               </button>
@@ -956,81 +967,91 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
         {/* ─── TAB 4: DIFF ─── */}
         {activeTab === 'diff' && (
           <div className="task-workspace__diff-view">
-            <div className="task-workspace__diff-toolbar">
-              <span className="task-workspace__diff-file-title">
-                Reviewing Diff: <strong>{activeFile.name}</strong>
-              </span>
-              <div className="task-workspace__diff-actions">
-                <button
-                  type="button"
-                  className="task-workspace__btn-primary-sm"
-                  onClick={() => handleApplyDiff(activeFile.id)}
-                  title="Accept and apply verified code changes"
-                >
-                  <Check size={13} />
-                  <span>Apply Changes</span>
-                </button>
-                <button
-                  type="button"
-                  className="task-workspace__btn-secondary-sm"
-                  onClick={() => handleRevertFile(activeFile.id)}
-                  title="Revert back to original code"
-                >
-                  <Undo2 size={13} />
-                  <span>Revert</span>
-                </button>
+            {!activeFile ? (
+              <div className="task-workspace__empty-state task-workspace__empty-state--centered">
+                <GitCompare size={28} />
+                <p>No file selected for diff comparison.</p>
+                <span>Open or create a scratchpad file to inspect edits.</span>
               </div>
-            </div>
+            ) : (
+              <>
+                <div className="task-workspace__diff-toolbar">
+                  <span className="task-workspace__diff-file-title">
+                    Reviewing Diff: <strong>{activeFile.name}</strong>
+                  </span>
+                  <div className="task-workspace__diff-actions">
+                    <button
+                      type="button"
+                      className="task-workspace__btn-primary-sm"
+                      onClick={() => handleApplyDiff(activeFile.id)}
+                      title="Accept and apply verified code changes"
+                    >
+                      <Check size={13} />
+                      <span>Apply Changes</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="task-workspace__btn-secondary-sm"
+                      onClick={() => handleRevertFile(activeFile.id)}
+                      title="Revert back to original code"
+                    >
+                      <Undo2 size={13} />
+                      <span>Revert</span>
+                    </button>
+                  </div>
+                </div>
 
-            <div className="task-workspace__diff-container">
-              {activeFile.content === activeFile.originalContent ? (
-                <div className="task-workspace__diff-empty">
-                  <CheckCircle2 size={32} className="task-workspace__diff-check" />
-                  <p>No uncommitted code modifications in {activeFile.name}.</p>
-                  <span>Edit code in Editor to generate instant side-by-side verification diff.</span>
-                </div>
-              ) : (
-                <div className="task-workspace__diff-lines">
-                  {/* Unified Diff computation */}
-                  {(() => {
-                    const origLines = activeFile.originalContent.split('\n');
-                    const currLines = activeFile.content.split('\n');
-                    const maxLen = Math.max(origLines.length, currLines.length);
-                    const rows = [];
-                    for (let i = 0; i < maxLen; i++) {
-                      const o = origLines[i];
-                      const c = currLines[i];
-                      if (o === c) {
-                        rows.push(
-                          <div key={i} className="task-workspace__diff-row">
-                            <span className="task-workspace__diff-marker">&nbsp;</span>
-                            <span className="task-workspace__diff-line">{c}</span>
-                          </div>
-                        );
-                      } else {
-                        if (o !== undefined) {
-                          rows.push(
-                            <div key={`rem-${i}`} className="task-workspace__diff-row task-workspace__diff-row--removed">
-                              <span className="task-workspace__diff-marker">-</span>
-                              <span className="task-workspace__diff-line">{o}</span>
-                            </div>
-                          );
+                <div className="task-workspace__diff-container">
+                  {activeFile.content === activeFile.originalContent ? (
+                    <div className="task-workspace__diff-empty">
+                      <CheckCircle2 size={32} className="task-workspace__diff-check" />
+                      <p>No uncommitted code modifications in {activeFile.name}.</p>
+                      <span>Edit code in Editor to generate instant side-by-side verification diff.</span>
+                    </div>
+                  ) : (
+                    <div className="task-workspace__diff-lines">
+                      {/* Unified Diff computation */}
+                      {(() => {
+                        const origLines = activeFile.originalContent.split('\n');
+                        const currLines = activeFile.content.split('\n');
+                        const maxLen = Math.max(origLines.length, currLines.length);
+                        const rows = [];
+                        for (let i = 0; i < maxLen; i++) {
+                          const o = origLines[i];
+                          const c = currLines[i];
+                          if (o === c) {
+                            rows.push(
+                              <div key={i} className="task-workspace__diff-row">
+                                <span className="task-workspace__diff-marker">&nbsp;</span>
+                                <span className="task-workspace__diff-line">{c}</span>
+                              </div>
+                            );
+                          } else {
+                            if (o !== undefined) {
+                              rows.push(
+                                <div key={`rem-${i}`} className="task-workspace__diff-row task-workspace__diff-row--removed">
+                                  <span className="task-workspace__diff-marker">-</span>
+                                  <span className="task-workspace__diff-line">{o}</span>
+                                </div>
+                              );
+                            }
+                            if (c !== undefined) {
+                              rows.push(
+                                <div key={`add-${i}`} className="task-workspace__diff-row task-workspace__diff-row--added">
+                                  <span className="task-workspace__diff-marker">+</span>
+                                  <span className="task-workspace__diff-line">{c}</span>
+                                </div>
+                              );
+                            }
+                          }
                         }
-                        if (c !== undefined) {
-                          rows.push(
-                            <div key={`add-${i}`} className="task-workspace__diff-row task-workspace__diff-row--added">
-                              <span className="task-workspace__diff-marker">+</span>
-                              <span className="task-workspace__diff-line">{c}</span>
-                            </div>
-                          );
-                        }
-                      }
-                    }
-                    return rows;
-                  })()}
+                        return rows;
+                      })()}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+              </>
+            )}
           </div>
         )}
 
@@ -1074,6 +1095,7 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
                   className="task-workspace__tool-btn"
                   onClick={() => setPreviewKey((k) => k + 1)}
                   title="Refresh Preview"
+                  disabled={!activeFile}
                 >
                   <RotateCw size={13} />
                   <span>Refresh</span>
@@ -1082,62 +1104,29 @@ export const TaskWorkspacePanel: React.FC<TaskWorkspacePanelProps> = ({
             </div>
 
             <div className="task-workspace__preview-frame-wrap">
-              <div className={`task-workspace__preview-frame-box task-workspace__preview-frame-box--${previewViewport}`}>
-                <iframe
-                  key={previewKey}
-                  title="Application Output Preview"
-                  sandbox="allow-scripts allow-modals"
-                  srcDoc={`
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                      <meta charset="utf-8">
-                      <meta name="viewport" content="width=device-width, initial-scale=1">
-                      <style>
-                        body {
-                          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                          padding: 2rem;
-                          margin: 0;
-                          color: #1e292b;
-                          background: #fafcfb;
-                        }
-                        .container {
-                          max-width: 600px;
-                          margin: 0 auto;
-                          background: #ffffff;
-                          padding: 2rem;
-                          border-radius: 12px;
-                          box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-                          border: 1px solid #e2e8e6;
-                        }
-                        h1 { color: #0d9488; font-size: 1.5rem; margin-top: 0; }
-                        button {
-                          background: #0d9488;
-                          color: white;
-                          border: none;
-                          padding: 0.6rem 1.2rem;
-                          border-radius: 6px;
-                          font-size: 0.9rem;
-                          font-weight: 600;
-                          cursor: pointer;
-                        }
-                        button:hover { background: #0f766e; }
-                      </style>
-                    </head>
-                    <body>
-                      <div class="container">
-                        <h1>🚀 Application Output Preview</h1>
-                        <p><strong>Active Project:</strong> ROXY Task Workspace</p>
-                        <p><strong>File:</strong> ${activeFile.name}</p>
-                        <hr style="border: 0; border-top: 1px solid #e2e8e6; margin: 1.5rem 0;" />
-                        <button onclick="alert('ROXY interactive click event!')">Test Component Interaction</button>
-                      </div>
-                    </body>
-                    </html>
-                  `}
-                  className="task-workspace__iframe"
-                />
-              </div>
+              {activeFile && (activeFile.language === 'html' || /\.html?$/i.test(activeFile.name)) ? (
+                <div className={`task-workspace__preview-frame-box task-workspace__preview-frame-box--${previewViewport}`}>
+                  <iframe
+                    key={previewKey}
+                    title={`HTML Preview: ${activeFile.name}`}
+                    sandbox="allow-scripts"
+                    srcDoc={activeFile.content}
+                    className="task-workspace__iframe"
+                  />
+                </div>
+              ) : (
+                <div className="task-workspace__empty-state task-workspace__empty-state--centered">
+                  <Eye size={28} />
+                  <p>
+                    {activeFile
+                      ? `Preview is available for HTML scratchpad files (${activeFile.name} is ${activeFile.language}).`
+                      : 'No HTML scratchpad file selected to preview.'}
+                  </p>
+                  <span>
+                    Sandboxed preview renders local .html buffers directly and does not run a separate dev server.
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         )}

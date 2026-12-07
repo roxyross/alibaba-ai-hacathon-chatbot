@@ -1,0 +1,191 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "tested_worktree":  "dirty; preserved pre-existing work plus scoped Device Hub UI/test changes",
+    "run_date":  "2026-11-11",
+    "command":  "npx playwright test tests/e2e/device_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/device-hub-redesign-verified-20261111",
+    "result":  "8 passed",
+    "api_behavior":  "Authentication, device list, device state, and unavailable token endpoint mocked. No real device, daemon, OS API, credentials or physical action used.",
+    "coverage":  "Empty and loading states, no fallback workstation/telemetry, disabled actions without a device, enrollment dialog with no issued token, six required viewport sizes, light/dark empty state, CTA computed contrast \u003e=4.5:1, no horizontal page overflow, and mobile tab-row bounds/keyboard semantics.",
+    "screenshots":  [
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry.png",
+                            "sha256":  "24E031AC3CCAB4C01D8C682355328FDAA62901A09E88BF335FE82B3655DFB64D",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Registered offline device with API telemetry omitted",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-dark-empty.png",
+                            "sha256":  "6BA7CF3D8CCE99B40B662C5067131C26B30E413097FB20078C29E9B5D9E121E0",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light-empty.png",
+                            "sha256":  "C7A4FBB0C4D5F310B633C08431F33CE4BB99501197AF917296963EFE1BAE8F6C",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light.png",
+                            "sha256":  "9E389AFF6E48B2DE6E805D0C62F44E0321D7F402312372E4C8B106549206DE91",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Device Hub initial viewport",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-dark-empty.png",
+                            "sha256":  "8942947F8DDC728E72698F87175F99EF4A47AC9E62BCA1097C6C360382F365FD",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light-empty.png",
+                            "sha256":  "BFDBD270B352E684DFDD9E3B20414A661F28381181A60708EEEFE6E8128CEDFD",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light.png",
+                            "sha256":  "3A03E22B16EECCD4930B7AD17D6E35FB13709CCE2CC314373BEDFFC67ACC29D7",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Device Hub initial viewport",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-dark-empty.png",
+                            "sha256":  "5A6B5347756C43D973840AF553D1D9B3630993866E3C22C6ACB154A6D7AF6322",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light-empty.png",
+                            "sha256":  "7C9DA3F8D80896F9FFB002332C769DB9720C5C9FDD5A28D62D031895E0C1EF71",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light.png",
+                            "sha256":  "16C77CF0CEEA5D923131981FF06D704C85FBDBD984DE1EE8F85DF6426B951676",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Device Hub initial viewport",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-dark-empty.png",
+                            "sha256":  "2134E1F9DC18001E0629589681095C04FC3E342055652ADF2CA1D98FDE36BB12",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light-empty.png",
+                            "sha256":  "D5AE5C3A5285FF005CFA8F02F49153662694D5ED6FC5B2409F890A9066D8CD97",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light.png",
+                            "sha256":  "6A5E30A1378BD453181B12D11B7A5A30AA07AD43B162C20FA9C7A4B2CE5E482B",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Device Hub initial viewport",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-dark-empty.png",
+                            "sha256":  "01F87A8C4C8F202BB1D4C78D127051DD7AC29826A809EF4E57124C4D7EE62AFB",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light-empty.png",
+                            "sha256":  "99E901ACE311EC2ECB2682B6C96BECA2FFD985240004DD2A934A0BBA4D8CB032",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light.png",
+                            "sha256":  "5A79BD8773DA9909B0039798E8B48F4DFB26835D25C3AF9ED842D30F3D9A0E82",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Device Hub initial viewport",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-enrollment-without-issued-token.png",
+                            "sha256":  "51F613984C68EC5417AAEBAABC1164B6B5F09233DF93E4C23DF18C8DF84A4C1E",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Enrollment dialog with mocked token endpoint unavailable",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-dark-empty.png",
+                            "sha256":  "B4CEFD3FD6012983919973E1028F63ECC30BF4808CB6948A8C00AEE811822760",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light-empty.png",
+                            "sha256":  "03B15CE9D9BF17A12D56752AB5EF4D20DA787A05FC325EDE58EDE60E43F669FE",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Empty devices state, scrolled to primary enrollment action",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light.png",
+                            "sha256":  "D6B22F72161C7C6A65DAE4607B35B38C4BFF511F9A81708E89DCF88555964AAC",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "SPA Device Hub (Universal App Control)",
+                            "state":  "Device Hub initial viewport",
+                            "result":  "PASS"
+                        }
+                    ]
+}

@@ -253,7 +253,7 @@ export const ResearchHub: React.FC<ResearchHubProps> = ({
 
     const tCollect = setTimeout(() => {
       setResearchState('COLLECTING_SOURCES');
-      setResearchStage('Collecting verified sources...');
+      setResearchStage('Collecting sources...');
     }, 2800);
 
     const tAnalyze = setTimeout(() => {
@@ -381,7 +381,7 @@ export const ResearchHub: React.FC<ResearchHubProps> = ({
       '## Key Findings',
       ...(report.findings || []).map((f, i) => `${i + 1}. ${formatFindingText(f)}`),
       '',
-      '## Verified Sources',
+      '## Sources',
       ...(report.sources || []).map((s) => `[${s.index}] [${s.title}](${s.url})`),
       '',
       '_Synthesized autonomously by ROXY Deep Research Engine._',
@@ -475,7 +475,7 @@ export const ResearchHub: React.FC<ResearchHubProps> = ({
             </div>
             <h1 className="research-hub__title">Autonomous Research Hub</h1>
             <p className="research-hub__subtitle">
-              Multi-engine live search, query decomposition, cross-source synthesis, and verified citations.
+              Multi-engine live search, query decomposition, cross-source synthesis, and source-linked citations.
             </p>
           </div>
         </div>
@@ -791,7 +791,7 @@ export const ResearchHub: React.FC<ResearchHubProps> = ({
                     </span>
                     {activeReport.sources && (
                       <span className="research-hub__sources-badge">
-                        {activeReport.sources.length} Sources Verified
+                        {activeReport.sources.length} Source{activeReport.sources.length === 1 ? '' : 's'}
                       </span>
                     )}
                   </div>
@@ -878,7 +878,7 @@ export const ResearchHub: React.FC<ResearchHubProps> = ({
                           <div className="research-hub__finding-content" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                             {theme && claim ? (
                               <>
-                                <strong className="research-hub__finding-theme" style={{ color: '#0d9488', fontSize: '0.8125rem' }}>{theme}:</strong>
+                                <strong className="research-hub__finding-theme">{theme}:</strong>
                                 <span className="research-hub__finding-text">{claim}</span>
                               </>
                             ) : (
@@ -892,11 +892,11 @@ export const ResearchHub: React.FC<ResearchHubProps> = ({
                 </div>
               )}
 
-              {/* Verified Sources Registry */}
+              {/* Sources registry */}
               {activeReport.sources && activeReport.sources.length > 0 ? (
                 <div className="research-hub__section">
                   <h3 className="research-hub__section-heading">
-                    Verified Primary Sources ({activeReport.sources.length})
+                    Sources ({activeReport.sources.length})
                   </h3>
                   <div className="research-hub__sources-grid">
                     {activeReport.sources.map((s, idx) => {
@@ -933,7 +933,7 @@ export const ResearchHub: React.FC<ResearchHubProps> = ({
               ) : (
                 <div className="research-hub__section">
                   <div style={{ padding: '0.85rem 1rem', background: 'rgba(13, 148, 136, 0.05)', border: '1px dashed #cbd5e1', borderRadius: '8px', fontSize: '0.8125rem', color: '#64748b' }}>
-                    ℹ️ Research synthesis was generated using verified foundational knowledge baseline. No external web citations were returned for this specific topic at execution time.
+                    ℹ️ No source links were returned for this report.
                   </div>
                 </div>
               )}
@@ -1005,7 +1005,7 @@ export const ResearchHub: React.FC<ResearchHubProps> = ({
               <p className="research-hub__empty-desc">
                 {searchFilter || selectedTag
                   ? 'Try adjusting your search criteria or tag filters.'
-                  : 'Launch an autonomous investigation in the Deep Research tab to generate and archive your first verified intelligence report.'}
+                  : 'Launch an autonomous investigation in the Deep Research tab to generate and archive your first research report.'}
               </p>
               {!searchFilter && !selectedTag && (
                 <button

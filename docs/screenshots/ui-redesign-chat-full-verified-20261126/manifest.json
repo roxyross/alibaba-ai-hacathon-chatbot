@@ -1,0 +1,162 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "capture_date":  "2026-11-26",
+    "browser":  "Playwright desktop-standard",
+    "screenshots":  [
+                        {
+                            "file":  "chat-desktop-1440-dark.png",
+                            "sha256":  "4D0B7E24A8C02E4C849525FE88A72BDE99403EBCAA0169B6723E064FE9554ED0",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-desktop-1440-light.png",
+                            "sha256":  "B2042DFA7D613027FDA25EC35A61CCD9B39DAECDF4A5C0E99FAE6521BFEC984A",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-desktop-1920-dark.png",
+                            "sha256":  "C1B00AADE69AF0B6736668890F8F5DBD1FBAC4037C17AA9175530E4D6C1356EC",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-desktop-1920-light.png",
+                            "sha256":  "9A6096D22CE7C69F0A623FEED52FCEEE049BB6C77275DBAEB3E8DAA1F1EE9700",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-laptop-1024-dark.png",
+                            "sha256":  "A2E4A43B78A8AC132DDCAA9B517DE17317FD83C08E94026C60739A0ABDCF1C17",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-laptop-1024-light.png",
+                            "sha256":  "DA6375B1A2111707F2F41EA6D6AEB74102E2AE8E70E2293C19D7E24BCF35542F",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-mobile-360-dark.png",
+                            "sha256":  "E67EDBC0F4BF7BC91C458EC467CEE3FED6E30DB640B97E8EBCBE5D221D61AF64",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-mobile-360-light.png",
+                            "sha256":  "6D227D4175E2FEC903ACF49E19F4081C8D59E6C7CCD8A9527EC7399E4397AC4D",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-mobile-390-dark.png",
+                            "sha256":  "C8B00CCB23845E97E756529AA580C5A5F06E45666F8564D5DBF02CAEEA132967",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-mobile-390-light.png",
+                            "sha256":  "2FD55EA5C07AF7082CBD501E3FBA359595E1F6203FD4B2D7410BC274F3FC9B12",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-retry-failure-visible.png",
+                            "sha256":  "EA93E605BACFD16E6BA3222B62A68FAB853531A70991903B39B66A5DFC200722",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "mocked 503 with retry button",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-retry-recovered.png",
+                            "sha256":  "47512B49428DFA023B7C57530B468C72579EC166EDC5DE71E5D0F297B6F70B98",
+                            "viewport":  "1440x900",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "mocked retry recovery",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-tablet-768-dark.png",
+                            "sha256":  "716B451A7F8689389A5B552AFAAE87A41E10D66AB74ED9D1E8FF6E8C79FC76A5",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        },
+                        {
+                            "file":  "chat-tablet-768-light.png",
+                            "sha256":  "1FA3C81A3C698AEF2BEDA1BFEDB1271B87E67AE2FEA24E281E12DECAD07ABF4A",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "chat",
+                            "state":  "empty prompt + mocked response",
+                            "test":  "chat_redesign.spec.ts",
+                            "result":  "PASS",
+                            "behavior":  "API mocked; no live model call"
+                        }
+                    ],
+    "notes":  "14 screenshots. Six viewports in light and dark, plus mocked stream failure/recovery. Mobile dark screenshot inspected. Actual rendered assistant tool and attribution foreground colors measured against the dark surface at \u003e=4.5:1 after theme transition settles."
+}

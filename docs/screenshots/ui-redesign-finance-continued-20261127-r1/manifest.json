@@ -1,0 +1,201 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/finance_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/finance-continuation-20261127-r1",
+    "result":  "14 passed",
+    "api_fixtures":  "Finance API responses mocked; no bank provider, Raast, payment, or live finance service used",
+    "images":  [
+                   {
+                       "file":  "finance-desktop-1440-empty-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "40862590B7319738E40EA61B4C1417AAB17B9FBFA2B1FD30609A50001D1B9B70"
+                   },
+                   {
+                       "file":  "finance-desktop-1440-empty-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D4ECCC430FE2D8228F0321A9DA395FC17FE5C44775C1B337E60AB6CC8E70A154"
+                   },
+                   {
+                       "file":  "finance-desktop-1440-populated-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "7DAAF3492AC4928F3E9BD884E4BD628070D04701C6C52E47874447D1329162A0"
+                   },
+                   {
+                       "file":  "finance-desktop-1440-populated-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E98AAAB50DA7253788C6269B13570A0DB7026830BD86BE271F0677DDF4EF6846"
+                   },
+                   {
+                       "file":  "finance-desktop-1920-empty-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E59654CBB3585EFC8FDCC4A81C0EE3DBFFB10A65A7195845A5000829C458BCA3"
+                   },
+                   {
+                       "file":  "finance-desktop-1920-empty-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "70969BB865280938AF85A784985299A037F2BD47D93A30D3358C91B7B87E4492"
+                   },
+                   {
+                       "file":  "finance-desktop-1920-populated-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D50ED4C7C62B08E0570E8850B44795F3357D1730BDC70EB1233088B1B3B9F5E7"
+                   },
+                   {
+                       "file":  "finance-desktop-1920-populated-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "70219A1C555036627AB7C9F671D572ACBD8E0FAE3A9B2E6BD4A6394992A9879A"
+                   },
+                   {
+                       "file":  "finance-laptop-1024-empty-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "71E4CA979A9039E8A1E1166634CD0472191DAF4A5161B673D4FBF055141668D4"
+                   },
+                   {
+                       "file":  "finance-laptop-1024-empty-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "E007074561C1833801E866977ECA91F41F09DD383A7964843AC4FB972D505B1A"
+                   },
+                   {
+                       "file":  "finance-laptop-1024-populated-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F4AE4E407905A7F4FD9AD4B9851B018784F8FD28EA643614486CE49C9804A6B7"
+                   },
+                   {
+                       "file":  "finance-laptop-1024-populated-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "4C312C7C72D0EB7F2190E7746DE158C818092B7EE8215DD32D79F7717F1CEA5E"
+                   },
+                   {
+                       "file":  "finance-mobile-360-empty-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "101D6D907D21B1F1A999CD7FB1E4F293DB755ADB5804B5A6D60625DA75D1E34C"
+                   },
+                   {
+                       "file":  "finance-mobile-360-empty-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "AAE98627EEAE6C662433DDB7B965B64C3F19FBF40DC2A4C9DD0E2B394E1C91DD"
+                   },
+                   {
+                       "file":  "finance-mobile-360-populated-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "B5DA0363F0A297E37BC2F861D13501E5EB47B1079F842DF79EC617D8DD0864AD"
+                   },
+                   {
+                       "file":  "finance-mobile-360-populated-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "393BBACBEC995CDB2A7807270D102DD0BE6788E56F7EFC106745C492FD6F9889"
+                   },
+                   {
+                       "file":  "finance-mobile-390-empty-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "B45792B208C5EA251D1836D891A6A69406CB0362A7F7BF08EBC9059F1F1DAD4E"
+                   },
+                   {
+                       "file":  "finance-mobile-390-empty-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "D00D360B1722E32A6B7D6627DB57C26FD0E79FFB45EAB00C70337065B7C65B8E"
+                   },
+                   {
+                       "file":  "finance-mobile-390-populated-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "8F253A82382BB9855AC0923F7CAEBB447CBFABEFF8180FE3252B4B676382414F"
+                   },
+                   {
+                       "file":  "finance-mobile-390-populated-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "30A67F4823827200783A9591251274B49841ECCCEBBD971BB5889DA5778A63E3"
+                   },
+                   {
+                       "file":  "finance-tablet-768-empty-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "F1ACFD27EC3FFB90E222678558F108474BA187FD05AE96A9553CF520FFD5B7D3"
+                   },
+                   {
+                       "file":  "finance-tablet-768-empty-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "4C5979AC0BA1D21C30AC58BD323B68F5B86138F508312360FF8EC4EED03E50A2"
+                   },
+                   {
+                       "file":  "finance-tablet-768-populated-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "A47EC132EDD19BDACFD99B07F4076BF4A8E44BDEDBE35C852EB6D66A83269134"
+                   },
+                   {
+                       "file":  "finance-tablet-768-populated-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Finance",
+                       "result":  "PASS: mocked browser state captured",
+                       "sha256":  "8FF395F3E44ADC789E45FC180E89A46D6DAFEE44D38A7E00DB3FD7A5BCF078C8"
+                   }
+               ]
+}

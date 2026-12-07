@@ -1,0 +1,153 @@
+{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI working tree",
+    "command":  "npx playwright test tests/e2e/payment_methods_presentation.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/payment-methods-continuation-20261127-r1",
+    "result":  "13 passed",
+    "api_fixtures":  "Saved methods and failures mocked; no card operation submitted",
+    "images":  [
+                   {
+                       "file":  "payment-methods-desktop-1440-empty-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "04C54D6ED96B62B6E7E2642D4D0CBB2F87FBEEE0D60AA5B7C15A32E8031E4F02"
+                   },
+                   {
+                       "file":  "payment-methods-desktop-1440-empty-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "22C802F4424239B1262CCE797FB8914D7EF13ABAF7F5191B6214D79165269BCA"
+                   },
+                   {
+                       "file":  "payment-methods-desktop-1440-saved-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "E82BF7BDD11E2E55141DD682A95B84B05284DC5CEE426F6A25986CE78CDD1C11"
+                   },
+                   {
+                       "file":  "payment-methods-desktop-1920-empty-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "7FD0F153B5D9A989A167AF113FB97630F9C15C456DCA6B5F83CAA9650EEE28C8"
+                   },
+                   {
+                       "file":  "payment-methods-desktop-1920-empty-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "72CB8E6CE0E4905954F3162FE4DD65EA8DC31D59500698FD0A2122B4C5F4E9F9"
+                   },
+                   {
+                       "file":  "payment-methods-desktop-1920-saved-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "780BFCA9DC6A2756614E3B79BD7C73C7C530A3180A5DA3AB72430CED9EBF64A1"
+                   },
+                   {
+                       "file":  "payment-methods-laptop-1024-empty-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "4C6C6ADAAE21D2290FCB5A737B28F0EE455AC880236FB8441896694097376AB7"
+                   },
+                   {
+                       "file":  "payment-methods-laptop-1024-empty-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "427FC59BA0C8103878EF4DB1287F0EBB7F071DA0A90FABA5B4313A4385C8DE16"
+                   },
+                   {
+                       "file":  "payment-methods-laptop-1024-saved-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "C04F63939BFB0E2F81739BD880F0A2B3A8E0DE76A89ABC631260EE30331CD1B9"
+                   },
+                   {
+                       "file":  "payment-methods-mobile-360-empty-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "5A6D877A40A5E10009B7A406D31F6B954983147F20B0EDED1432DF339C947116"
+                   },
+                   {
+                       "file":  "payment-methods-mobile-360-empty-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "044EDD658256787F2CDCE7B530605A54B1D5E84BFC57A35EB2A5CD2C7B1A5C76"
+                   },
+                   {
+                       "file":  "payment-methods-mobile-360-saved-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "380D610C54E58DAA8254D0CDE7036489BA82CEC182515426C08C65BA43E56041"
+                   },
+                   {
+                       "file":  "payment-methods-mobile-390-empty-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "01AEA8C55593E42AE7465F213A1D1380C65D60C6B5C0485BB371492D2D695B0E"
+                   },
+                   {
+                       "file":  "payment-methods-mobile-390-empty-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "99E7542CEAFC08B95D73DCF4D61CA4CD94766693EBDA9A450F40B7778C37F3F3"
+                   },
+                   {
+                       "file":  "payment-methods-mobile-390-saved-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "BCFADE43C144D5C715AFC5FDDAF21A8BFFE84E87872B31440D6BAAA8FA2F499C"
+                   },
+                   {
+                       "file":  "payment-methods-tablet-768-empty-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "6C5C2A921EADDE51564D203119B35104B119A9BD8E0789B65878210C177167C5"
+                   },
+                   {
+                       "file":  "payment-methods-tablet-768-empty-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "F3E11C460170DCA6C08E7D2CFF96FF34E90B08301799C49737C404BA2F176C13"
+                   },
+                   {
+                       "file":  "payment-methods-tablet-768-saved-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "route":  "Payment Methods",
+                       "result":  "PASS: presentation-only mocked browser state captured",
+                       "sha256":  "C21D85FCF424DB1F07D19CEBA8CA35028BB356120FF97CBF571B8C92C0B8CBC7"
+                   }
+               ]
+}

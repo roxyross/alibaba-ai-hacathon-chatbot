@@ -1,0 +1,212 @@
+﻿{
+    "batch":  "ui-redesign-batch3-workspaces-20261204",
+    "generatedAt":  "2026-12-04T20:39:35.5402774+05:00",
+    "count":  41,
+    "screenshots":  [
+                        {
+                            "file":  "code-studio-desktop-1440-dark.png",
+                            "bytes":  70763,
+                            "sha256":  "b5dbbd2b8c83ba336f49893f5ec72862cb176518bee98f538921fd1aec88dbe0"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1440-light.png",
+                            "bytes":  70611,
+                            "sha256":  "63f8decdd204b493d105f0061e522928586675465eee5aa6670c04c601c15486"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1920-dark.png",
+                            "bytes":  74558,
+                            "sha256":  "f0c4e649b7dc8893b8f022506a5909d944167b187b6b1bba677103dec033138c"
+                        },
+                        {
+                            "file":  "code-studio-desktop-1920-light.png",
+                            "bytes":  73977,
+                            "sha256":  "2c8d84a29b497d695811ed258d6604235d11d8f25e35e6367f1e79e1f10edab0"
+                        },
+                        {
+                            "file":  "code-studio-laptop-1024-dark.png",
+                            "bytes":  61907,
+                            "sha256":  "7152896776b3bc2c05d926c29e23abce70901e0dba955906924db12c0d5d1771"
+                        },
+                        {
+                            "file":  "code-studio-laptop-1024-light.png",
+                            "bytes":  62250,
+                            "sha256":  "1daf4f020168b84eb3ae730708b7ae0e6ecddc142e8f797a91ffd89d7aafa759"
+                        },
+                        {
+                            "file":  "code-studio-mobile-360-agent.png",
+                            "bytes":  31459,
+                            "sha256":  "ca1b155c2e56c18977a1341698972e9618e0d6478354e51daad84eb982fe3d19"
+                        },
+                        {
+                            "file":  "code-studio-mobile-360-dark.png",
+                            "bytes":  7559,
+                            "sha256":  "ded2ed8885885a9787215f4bbee3d48cac7ac139155c3ff9e344ee9630804df3"
+                        },
+                        {
+                            "file":  "code-studio-mobile-360-light.png",
+                            "bytes":  21171,
+                            "sha256":  "e6c97ae21703d221f24572a0d25561d4f95168e4ab898856b17080bb6a542107"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-agent.png",
+                            "bytes":  31875,
+                            "sha256":  "09890292e9f5a5de5bdc996793844d65021c9d3fd740f271c583c52e021ca784"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-dark.png",
+                            "bytes":  7904,
+                            "sha256":  "c926102a5e9ca15dba39179f02d4db3483070c60bbe99e8ff23bbe9e6584c013"
+                        },
+                        {
+                            "file":  "code-studio-mobile-390-light.png",
+                            "bytes":  21818,
+                            "sha256":  "f7fa8623aa9988d0539e85ac9639908eeb44d65ce08a195ee07f4d2b33632d2c"
+                        },
+                        {
+                            "file":  "code-studio-resizable-panels.png",
+                            "bytes":  70688,
+                            "sha256":  "b2f261b1736ec71f523efe50ab3350cf105ff971bee458df41bf7065c8d8efa8"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-agent.png",
+                            "bytes":  40415,
+                            "sha256":  "ae19102c93c6e927b77c70c9d42c2463840e17fc1f416e3913786b4e914ff883"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-dark.png",
+                            "bytes":  20496,
+                            "sha256":  "38832b01a9d394a796d2a175bf8a72a59021c837db2bb37f6a71ef42210fa564"
+                        },
+                        {
+                            "file":  "code-studio-tablet-768-light.png",
+                            "bytes":  28744,
+                            "sha256":  "525c75106a74e0a08c1ff06f467cf2883334226566eab82f26194f7a34dbece9"
+                        },
+                        {
+                            "file":  "code-studio-terminal-rejected-command.png",
+                            "bytes":  72160,
+                            "sha256":  "d66707d4a4a2f2c969342caccbc35c52849deb0479997f700b442fb926dca598"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-dark-empty.png",
+                            "bytes":  60158,
+                            "sha256":  "7f986d6047c0e61b7d4230f4780cc7c27365ee944343517d735ad08902fb45d2"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light.png",
+                            "bytes":  58699,
+                            "sha256":  "fdf54260659c89557fc65a3d8bd168e1821831853b772bb4cd8259a37cb025f7"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light-empty.png",
+                            "bytes":  57904,
+                            "sha256":  "e48bacbae5430f9ae7f3a6649498d0b3c429f39822d101b7b8c290fcc07be938"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-dark-empty.png",
+                            "bytes":  63865,
+                            "sha256":  "50a7e8134f3399d82d491d1a559a2c66b3164a3aa4beb6e4424d37b42e27fde3"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light.png",
+                            "bytes":  62401,
+                            "sha256":  "c2faa22932dd99060d538bdbe3809f5e49a6caf25e7f18672dbcdfd5325c7c8b"
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light-empty.png",
+                            "bytes":  61224,
+                            "sha256":  "c214f9c158c6bf8032cbea94f1fb7dac6e674d70919922076d776f6bcaa495e8"
+                        },
+                        {
+                            "file":  "device-hub-enrollment-without-issued-token.png",
+                            "bytes":  132260,
+                            "sha256":  "44f9dd80b96c3719091f17fc6e81ef1d66dde23ae52080626d18d836c6be4980"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-dark-empty.png",
+                            "bytes":  55321,
+                            "sha256":  "4c80de878e01296a09a0ab0f54e309d3d75e63dc015c715d1bfe3805e7df46b9"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light.png",
+                            "bytes":  53611,
+                            "sha256":  "76107ba1430712594dd008b9eab3d599a516297817ef640a3809d8317572aec4"
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light-empty.png",
+                            "bytes":  53613,
+                            "sha256":  "ba60f07ac172a4d71a2bb2cc1536e59a81eac87cba0a1dfc2aa1f08702dbe8f8"
+                        },
+                        {
+                            "file":  "device-hub-list-error-mobile-390.png",
+                            "bytes":  47377,
+                            "sha256":  "9b78847d834bac71a8cbdbdaef239ba5e7e2c9e52dd80fa8e44f14f689f19bc2"
+                        },
+                        {
+                            "file":  "device-hub-list-error-mobile-390-dark.png",
+                            "bytes":  44768,
+                            "sha256":  "b41132703259baba7690e1e21e2e2ddd61dafbc1d374dd552f155023d5a0991a"
+                        },
+                        {
+                            "file":  "device-hub-list-recovered-mobile-390.png",
+                            "bytes":  43742,
+                            "sha256":  "f2aa7c51c15c64d423af5fd5c238d0c4618c9b674694315e7f43bfdf07718004"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-dark-empty.png",
+                            "bytes":  39487,
+                            "sha256":  "43a665b502c284b8e0bcb4fbf8dc6bd930efc00907fc468fad0f80fd66441bb8"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light.png",
+                            "bytes":  38265,
+                            "sha256":  "92e864bfd3277a1efbbe08080bc0ea557b0060fe66e59a3130415b5fbdddd4d4"
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light-empty.png",
+                            "bytes":  28480,
+                            "sha256":  "2429f9685659e3a9dc5e3cc55df365ec14b9c49f0447abbcdfba79ec6d2b968a"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-dark-empty.png",
+                            "bytes":  41696,
+                            "sha256":  "7ab42e3384a3d9fb5a485b2a6ecee14fe82127b35c294650c9941c37194a2db2"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light.png",
+                            "bytes":  41855,
+                            "sha256":  "e251f346287651b6827ee1a75ca8734e8fdee49556f5b3cf4bdc42ff14d3705c"
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light-empty.png",
+                            "bytes":  40500,
+                            "sha256":  "5e797af2e1cf2a5d10ce0ecb47b782bb0fdfbaddde40891356148ec52f521ec3"
+                        },
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry.png",
+                            "bytes":  67788,
+                            "sha256":  "aece56fd8cf17f5f13c17b8f41598c09d68d7a26b882ef70cb2c186347114647"
+                        },
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry-dark.png",
+                            "bytes":  69070,
+                            "sha256":  "78be5dee9cab5ca3ae3bf656cbf0ceee86efd342a537369eac4d500fc94b4c46"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-dark-empty.png",
+                            "bytes":  52152,
+                            "sha256":  "4af07e7862ba329184e42d35f71c8d993b3f4fbde016e86cc0ab64bd5beda880"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light.png",
+                            "bytes":  50445,
+                            "sha256":  "b179fc31c8620a3f6fdc8cf2fe5baef53114c8fc4ce18060beb898bf9381bedc"
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light-empty.png",
+                            "bytes":  50590,
+                            "sha256":  "e979989101fc6cc693eba17a285b02f049b791a947ffeb1f506a2c44653d1a4e"
+                        }
+                    ]
+}

@@ -248,6 +248,34 @@
   position: relative;
 }
 
+.ide-panel-resize-handle {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 6px;
+  width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+}
+
+.ide-panel-resize-handle::after {
+  position: absolute;
+  inset: 0 2px;
+  content: '';
+  background: transparent;
+  transition: background-color 120ms ease;
+}
+
+.ide-panel-resize-handle:hover::after,
+.ide-panel-resize-handle:focus-visible::after {
+  background: var(--color-accent, #0d9488);
+}
+
+.ide-panel-resize-handle:focus-visible {
+  outline: 2px solid var(--color-accent, #0d9488);
+  outline-offset: -2px;
+}
+
 /* Activity Bar */
 .ide-activity-bar {
   width: 48px;
@@ -307,7 +335,8 @@
 
 /* Sidebar */
 .ide-sidebar {
-  width: 260px;
+  width: var(--ide-sidebar-width, 260px);
+  flex: 0 0 var(--ide-sidebar-width, 260px);
   background: var(--roxy-surface-card, #ffffff);
   border-right: 1px solid var(--roxy-border, #e2e8f0);
   display: flex;
@@ -660,7 +689,8 @@
 /* ─── 4. RIGHT PANEL: ROXY CODING AGENT ───────────────────────────────────── */
 
 .ide-agent-panel {
-  width: 380px;
+  width: var(--ide-agent-width, 380px);
+  flex: 0 0 var(--ide-agent-width, 380px);
   background: var(--roxy-surface-card, #ffffff);
   border-left: 1px solid var(--roxy-border, #e2e8f0);
   display: flex;
@@ -1280,29 +1310,64 @@
 }
 
 @media (max-width: 768px) {
+  .code-studio-root {
+    min-width: 0;
+  }
   .ide-activity-bar {
     display: none;
   }
   .ide-sidebar {
+    display: none;
     position: absolute;
     top: 48px;
     bottom: 52px;
     left: 0;
     width: 80%;
+    flex: 0 0 80%;
     z-index: 60;
     box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
   }
   .ide-agent-panel {
+    display: none;
     position: absolute;
     top: 48px;
     bottom: 52px;
     right: 0;
     width: 85%;
+    flex: 0 0 85%;
     z-index: 60;
     box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15);
   }
   .ide-mobile-nav {
     display: flex;
+  }
+  .ide-panel-resize-handle {
+    display: none;
+  }
+  .ide-mobile-nav button {
+    min-width: 64px;
+    min-height: 44px;
+  }
+  .ide-bottom-panel {
+    display: none;
+  }
+  .code-studio-root--mobile-files .ide-sidebar,
+  .code-studio-root--mobile-agent .ide-agent-panel {
+    display: flex;
+  }
+  .code-studio-root--mobile-files .ide-editor-container,
+  .code-studio-root--mobile-agent .ide-editor-container,
+  .code-studio-root--mobile-terminal .ide-editor-container {
+    display: none;
+  }
+  .code-studio-root--mobile-terminal .ide-workspace-body {
+    display: none;
+  }
+  .code-studio-root--mobile-terminal .ide-bottom-panel {
+    display: flex;
+    flex: 1;
+    height: auto;
+    min-height: 0;
   }
   .ide-command-search span {
     display: none;

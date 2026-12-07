@@ -1,0 +1,102 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Payment Methods",
+    "command":  "npx playwright test tests/e2e/payment_methods_presentation.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/payment-methods-continuation-20261127-r2",
+    "result":  "13 passed",
+    "environment":  "Playwright Chromium; payment APIs are fixtures; no card data or payment action submitted",
+    "inspected":  [
+                      "mobile-390 populated saved-card presentation"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "payment-methods-desktop-1440-empty-dark.png",
+                            "sha256":  "87683BDA70871EB7370323DC0A359869B3EB443692CA016747A31967D3C522A4",
+                            "bytes":  103258
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1440-empty-light.png",
+                            "sha256":  "5124E76EFAC04D30B4F2FF25339CADB53F5052AFFC3860054A28D1F1C55BE63E",
+                            "bytes":  108248
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1440-saved-light.png",
+                            "sha256":  "E82BF7BDD11E2E55141DD682A95B84B05284DC5CEE426F6A25986CE78CDD1C11",
+                            "bytes":  186661
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1920-empty-dark.png",
+                            "sha256":  "BDE5F79B0425CD6C3168002063592C4B29FD1D19BB39C08FCAB9BCAE71F054CC",
+                            "bytes":  108083
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1920-empty-light.png",
+                            "sha256":  "72CB8E6CE0E4905954F3162FE4DD65EA8DC31D59500698FD0A2122B4C5F4E9F9",
+                            "bytes":  114140
+                        },
+                        {
+                            "file":  "payment-methods-desktop-1920-saved-light.png",
+                            "sha256":  "780BFCA9DC6A2756614E3B79BD7C73C7C530A3180A5DA3AB72430CED9EBF64A1",
+                            "bytes":  204026
+                        },
+                        {
+                            "file":  "payment-methods-laptop-1024-empty-dark.png",
+                            "sha256":  "1ED8A27209A4AD6B1AEF28CE5B1367963EB9A4D27E811DAC48E628F74D084323",
+                            "bytes":  85255
+                        },
+                        {
+                            "file":  "payment-methods-laptop-1024-empty-light.png",
+                            "sha256":  "ECC104B8EBCEA443854BDB3035B3DBF3ABDF94AD84D9EB78AD1269677EC972C6",
+                            "bytes":  87942
+                        },
+                        {
+                            "file":  "payment-methods-laptop-1024-saved-light.png",
+                            "sha256":  "C04F63939BFB0E2F81739BD880F0A2B3A8E0DE76A89ABC631260EE30331CD1B9",
+                            "bytes":  164267
+                        },
+                        {
+                            "file":  "payment-methods-mobile-360-empty-dark.png",
+                            "sha256":  "8AA4983AA13818E00CDF7E528EAE945E8BBBC3AF7559A6914EF83B0F6E963DD9",
+                            "bytes":  37921
+                        },
+                        {
+                            "file":  "payment-methods-mobile-360-empty-light.png",
+                            "sha256":  "044EDD658256787F2CDCE7B530605A54B1D5E84BFC57A35EB2A5CD2C7B1A5C76",
+                            "bytes":  39240
+                        },
+                        {
+                            "file":  "payment-methods-mobile-360-saved-light.png",
+                            "sha256":  "43EDC9A69BEBBEB68B41339B072B93D652F2BD1A56C139D1B16A65537FE0E2F3",
+                            "bytes":  79373
+                        },
+                        {
+                            "file":  "payment-methods-mobile-390-empty-dark.png",
+                            "sha256":  "A0D2A6B822D118AE793A682021D45503A1A80C9ADA731228FEB18FED416FBADC",
+                            "bytes":  39893
+                        },
+                        {
+                            "file":  "payment-methods-mobile-390-empty-light.png",
+                            "sha256":  "4CB0170E2924E9E9927FCA7746958D9117F7BDFCC0764CC31F7CC88E4A829205",
+                            "bytes":  41064
+                        },
+                        {
+                            "file":  "payment-methods-mobile-390-saved-light.png",
+                            "sha256":  "ADEBF610A518EC9DED7BCAA8A6C88AFE5209B1F39302BCBC1F67CBF8652C1E83",
+                            "bytes":  88364
+                        },
+                        {
+                            "file":  "payment-methods-tablet-768-empty-dark.png",
+                            "sha256":  "1099CDEFE37F58184FB28711EF869F3BBF50FD60EAA469E905EA6808C6469B76",
+                            "bytes":  54904
+                        },
+                        {
+                            "file":  "payment-methods-tablet-768-empty-light.png",
+                            "sha256":  "CF74702A66583A04788289ADC17E26DE3280C24664E695E39E719911C67B94B8",
+                            "bytes":  61949
+                        },
+                        {
+                            "file":  "payment-methods-tablet-768-saved-light.png",
+                            "sha256":  "DE7F15D1E41C9E660BC5462AD67444876A8B12B6790A31905961237542D1A4EF",
+                            "bytes":  144992
+                        }
+                    ]
+}

@@ -1,13 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-// Required 11-viewport matrix per Section 4 specifications
+// Required 13-viewport matrix per responsive acceptance criteria
 const REQUIRED_VIEWPORTS = [
   { name: 'mobile-compact-320', width: 320, height: 568, isTouch: true },
+  { name: 'mobile-tall-320', width: 320, height: 740, isTouch: true },
   { name: 'mobile-android-360', width: 360, height: 800, isTouch: true },
   { name: 'mobile-iphone-375', width: 375, height: 812, isTouch: true },
   { name: 'mobile-iphone-pro-390', width: 390, height: 844, isTouch: true },
   { name: 'mobile-iphone-max-430', width: 430, height: 932, isTouch: true },
   { name: 'tablet-portrait-768', width: 768, height: 1024, isTouch: true },
+  { name: 'tablet-tall-820', width: 820, height: 1180, isTouch: true },
   { name: 'tablet-landscape-1024', width: 1024, height: 768, isTouch: false },
   { name: 'laptop-small-1280', width: 1280, height: 800, isTouch: false },
   { name: 'laptop-common-1366', width: 1366, height: 768, isTouch: false },
@@ -15,8 +17,12 @@ const REQUIRED_VIEWPORTS = [
   { name: 'desktop-hd-1920', width: 1920, height: 1080, isTouch: false },
 ];
 
-test.describe('Responsive Viewport Matrix Audit (11 Viewports)', () => {
+test.describe('Responsive Viewport Matrix Audit (13 Viewports)', () => {
   test.beforeEach(async ({ page }) => {
+    await page.route('**/api/v1/**', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+    });
+
     // Intercept API routes with deterministic test fixtures
     await page.route('**/api/v1/sessions**', async (route) => {
       await route.fulfill({
@@ -48,7 +54,7 @@ test.describe('Responsive Viewport Matrix Audit (11 Viewports)', () => {
       });
     });
 
-    await page.route('**/api/v1/reminders*', async (route) => {
+    await page.route('**/api/v1/reminders/**', async (route) => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -56,7 +62,11 @@ test.describe('Responsive Viewport Matrix Audit (11 Viewports)', () => {
       });
     });
 
-    await page.route('**/api/v1/devices*', async (route) => {
+    await page.route('**/api/v1/devices/register', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'test-device' }) });
+    });
+
+    await page.route('**/api/v1/devices', async (route) => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -64,7 +74,7 @@ test.describe('Responsive Viewport Matrix Audit (11 Viewports)', () => {
       });
     });
 
-    await page.route('**/api/v1/settings*', async (route) => {
+    await page.route('**/api/v1/settings/**', async (route) => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -131,16 +141,20 @@ test.describe('Responsive Viewport Matrix Audit (11 Viewports)', () => {
   });
 
   for (const vp of REQUIRED_VIEWPORTS) {
-    test(`renders cleanly without horizontal overflow on ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
+    test(`renders cleanly without horizontal overflow on ${vp.name} (${vp.width}x${vp.height})`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
 
       // Track console errors
       const consoleErrors: string[] = [];
+      const pageErrors: string[] = [];
+      const failedRequests: string[] = [];
       page.on('console', (msg) => {
         if (msg.type() === 'error') {
           consoleErrors.push(msg.text());
         }
       });
+      page.on('pageerror', (error) => pageErrors.push(error.message));
+      page.on('requestfailed', (request) => failedRequests.push(request.url()));
 
       await page.goto('/');
       await page.waitForLoadState('domcontentloaded');
@@ -167,6 +181,18 @@ test.describe('Responsive Viewport Matrix Audit (11 Viewports)', () => {
       const chatInput = page.locator('textarea, input[placeholder*="message"]').first();
       await expect(chatInput).toBeVisible({ timeout: 5000 });
 
+      // At short heights the scrollable empty state must not center its first
+      // content above the scrollport where keyboard and touch users cannot reach it.
+      const hero = page.locator('.chat-window__hero');
+      const heroBadge = page.locator('.chat-window__hero-badge');
+      if (await heroBadge.isVisible()) {
+        const heroBox = await hero.boundingBox();
+        const badgeBox = await heroBadge.boundingBox();
+        expect(heroBox).not.toBeNull();
+        expect(badgeBox).not.toBeNull();
+        expect(badgeBox!.y).toBeGreaterThanOrEqual(heroBox!.y - 1);
+      }
+
       // Verify touch targets on touch devices
       if (vp.isTouch) {
         const buttons = page.locator('.app__header button:visible, .chat-input button:visible');
@@ -181,12 +207,20 @@ test.describe('Responsive Viewport Matrix Audit (11 Viewports)', () => {
         }
       }
 
+      expect(consoleErrors).toEqual([]);
+      expect(pageErrors).toEqual([]);
+      expect(failedRequests).toEqual([]);
+
       // Save screenshot artifact for CI report
-      await page.screenshot({ path: `tests/e2e/screenshots/viewport-${vp.name}.png` });
+      await page.screenshot({ path: testInfo.outputPath(`viewport-${vp.name}.png`) });
     });
 
     test(`modal overlays render within bounds on ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
+      const pageErrors: string[] = [];
+      const failedRequests: string[] = [];
+      page.on('pageerror', (error) => pageErrors.push(error.message));
+      page.on('requestfailed', (request) => failedRequests.push(request.url()));
       await page.goto('/');
       await page.waitForLoadState('domcontentloaded');
 
@@ -224,6 +258,9 @@ test.describe('Responsive Viewport Matrix Audit (11 Viewports)', () => {
         }
         await expect(page.locator('.settings-overlay')).toHaveCount(0, { timeout: 5000 });
       }
+
+      expect(pageErrors).toEqual([]);
+      expect(failedRequests).toEqual([]);
     });
   }
 });

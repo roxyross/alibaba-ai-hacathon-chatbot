@@ -111,18 +111,21 @@ export function useDocumentUpload(options: UseDocumentUploadOptions = {}) {
 
   const listDocuments = useCallback(
     async (): Promise<UploadedDocument[]> => {
-      if (!accessToken) return [];
+      if (!accessToken) throw new Error('Sign in to view the document library.');
 
       try {
         const response = await fetch(`${runtimeUrl}${RUNTIME_DOCS_PATH}`, {
           headers: { Authorization: `Bearer ${accessToken}` },
         });
 
-        if (!response.ok) return [];
+        if (!response.ok) throw new Error('Unable to load documents from the document service.');
         const data = await response.json();
+        if (!Array.isArray(data.documents)) throw new Error('The document service returned an invalid library response.');
         return (data.documents ?? []) as UploadedDocument[];
-      } catch {
-        return [];
+      } catch (error) {
+        if (error instanceof Error && error.message.startsWith('Unable to load documents')) throw error;
+        if (error instanceof Error && error.message.startsWith('The document service returned')) throw error;
+        throw new Error('Unable to connect to the document service. Check your connection and retry.');
       }
     },
     [runtimeUrl, accessToken],

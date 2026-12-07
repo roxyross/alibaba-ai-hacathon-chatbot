@@ -34,6 +34,7 @@ export interface DeviceFleetPanelProps {
   onCreateEnrollmentToken: () => Promise<string | null>;
   onPingDevice: (deviceId: string) => Promise<void>;
   loading: boolean;
+  loadError?: string | null;
 }
 
 export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
@@ -45,6 +46,7 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
   onCreateEnrollmentToken,
   onPingDevice,
   loading,
+  loadError,
 }) => {
   const [showEnrollModal, setShowEnrollModal] = useState(false);
   const [generatedToken, setGeneratedToken] = useState<string | null>(null);
@@ -198,6 +200,39 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
       </div>
 
       {/* 2. Devices Grid */}
+      {loadError && devices.length > 0 && !loading && (
+        <div className="device-fleet__load-error" role="alert">
+          <p>Device refresh failed: {loadError}</p>
+          <button type="button" className="device-fleet__btn device-fleet__btn--secondary" onClick={onRefreshDevices}>Retry</button>
+        </div>
+      )}
+      {loading && devices.length === 0 ? (
+        <div className="device-fleet__empty-state" role="status" aria-live="polite">
+          <RefreshCw size={22} className="spin" aria-hidden="true" />
+          <p>Loading registered devices…</p>
+        </div>
+      ) : loadError && devices.length === 0 ? (
+        <section className="device-fleet__empty-state device-fleet__load-error" role="alert" aria-labelledby="device-fleet-error-title">
+          <h2 id="device-fleet-error-title">Devices could not be loaded</h2>
+          <p>{loadError}</p>
+          <button type="button" className="device-fleet__btn device-fleet__btn--primary" onClick={onRefreshDevices}>
+            <RefreshCw size={15} />
+            <span>Retry</span>
+          </button>
+        </section>
+      ) : devices.length === 0 ? (
+        <section className="device-fleet__empty-state" aria-labelledby="device-fleet-empty-title">
+          <div className="device-fleet__empty-icon" aria-hidden="true">
+            <Monitor size={24} />
+          </div>
+          <h2 id="device-fleet-empty-title">No devices connected</h2>
+          <p>Enroll a device to manage its applications, permissions, and screen state here.</p>
+          <button type="button" className="device-fleet__btn device-fleet__btn--primary" onClick={handleOpenEnroll}>
+            <Plus size={15} />
+            <span>Enroll Device</span>
+          </button>
+        </section>
+      ) : (
       <div className="device-fleet__grid">
         {devices.map((dev) => {
           const isSelected = selectedDevice?.id === dev.id;
@@ -242,7 +277,7 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
                       {(dev.os_platform || 'generic').toUpperCase()} ({dev.architecture || 'x86_64'})
                     </span>
                     <span className="device-fleet__device-ip">
-                      {dev.ip_address || '127.0.0.1'}
+                      {dev.ip_address || 'Address unavailable'}
                     </span>
                   </div>
                 </div>
@@ -273,12 +308,12 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
                     <span>CPU</span>
                   </div>
                   <div className="device-fleet__metric-val">
-                    {telemetry.cpu_percent !== undefined ? `${telemetry.cpu_percent}%` : '12%'}
+                    {telemetry.cpu_percent !== undefined ? `${telemetry.cpu_percent}%` : 'Unavailable'}
                   </div>
                   <div className="device-fleet__mini-progress">
                     <div
                       className="device-fleet__mini-fill device-fleet__mini-fill--cpu"
-                      style={{ width: `${Math.min(100, telemetry.cpu_percent || 12)}%` }}
+                      style={{ width: `${Math.min(100, telemetry.cpu_percent ?? 0)}%` }}
                     />
                   </div>
                 </div>
@@ -289,12 +324,12 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
                     <span>RAM</span>
                   </div>
                   <div className="device-fleet__metric-val">
-                    {telemetry.memory_percent !== undefined ? `${telemetry.memory_percent}%` : '38%'}
+                    {telemetry.memory_percent !== undefined ? `${telemetry.memory_percent}%` : 'Unavailable'}
                   </div>
                   <div className="device-fleet__mini-progress">
                     <div
                       className="device-fleet__mini-fill device-fleet__mini-fill--ram"
-                      style={{ width: `${Math.min(100, telemetry.memory_percent || 38)}%` }}
+                      style={{ width: `${Math.min(100, telemetry.memory_percent ?? 0)}%` }}
                     />
                   </div>
                 </div>
@@ -305,7 +340,7 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
                     <span>Storage</span>
                   </div>
                   <div className="device-fleet__metric-val">
-                    {telemetry.disk_free_gb !== undefined ? `${telemetry.disk_free_gb} GB` : '42 GB'}
+                    {telemetry.disk_free_gb !== undefined ? `${telemetry.disk_free_gb} GB` : 'Unavailable'}
                   </div>
                   <span className="device-fleet__metric-sub">Free Disk</span>
                 </div>
@@ -315,13 +350,13 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
               <div className="device-fleet__card-footer">
                 <div className="device-fleet__info-line">
                   <span className="device-fleet__info-label">Active Surface:</span>
-                  <span className="device-fleet__info-value" title={telemetry.active_window || 'Desktop Shell'}>
-                    {telemetry.active_window || 'Desktop Shell'}
+                  <span className="device-fleet__info-value" title={telemetry.active_window || 'Unavailable'}>
+                    {telemetry.active_window || 'Unavailable'}
                   </span>
                 </div>
                 <div className="device-fleet__info-line">
                   <span className="device-fleet__info-label">Hostname:</span>
-                  <span className="device-fleet__info-value">{dev.hostname}</span>
+                  <span className="device-fleet__info-value">{dev.hostname || 'Unavailable'}</span>
                 </div>
 
                 <div className="device-fleet__card-action-bar">
@@ -350,6 +385,7 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
           );
         })}
       </div>
+      )}
 
       {/* 3. Enrollment Modal */}
       {showEnrollModal && (
@@ -414,13 +450,15 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
                       <input
                         type="text"
                         readOnly
-                        value={generatedToken || 'roxy_enroll_demo_98af72bc44'}
+                        value={generatedToken ?? ''}
+                        placeholder="Generate a pairing token to continue"
                         className="device-fleet__token-input"
                       />
                       <button
                         type="button"
                         className="device-fleet__copy-btn"
                         onClick={handleCopyToken}
+                        disabled={!generatedToken}
                         title="Copy token to clipboard"
                       >
                         {copiedToken ? <Check size={16} /> : <Copy size={16} />}
@@ -436,9 +474,11 @@ export const DeviceFleetPanel: React.FC<DeviceFleetPanelProps> = ({
                 <div className="device-fleet__setup-instructions">
                   <h4>One-Line Terminal Daemon Setup:</h4>
                   <div className="device-fleet__code-block">
-                    <code>
-                      roxy-daemon enroll --token {generatedToken || 'roxy_enroll_token'} --server {window.location.origin}
-                    </code>
+                    {generatedToken ? (
+                      <code>roxy-daemon enroll --token {generatedToken} --server {window.location.origin}</code>
+                    ) : (
+                      <p>A pairing token is required to generate the daemon setup command.</p>
+                    )}
                   </div>
                   <h4>Mobile (Android / iOS Companion):</h4>
                   <p>

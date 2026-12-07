@@ -1,0 +1,105 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "run_date":  "2026-11-11",
+    "command":  "npx playwright test tests/e2e/new_task_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/new-task-redesign-final-20261111",
+    "result":  "6 passed",
+    "api_behavior":  "Mocked; no task session was launched",
+    "screenshots":  [
+                        {
+                            "file":  "task-desktop-1440-dark.png",
+                            "sha256":  "26DCF6918D0F44D556318DA12DE55337CEA306CB8E3439B2069CADFD5C48ECE6",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-desktop-1440-light.png",
+                            "sha256":  "B294D6AED70D632FA61AE501460E7C5C28BF316EBD714382C0650CEA075923AB",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-desktop-1920-dark.png",
+                            "sha256":  "8A3382E28352C47ABE4CE23580D261A84649DD763E8883B24268CDC3F1015795",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-desktop-1920-light.png",
+                            "sha256":  "CFD2390C8DFB631AA868C5FF4BFAC8183FEF332222850CCEC2DB36B415067DB0",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-laptop-1024-dark.png",
+                            "sha256":  "7BA536BB99FCA20A64A9663517F7075A37828C0CD9F434B32477C4B3D53293D8",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-laptop-1024-light.png",
+                            "sha256":  "0BC152F05613AE928A419CBA3BDA07296DE24E6FE7F5E4324E520B1F165E983D",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-mobile-360-dark.png",
+                            "sha256":  "1C7D8501211BB94D4F1FDD80C2B3078C7D48374E42167C823D1077EB85F1CBE4",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-mobile-360-light.png",
+                            "sha256":  "48104A5935CB739AEE0D331A3A8D536E73FD2838EE3C29E3EACF0A8F07740684",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-mobile-390-dark.png",
+                            "sha256":  "0187E6E6D58A13892F3B2ED28F1AA5CF572C18E4F0A167C3B886352E94FC5E01",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-mobile-390-light.png",
+                            "sha256":  "47D5A921D001FB8098D2B8F27500D28A80A5640FD86E80A7936AC1646017D47F",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-tablet-768-dark.png",
+                            "sha256":  "66FF9F7B5118C1D63E9C67F3BC694A927D69D45026809C530DCCF72478461A53",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "task-tablet-768-light.png",
+                            "sha256":  "6B63B2047D5F25EC40568638973A7FF9E7339B5ABDC039ABFE6AC18D38034431",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "/ (New Task dialog)",
+                            "result":  "PASS"
+                        }
+                    ]
+}

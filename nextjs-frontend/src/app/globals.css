@@ -1,14 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8faf9;
-  --foreground: #1e292b;
+  --background: #f7f5f2;
+  --foreground: #1a1816;
   --surface: #ffffff;
-  --surface-border: #e2e8f0;
-  --accent-teal: #0d9488;
-  --accent-teal-hover: #0f766e;
-  --accent-teal-subtle: #f0fdfa;
-  --muted-text: #64748b;
+  --surface-elevated: #fcfbfa;
+  --surface-muted: #efeae3;
+  --surface-border: #e5e1dc;
+  --accent-teal: #0f766e;
+  --accent-teal-hover: #0d9488;
+  --accent-teal-subtle: #e6f4f1;
+  --muted-text: #6b655d;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="dark"] {
+  --background: #0d1112;
+  --foreground: #eef2f1;
+  --surface: #141a1b;
+  --surface-elevated: #192123;
+  --surface-muted: #1e282a;
+  --surface-border: #263235;
+  --accent-teal: #2dd4bf;
+  --accent-teal-hover: #14b8a6;
+  --accent-teal-subtle: rgba(45, 212, 191, 0.14);
+  --muted-text: #94a3a0;
+  --nav-bg: rgba(20, 26, 27, 0.92);
 }
 
 body {
@@ -18,6 +35,180 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Global dark-theme harmonization across light-first route pages */
+html[data-theme="dark"] .bg-\[\#f8faf9\],
+html[data-theme="dark"] .bg-\[\#fbfaf8\],
+html[data-theme="dark"] .bg-\[\#f7f5f2\] {
+  background-color: var(--background) !important;
+  color: var(--foreground);
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/80,
+html[data-theme="dark"] .bg-white\/70 {
+  background-color: var(--surface) !important;
+  color: var(--foreground);
+}
+
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-100,
+html[data-theme="dark"] .bg-slate-200 {
+  background-color: var(--surface-muted) !important;
+}
+
+html[data-theme="dark"] .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+html[data-theme="dark"] .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+html[data-theme="dark"] .text-amber-800 {
+  color: #fcd34d !important;
+}
+
+html[data-theme="dark"] .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+html[data-theme="dark"] .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+html[data-theme="dark"] .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .bg-rose-50,
+html[data-theme="dark"] .bg-red-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+
+html[data-theme="dark"] .border-rose-200,
+html[data-theme="dark"] .border-red-200 {
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+
+html[data-theme="dark"] .text-rose-700,
+html[data-theme="dark"] .text-red-700 {
+  color: #fda4af !important;
+}
+
+html[data-theme="dark"] .bg-blue-50 {
+  background-color: rgba(56, 189, 248, 0.14) !important;
+}
+
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-100,
+html[data-theme="dark"] .border-slate-300 {
+  border-color: var(--surface-border) !important;
+}
+
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800 {
+  color: var(--foreground) !important;
+}
+
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-slate-600 {
+  color: #cbd5d3 !important;
+}
+
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-slate-400 {
+  color: var(--muted-text) !important;
+}
+
+html[data-theme="dark"] .bg-teal-50 {
+  background-color: var(--accent-teal-subtle) !important;
+}
+
+html[data-theme="dark"] .border-teal-200,
+html[data-theme="dark"] .border-teal-100 {
+  border-color: rgba(45, 212, 191, 0.28) !important;
+}
+
+/* Light-theme harmonization for dark-first studio pages (audit & memory) */
+html:not([data-theme="dark"]) .nx-studio-dark {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark header {
+  background-color: var(--nav-bg) !important;
+  border-color: var(--surface-border) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark h1,
+html:not([data-theme="dark"]) .nx-studio-dark h2,
+html:not([data-theme="dark"]) .nx-studio-dark h3,
+html:not([data-theme="dark"]) .nx-studio-dark header .text-white,
+html:not([data-theme="dark"]) .nx-studio-dark .nx-card .text-white {
+  color: var(--foreground) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark .bg-\[\#141d1d\],
+html:not([data-theme="dark"]) .nx-studio-dark .bg-\[\#141d1d\]\/80,
+html:not([data-theme="dark"]) .nx-studio-dark .bg-\[\#141d1d\]\/60,
+html:not([data-theme="dark"]) .nx-studio-dark .bg-\[\#141d1d\]\/50,
+html:not([data-theme="dark"]) .nx-studio-dark .bg-\[\#141d1d\]\/40,
+html:not([data-theme="dark"]) .nx-studio-dark .bg-\[\#1a2525\],
+html:not([data-theme="dark"]) .nx-studio-dark .bg-\[\#0c1111\],
+html:not([data-theme="dark"]) .nx-studio-dark .bg-\[\#0e1515\] {
+  background-color: var(--surface) !important;
+  color: var(--foreground) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark input,
+html:not([data-theme="dark"]) .nx-studio-dark select,
+html:not([data-theme="dark"]) .nx-studio-dark textarea {
+  background-color: var(--surface-elevated) !important;
+  color: var(--foreground) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark .border-\[\#273636\],
+html:not([data-theme="dark"]) .nx-studio-dark .border-\[\#1e2a2a\] {
+  border-color: var(--surface-border) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark .text-\[\#95a8a8\],
+html:not([data-theme="dark"]) .nx-studio-dark .text-slate-300,
+html:not([data-theme="dark"]) .nx-studio-dark .text-slate-400 {
+  color: var(--muted-text) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark .bg-emerald-950,
+html:not([data-theme="dark"]) .nx-studio-dark .bg-emerald-950\/40,
+html:not([data-theme="dark"]) .nx-studio-dark .bg-purple-950,
+html:not([data-theme="dark"]) .nx-studio-dark .bg-purple-950\/40 {
+  background-color: var(--accent-teal-subtle) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark .border-emerald-800,
+html:not([data-theme="dark"]) .nx-studio-dark .border-emerald-800\/60,
+html:not([data-theme="dark"]) .nx-studio-dark .border-purple-800,
+html:not([data-theme="dark"]) .nx-studio-dark .border-purple-800\/60 {
+  border-color: rgba(15, 118, 110, 0.32) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark .text-emerald-200,
+html:not([data-theme="dark"]) .nx-studio-dark .text-emerald-300,
+html:not([data-theme="dark"]) .nx-studio-dark .text-emerald-400,
+html:not([data-theme="dark"]) .nx-studio-dark .text-teal-400,
+html:not([data-theme="dark"]) .nx-studio-dark .text-purple-200,
+html:not([data-theme="dark"]) .nx-studio-dark .text-purple-300,
+html:not([data-theme="dark"]) .nx-studio-dark .text-purple-400,
+html:not([data-theme="dark"]) .nx-studio-dark .text-indigo-400 {
+  color: var(--accent-teal) !important;
+}
+
+html:not([data-theme="dark"]) .nx-studio-dark .text-rose-400 {
+  color: #be123c !important;
 }
 
 /* Custom scrollbars */
@@ -31,6 +222,9 @@ body {
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 9999px;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #334144;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;

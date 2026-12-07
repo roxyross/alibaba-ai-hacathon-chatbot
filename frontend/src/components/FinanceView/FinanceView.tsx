@@ -4,14 +4,12 @@ import './FinanceView.css';
 interface AccountItem {
   id: string;
   holder: string;
-  accountNumberFull: string;
   accountNumberMasked: string;
-  balanceUsd: number;
-  balancePkr: number;
-  budgetUsd: number;
-  budgetPkr: number;
+  balanceUsd: number | null;
+  balancePkr: number | null;
+  budgetUsd: number | null;
+  budgetPkr: number | null;
   provider: 'Plaid' | 'Raast (Deewan / PISP Mode)';
-  showNumber: boolean;
   showBalance: boolean;
 }
 
@@ -55,10 +53,13 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
   const [isListening, setIsListening] = useState(false);
   const [statementPeriod, setStatementPeriod] = useState<'day' | 'week' | 'month' | 'year'>('month');
   const fileUploadRef = useRef<HTMLInputElement>(null);
+  const financeActionsRef = useRef<HTMLDivElement>(null);
+  const financeActionsTriggerRef = useRef<HTMLButtonElement>(null);
 
   // Modals
   const [showRaastModal, setShowRaastModal] = useState(false);
   const [showPayModal, setShowPayModal] = useState(false);
+  const modalReturnFocusRef = useRef<HTMLElement | null>(null);
   const [isConnecting, setIsConnecting] = useState(false);
   const [isSendingChat, setIsSendingChat] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -78,14 +79,23 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
   const [chatMessages, setChatMessages] = useState<Array<{ sender: 'user' | 'assistant'; text: string }>>([
     {
       sender: 'assistant',
-      text: 'Finance Agent ready. Connected with Plaid and Raast (Deewan / PISP Mode). Ask me to audit expenses, transfer via Raast, or check statement trends.',
+      text: 'Finance workspace ready. Connect an account to see available activity, or ask about financial records available to your account.',
     },
   ]);
 
   const [accounts, setAccounts] = useState<AccountItem[]>([]);
   const [transactions, setTransactions] = useState<TransactionItem[]>([]);
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(Boolean(accessToken));
+
+  const openRaastModal = (trigger: HTMLElement | null) => {
+    modalReturnFocusRef.current = trigger;
+    setShowRaastModal(true);
+  };
+  const openPayModal = (trigger: HTMLElement | null) => {
+    modalReturnFocusRef.current = trigger;
+    setShowPayModal(true);
+  };
 
   const fetchFinance = async () => {
     if (!accessToken) {
@@ -111,17 +121,15 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
           setAccounts(
             sumData.accounts.map((a: any) => ({
               id: a.account_id || a.connection_id,
-              holder: a.name || a.institution || 'Operating Account',
-              accountNumberFull: `${(a.type || 'DEP').toUpperCase()}-${a.mask || '0000'}`,
-              accountNumberMasked: `••••••••${a.mask || '0000'}`,
-              balanceUsd: a.balance_usd ?? a.balance ?? 0,
-              balancePkr: a.balance_pkr ?? ((a.balance_usd ?? a.balance ?? 0) * 300),
-              budgetUsd: a.budget_usd ?? 5000,
-              budgetPkr: a.budget_pkr ?? 1500000,
+              holder: a.name || a.institution || 'Bank account',
+              accountNumberMasked: a.mask ? `••••${a.mask}` : 'Account number unavailable',
+              balanceUsd: typeof a.balance_usd === 'number' ? a.balance_usd : (typeof a.balance === 'number' ? a.balance : null),
+              balancePkr: typeof a.balance_pkr === 'number' ? a.balance_pkr : null,
+              budgetUsd: typeof a.budget_usd === 'number' ? a.budget_usd : null,
+              budgetPkr: typeof a.budget_pkr === 'number' ? a.budget_pkr : null,
               provider: a.provider === 'raast' || a.institution?.includes('Raast')
                 ? 'Raast (Deewan / PISP Mode)'
                 : 'Plaid',
-              showNumber: false,
               showBalance: true,
             }))
           );
@@ -178,6 +186,56 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
   useEffect(() => {
     fetchFinance();
   }, [accessToken, statementPeriod]);
+
+  useEffect(() => {
+    if (!showPlusMenu) return undefined;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowPlusMenu(false);
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!financeActionsRef.current?.contains(event.target as Node)) setShowPlusMenu(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [showPlusMenu]);
+
+  useEffect(() => {
+    if (!showRaastModal && !showPayModal) return undefined;
+    const dialog = document.querySelector<HTMLElement>('.fin-modal-card[role="dialog"]');
+    const focusable = () => dialog?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    focusable()?.[0]?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowRaastModal(false);
+        setShowPayModal(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      const returnFocus = modalReturnFocusRef.current;
+      if (returnFocus?.isConnected) window.requestAnimationFrame(() => returnFocus.focus());
+    };
+  }, [showRaastModal, showPayModal]);
 
   // Connect Plaid (Sandbox/Demo)
   const handleConnectPlaid = async () => {
@@ -440,12 +498,6 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
     }
   };
 
-  const toggleNumber = (id: string) => {
-    setAccounts((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, showNumber: !a.showNumber } : a))
-    );
-  };
-
   const toggleBalance = (id: string) => {
     setAccounts((prev) =>
       prev.map((a) => (a.id === id ? { ...a, showBalance: !a.showBalance } : a))
@@ -573,13 +625,13 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
           </button>
           <h1 className="fin-view__title">Finance</h1>
         </div>
-        <span className="fin-view__status-pill">Active</span>
+        <span className="fin-view__status-pill">Finance overview</span>
       </header>
 
       <div className="fin-view__body">
         {/* Notice Toast */}
         {notice && (
-          <div className={`finance-notice finance-notice--${notice.type}`}>
+          <div className={`finance-notice finance-notice--${notice.type}`} role={notice.type === 'error' ? 'alert' : 'status'}>
             <span>{notice.type === 'success' ? '✓' : '⚠️'}</span>
             <span className="finance-notice__text">{notice.text}</span>
             <button type="button" className="finance-notice__close" onClick={() => setNotice(null)}>×</button>
@@ -593,7 +645,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
             <div className="finance-auth-banner__body">
               <h4 className="finance-auth-banner__title">Guest Session Mode</h4>
               <p className="finance-auth-banner__desc">
-                Sign in to your account to securely link verified bank institutions via Plaid, initiate instant transfers on Pakistan's Raast PISP network, and manage multi-tenant transaction ledgers.
+                Sign in to view financial data and manage the bank connection options available to your account.
               </p>
             </div>
           </div>
@@ -601,7 +653,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
 
         {/* Error Banner */}
         {fetchError && (
-          <div className="finance-error-banner">
+          <div className="finance-error-banner" role="alert">
             <div className="finance-error-banner__content">
               <span className="finance-error-banner__icon">⚠️</span>
               <div>
@@ -625,7 +677,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
         </p>
 
         {/* Chat Messages */}
-        <div className="fin-view__chat-box">
+        <div className="fin-view__chat-box" role="log" aria-label="Finance conversation" aria-live="polite">
           {chatMessages.map((m, idx) => (
             <div key={idx} className={`fin-bubble fin-bubble--${m.sender}`}>
               {m.text}
@@ -635,18 +687,22 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
 
         {/* Chat input bar */}
         <div className="fin-view__input-bar">
-          <div className="fin-view__plus-wrap">
+          <div className="fin-view__plus-wrap" ref={financeActionsRef}>
             <button
+              ref={financeActionsTriggerRef}
               type="button"
               className="fin-view__plus-btn"
               onClick={() => setShowPlusMenu((v) => !v)}
               title="Finance Actions"
+              aria-label="Finance actions"
+              aria-expanded={showPlusMenu}
+              aria-controls="finance-actions-menu"
             >
               +
             </button>
 
             {showPlusMenu && (
-              <div className="fin-view__plus-menu">
+              <div className="fin-view__plus-menu" id="finance-actions-menu" role="group" aria-label="Finance actions">
                 <div className="plus-menu__header">Finance Actions</div>
                 <button
                   type="button"
@@ -662,7 +718,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
                   type="button"
                   className="plus-menu__item"
                   onClick={() => {
-                    setShowRaastModal(true);
+                    openRaastModal(financeActionsTriggerRef.current);
                     setShowPlusMenu(false);
                   }}
                 >
@@ -672,7 +728,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
                   type="button"
                   className="plus-menu__item"
                   onClick={() => {
-                    setShowPayModal(true);
+                    openPayModal(financeActionsTriggerRef.current);
                     setShowPlusMenu(false);
                   }}
                 >
@@ -731,7 +787,8 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
           <input
             type="text"
             className="fin-view__input"
-            placeholder="Ask about finances, balances, budgets, or statements..."
+            aria-label="Ask the Finance Agent"
+            placeholder="Ask about finances…"
             value={promptText}
             onChange={(e) => setPromptText(e.target.value)}
             onKeyDown={(e) => {
@@ -767,7 +824,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
         {/* Connected Accounts Section */}
         <div className="fin-section">
           <div className="fin-section__header-row">
-            <h2 className="fin-section__title">Connected Accounts (Plaid + Raast)</h2>
+            <h2 className="fin-section__title">Connected Accounts</h2>
             <div className="fin-section__actions">
               <button
                 type="button"
@@ -780,7 +837,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               <button
                 type="button"
                 className="fin-btn-action fin-btn-action--raast"
-                onClick={() => setShowRaastModal(true)}
+                onClick={(event) => openRaastModal(event.currentTarget)}
               >
                 🇵🇰 Link Raast (Deewan)
               </button>
@@ -788,7 +845,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
                 <button
                   type="button"
                   className="fin-btn-action fin-btn-action--pay"
-                  onClick={() => setShowPayModal(true)}
+                  onClick={(event) => openPayModal(event.currentTarget)}
                 >
                   ⚡ Instant Transfer
                 </button>
@@ -797,7 +854,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
           </div>
 
           <div className="fin-accounts-list">
-            {accounts.length === 0 ? (
+            {isLoading ? (
+              <div className="fin-empty-card" role="status">Loading account data…</div>
+            ) : accounts.length === 0 ? (
               <div className="fin-empty-card">
                 <div className="fin-empty-icon">🏦</div>
                 <h3 className="fin-empty-title">No bank accounts connected yet</h3>
@@ -816,7 +875,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
                   <button
                     type="button"
                     className="fin-btn-action fin-btn-action--raast"
-                    onClick={() => setShowRaastModal(true)}
+                    onClick={(event) => openRaastModal(event.currentTarget)}
                   >
                     Link Raast (Deewan)
                   </button>
@@ -832,17 +891,8 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
                     </div>
 
                     <div className="fin-account-row__number-wrap">
-                      <span className="fin-label">Account No:</span>
-                      <span className="fin-val">
-                        {acc.showNumber ? acc.accountNumberFull : acc.accountNumberMasked}
-                      </span>
-                      <button
-                        type="button"
-                        className="fin-toggle-btn"
-                        onClick={() => toggleNumber(acc.id)}
-                      >
-                        {acc.showNumber ? 'Hide' : 'Show'}
-                      </button>
+                      <span className="fin-label">Account ending:</span>
+                      <span className="fin-val">{acc.accountNumberMasked}</span>
                     </div>
                   </div>
 
@@ -851,7 +901,10 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
                       <span className="fin-label">Balance:</span>
                       <span className="fin-val-highlight">
                         {acc.showBalance
-                          ? `$${acc.balanceUsd.toLocaleString(undefined, { minimumFractionDigits: 2 })} / Rs ${acc.balancePkr.toLocaleString(undefined, { minimumFractionDigits: 0 })}`
+                          ? [
+                            acc.balanceUsd === null ? null : `$${acc.balanceUsd.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+                            acc.balancePkr === null ? null : `Rs ${acc.balancePkr.toLocaleString(undefined, { minimumFractionDigits: 0 })}`,
+                          ].filter(Boolean).join(' / ') || 'Balance unavailable'
                           : '••••••••'}
                       </span>
                       <button
@@ -863,7 +916,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
                       </button>
                     </div>
                     <div className="fin-budget-sub">
-                      Budget Limit: ${acc.budgetUsd.toLocaleString()} / Rs {acc.budgetPkr.toLocaleString()}
+                      {acc.budgetUsd === null && acc.budgetPkr === null
+                        ? 'Budget limit unavailable'
+                        : `Budget limit: ${acc.budgetUsd === null ? '' : `$${acc.budgetUsd.toLocaleString()}`}${acc.budgetUsd !== null && acc.budgetPkr !== null ? ' / ' : ''}${acc.budgetPkr === null ? '' : `Rs ${acc.budgetPkr.toLocaleString()}`}`}
                     </div>
                     <button
                       type="button"
@@ -909,10 +964,10 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               <button
                 type="button"
                 className="fin-action-btn"
-                onClick={() => alert('Statement share link copied to clipboard!')}
-                title="Share statement"
+                disabled
+                title="Statement sharing is unavailable"
               >
-                🔗 Share
+                🔗 Share unavailable
               </button>
             </div>
           </div>
@@ -925,7 +980,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               <span>Amount ($ & Rs)</span>
               <span>Actions</span>
             </div>
-            {transactions.length === 0 ? (
+            {isLoading ? (
+              <div className="fin-empty-card" role="status">Loading transactions…</div>
+            ) : transactions.length === 0 ? (
               <div className="fin-empty-card">
                 <div className="fin-empty-icon">💳</div>
                 <h3 className="fin-empty-title">No transactions recorded</h3>
@@ -966,7 +1023,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
         <div className="fin-section">
           <h2 className="fin-section__title">Financial Alerts & Monitoring</h2>
           <div className="fin-alerts-list">
-            {alerts.length === 0 ? (
+            {isLoading ? (
+              <div className="fin-empty-card" role="status">Loading alerts…</div>
+            ) : alerts.length === 0 ? (
               <div className="fin-empty-card">
                 <div className="fin-empty-icon">🔔</div>
                 <h3 className="fin-empty-title">No active spending alerts</h3>
@@ -1016,15 +1075,16 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
       {/* Raast Linking Modal */}
       {showRaastModal && (
         <div className="fin-modal-overlay" onClick={() => setShowRaastModal(false)}>
-          <div className="fin-modal-card" onClick={(e) => e.stopPropagation()}>
-            <h3 className="fin-modal-title">🇵🇰 Link Account via Raast (Deewan Mode)</h3>
+          <div className="fin-modal-card" role="dialog" aria-modal="true" aria-labelledby="finance-raast-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+            <h3 className="fin-modal-title" id="finance-raast-title">🇵🇰 Link Account via Raast (Deewan Mode)</h3>
             <p className="fin-modal-desc">
               Connect your Pakistani bank account for instant zero-fee transfers via State Bank of Pakistan's Raast gateway.
             </p>
             <form onSubmit={handleLinkRaast} className="fin-modal-form">
               <div className="fin-form-group">
-                <label>Bank Name</label>
+                <label htmlFor="finance-bank-name">Bank Name</label>
                 <select
+                  id="finance-bank-name"
                   value={raastBank}
                   onChange={(e) => setRaastBank(e.target.value)}
                   className="fin-form-input"
@@ -1041,8 +1101,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               </div>
 
               <div className="fin-form-group">
-                <label>Account Title</label>
+                <label htmlFor="finance-account-title">Account Title</label>
                 <input
+                  id="finance-account-title"
                   type="text"
                   value={raastTitle}
                   onChange={(e) => setRaastTitle(e.target.value)}
@@ -1053,8 +1114,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               </div>
 
               <div className="fin-form-group">
-                <label>International Bank Account Number (IBAN)</label>
+                <label htmlFor="finance-account-iban">International Bank Account Number (IBAN)</label>
                 <input
+                  id="finance-account-iban"
                   type="text"
                   value={raastIban}
                   onChange={(e) => setRaastIban(e.target.value)}
@@ -1065,8 +1127,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               </div>
 
               <div className="fin-form-group">
-                <label>Raast ID (Mobile Number or CNIC)</label>
+                <label htmlFor="finance-raast-id">Raast ID (Mobile Number or CNIC)</label>
                 <input
+                  id="finance-raast-id"
                   type="text"
                   value={raastId}
                   onChange={(e) => setRaastId(e.target.value)}
@@ -1095,15 +1158,16 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
       {/* Raast Payment Modal */}
       {showPayModal && (
         <div className="fin-modal-overlay" onClick={() => setShowPayModal(false)}>
-          <div className="fin-modal-card" onClick={(e) => e.stopPropagation()}>
-            <h3 className="fin-modal-title">⚡ Instant Raast Payment (PISP Mode)</h3>
+          <div className="fin-modal-card" role="dialog" aria-modal="true" aria-labelledby="finance-payment-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+            <h3 className="fin-modal-title" id="finance-payment-title">⚡ Instant Raast Payment (PISP Mode)</h3>
             <p className="fin-modal-desc">
               Execute real-time peer-to-peer or merchant settlements directly from your linked Pakistani accounts.
             </p>
             <form onSubmit={handlePayRaast} className="fin-modal-form">
               <div className="fin-form-group">
-                <label>Receiver Raast ID (Mobile / CNIC / IBAN)</label>
+                <label htmlFor="finance-payment-receiver">Receiver Raast ID (Mobile / CNIC / IBAN)</label>
                 <input
+                  id="finance-payment-receiver"
                   type="text"
                   value={payReceiver}
                   onChange={(e) => setPayReceiver(e.target.value)}
@@ -1114,8 +1178,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               </div>
 
               <div className="fin-form-group">
-                <label>Amount (PKR)</label>
+                <label htmlFor="finance-payment-amount">Amount (PKR)</label>
                 <input
+                  id="finance-payment-amount"
                   type="number"
                   value={payAmount}
                   onChange={(e) => setPayAmount(e.target.value)}
@@ -1130,8 +1195,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               </div>
 
               <div className="fin-form-group">
-                <label>Purpose / Description</label>
+                <label htmlFor="finance-payment-purpose">Purpose / Description</label>
                 <input
+                  id="finance-payment-purpose"
                   type="text"
                   value={payPurpose}
                   onChange={(e) => setPayPurpose(e.target.value)}

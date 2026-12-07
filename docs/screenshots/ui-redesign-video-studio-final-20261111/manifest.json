@@ -1,0 +1,165 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "date":  "2026-11-11",
+    "test_command":  "npx playwright test tests/e2e/video_studio_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/video-studio-redesign-final-20261111",
+    "browser":  "Playwright Chromium",
+    "backend":  "API responses mocked; no provider generation or upload",
+    "screenshots":  [
+                        {
+                            "file":  "video-studio-mobile-360-dark.png",
+                            "sha256":  "70e314e19bf6e3bb1bbbe37d846a1b06227e5b97ec81eb07b22e69173e194016",
+                            "viewport":  "mobile-360",
+                            "dimensions":  {
+                                               "height":  800,
+                                               "width":  360
+                                           },
+                            "theme":  "dark",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-mobile-360-light.png",
+                            "sha256":  "e26a49eb6fdc91491dacf3a759f4daff41c7dc72795aafa35fe469da1e61f9e8",
+                            "viewport":  "mobile-360",
+                            "dimensions":  {
+                                               "height":  800,
+                                               "width":  360
+                                           },
+                            "theme":  "light",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-desktop-1920-dark.png",
+                            "sha256":  "8fb355c0261600d84fb7c6da9f91add8a1b90b6827928abfcc499abf60f0e4ff",
+                            "viewport":  "desktop-1920",
+                            "dimensions":  {
+                                               "height":  1080,
+                                               "width":  1920
+                                           },
+                            "theme":  "dark",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-desktop-1920-light.png",
+                            "sha256":  "a59cd86e9ca95ac0689e18f8b38abb41ca3e5618d39f2e29863ac40623a3f1c4",
+                            "viewport":  "desktop-1920",
+                            "dimensions":  {
+                                               "height":  1080,
+                                               "width":  1920
+                                           },
+                            "theme":  "light",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-mobile-390-dark.png",
+                            "sha256":  "be79e8b6b8666e86c4d163bee26ba43801259b5a7cbf1e53d7feb6f4de6a8a1e",
+                            "viewport":  "mobile-390",
+                            "dimensions":  {
+                                               "height":  844,
+                                               "width":  390
+                                           },
+                            "theme":  "dark",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-mobile-390-light.png",
+                            "sha256":  "cbe3add0d9b975495d10633d6b2f91ae0b0fd3151555cf578e7ca4a0755063db",
+                            "viewport":  "mobile-390",
+                            "dimensions":  {
+                                               "height":  844,
+                                               "width":  390
+                                           },
+                            "theme":  "light",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-desktop-1440-dark.png",
+                            "sha256":  "c46926a808a782959468ac160a1b292639ae489a4a3bd3ef4c6bd14648216ed6",
+                            "viewport":  "desktop-1440",
+                            "dimensions":  {
+                                               "height":  900,
+                                               "width":  1440
+                                           },
+                            "theme":  "dark",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-desktop-1440-light.png",
+                            "sha256":  "6dfd2d130abad6cde43fd44263e269709fd9747e4162092e7432035d41bbecaf",
+                            "viewport":  "desktop-1440",
+                            "dimensions":  {
+                                               "height":  900,
+                                               "width":  1440
+                                           },
+                            "theme":  "light",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-tablet-768-dark.png",
+                            "sha256":  "f7e8dbf32755558c4c7c5310df8f0adb4fbc79d037a52e337072e6a896e3a803",
+                            "viewport":  "tablet-768",
+                            "dimensions":  {
+                                               "height":  1024,
+                                               "width":  768
+                                           },
+                            "theme":  "dark",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-tablet-768-light.png",
+                            "sha256":  "d57b37a1d9259edde0979f2f31b5549c7342616c3a9fad4c7dece07cd4b59ff9",
+                            "viewport":  "tablet-768",
+                            "dimensions":  {
+                                               "height":  1024,
+                                               "width":  768
+                                           },
+                            "theme":  "light",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-laptop-1024-dark.png",
+                            "sha256":  "92580271aa3b00dae478ba0836af9e617f2bfe4f9528fbf617d449015afa0e70",
+                            "viewport":  "laptop-1024",
+                            "dimensions":  {
+                                               "height":  768,
+                                               "width":  1024
+                                           },
+                            "theme":  "dark",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        },
+                        {
+                            "file":  "video-studio-laptop-1024-light.png",
+                            "sha256":  "3257b16840c44d03087222fc10986dc60310610892e4ee09279ed2f339b77baa",
+                            "viewport":  "laptop-1024",
+                            "dimensions":  {
+                                               "height":  768,
+                                               "width":  1024
+                                           },
+                            "theme":  "light",
+                            "route":  "Video Studio SPA view",
+                            "result":  "PASS",
+                            "source":  "Playwright Chromium screenshot; API endpoints mocked"
+                        }
+                    ]
+}

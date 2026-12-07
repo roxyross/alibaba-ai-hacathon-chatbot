@@ -1,0 +1,71 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; EmailSendPanel.tsx and email_redesign.spec.ts include current uncommitted changes",
+    "route":  "Email / email",
+    "command":  "npx playwright test tests/e2e/email_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/email-continuation-20261127-r3",
+    "result":  "11 passed",
+    "api_behavior":  "mocked; no real email sent",
+    "screenshot_count":  12,
+    "viewports":  [
+                      "1920x1080",
+                      "1440x900",
+                      "1024x768",
+                      "768x1024",
+                      "390x844",
+                      "360x800"
+                  ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "images":  [
+                   {
+                       "file":  "email-desktop-1440-compose-dark.png",
+                       "sha256":  "6C8C443F94CC5F92CC0E953B636F3E7121378FDB8B571251222420E37B01A5E2"
+                   },
+                   {
+                       "file":  "email-desktop-1440-compose-light.png",
+                       "sha256":  "0CB43A7CC88374BAA7A0C9FFEB9AA96FADB2270030EE467DD46EF99E6DC8D6FA"
+                   },
+                   {
+                       "file":  "email-desktop-1920-compose-dark.png",
+                       "sha256":  "D75F307700163BEC957B536DC8BFAF5866EAC1590C52AB3F04E669B77AB91CBB"
+                   },
+                   {
+                       "file":  "email-desktop-1920-compose-light.png",
+                       "sha256":  "C18ACD2FBD9E44426818A336670D0AE9A84E6684D93AD350DAAE49AE6FEB8E4A"
+                   },
+                   {
+                       "file":  "email-laptop-1024-compose-dark.png",
+                       "sha256":  "99360DE05E2C95DA48776D68B81362D27BED184967867AF19BC99CE4ED58ED7F"
+                   },
+                   {
+                       "file":  "email-laptop-1024-compose-light.png",
+                       "sha256":  "17C9E5CAEA9D9C56CD34333F17377A08A389C55C0758B0965AAB641713F91BF9"
+                   },
+                   {
+                       "file":  "email-mobile-360-compose-dark.png",
+                       "sha256":  "CD4B2200A55A8C5DF00A3F075363F5313608FE2EE9F83143252E627F5EF09C53"
+                   },
+                   {
+                       "file":  "email-mobile-360-compose-light.png",
+                       "sha256":  "1D6AC529ED3D5D567C306681AB26AB698A1658BA51BF9450E6F336BE73C9C0A6"
+                   },
+                   {
+                       "file":  "email-mobile-390-compose-dark.png",
+                       "sha256":  "470BD11EDA76D9DFB2B3CB4CECBB4E0254F491ABB0D2FA0E1C6C032AC86BD33E"
+                   },
+                   {
+                       "file":  "email-mobile-390-compose-light.png",
+                       "sha256":  "30E3A11A49EBC3A8E175867C2749146C28CDF6CF6E4DF52C1BE6DD71B22F7541"
+                   },
+                   {
+                       "file":  "email-tablet-768-compose-dark.png",
+                       "sha256":  "12C063CD022D20673871A96251AEC9D3FED48E229EDB803293E2DE2CC2743C3E"
+                   },
+                   {
+                       "file":  "email-tablet-768-compose-light.png",
+                       "sha256":  "BB8B3FFA5EE80E046B79D109147FE0CB5A5B733440E7E8C61C46B7F8FB25130B"
+                   }
+               ]
+}

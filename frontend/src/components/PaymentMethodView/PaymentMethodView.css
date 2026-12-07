@@ -400,4 +400,151 @@
   }
 }
 
+/* Premium responsive refinements for the existing payment-method surface. */
+.pm-view {
+  min-width: 0;
+  overscroll-behavior: contain;
+}
+
+.pm-view__header {
+  min-height: 64px;
+  padding-inline: clamp(0.75rem, 3vw, 1.75rem);
+}
+
+.pm-view__back-btn,
+.stripe-submit-btn,
+.pm-btn-primary,
+.pm-btn-delete {
+  min-height: 44px;
+}
+
+.pm-view button:focus-visible,
+.pm-view input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-accent, #0d9488) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.pm-view__body,
+.pm-primary-card,
+.pm-form-card,
+.pm-other-row,
+.pm-security-note {
+  min-width: 0;
+}
+
+.pm-primary-card__top,
+.pm-primary-card__meta,
+.pm-other-row,
+.pm-other-row__info,
+.pm-other-row__actions {
+  flex-wrap: wrap;
+}
+
+.pm-primary-card__digits {
+  overflow-wrap: anywhere;
+}
+
+.stripe-card-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 5rem) minmax(4rem, 4.5rem);
+}
+
+.stripe-card-field input {
+  width: 100% !important;
+  min-width: 0;
+}
+
+.stripe-input-group input {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+}
+
+.stripe-submit-btn {
+  align-self: flex-start;
+  padding-inline: 1.25rem;
+}
+
+.pm-btn-primary,
+.pm-btn-delete {
+  padding: 0.55rem 0.8rem;
+}
+
+[data-theme='dark'] .pm-view__alert[role='status'] {
+  background: color-mix(in srgb, var(--color-surface-elevated, #1e2b2b) 88%, #0d9488 12%) !important;
+  border-color: var(--color-border, #334343) !important;
+  color: var(--color-text, #e2e8e7) !important;
+}
+
+[data-theme='dark'] .pm-view__alert[role='alert'] {
+  background: #3a2222 !important;
+  border-color: #754040 !important;
+  color: #ffd6d6 !important;
+}
+
+[data-theme='dark'] .pm-view__alert button {
+  color: #ffd6d6 !important;
+}
+
+@media (max-width: 600px) {
+  .pm-view__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .pm-view__body {
+    padding-inline: 0.75rem;
+  }
+
+  .pm-primary-card__meta {
+    gap: 0.9rem 1.25rem;
+  }
+
+  .pm-other-row {
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .pm-other-row__info {
+    gap: 0.35rem 0.55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-other-row__actions {
+    width: 100%;
+  }
+
+  .pm-other-row__actions > button {
+    flex: 1 1 auto;
+  }
+
+  .stripe-submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .stripe-card-field {
+    grid-template-columns: minmax(0, 1fr) minmax(3.75rem, 4.25rem) minmax(3.5rem, 3.75rem);
+  }
+
+  .pm-primary-card__digits {
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-view *,
+  .pm-view *::before,
+  .pm-view *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 

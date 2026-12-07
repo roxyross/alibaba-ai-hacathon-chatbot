@@ -1,0 +1,95 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current UI work included",
+    "route":  "Voice Session",
+    "command":  "npx playwright test tests/e2e/voice_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/voice-continuation-20261127-r3",
+    "result":  "8 passed",
+    "backend":  "mocked auth/recordings; getUserMedia rejected by test stub; no hardware/provider use",
+    "screenshot_count":  12,
+    "viewports":  [
+                      "1920x1080",
+                      "1440x900",
+                      "1024x768",
+                      "768x1024",
+                      "390x844",
+                      "360x800"
+                  ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "images":  [
+                   {
+                       "file":  "voice-desktop-1440-permission-denied-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "sha256":  "C23CF89C851986C46418D1B7F2D9801DCC0286D28C5CDED982C8CA63A2CCF812"
+                   },
+                   {
+                       "file":  "voice-desktop-1440-permission-denied-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "sha256":  "4BBB3999CB1D505BF6A991EE9AF017CD37D9B066F8542437ACF1673AAEE14075"
+                   },
+                   {
+                       "file":  "voice-desktop-1920-permission-denied-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "sha256":  "500703B54C405E59AC02943F03D7E18A3744DCC8F78655FF39A27697F78ADD37"
+                   },
+                   {
+                       "file":  "voice-desktop-1920-permission-denied-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "sha256":  "C6DDF115F7978F4ABD7B82168CF57287CA8E5452DC62348B4442A4DE031A99DA"
+                   },
+                   {
+                       "file":  "voice-laptop-1024-permission-denied-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "sha256":  "865429172A56D75F1CCABC07E7E77C7E42C465D6C95BD0C703BEB1BFC0B6807E"
+                   },
+                   {
+                       "file":  "voice-laptop-1024-permission-denied-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "sha256":  "8D886DC55A69362984D970E5B7F9358442B18315EFE9ABD656F7A8305A274F11"
+                   },
+                   {
+                       "file":  "voice-mobile-360-permission-denied-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "sha256":  "CF8E630EDEA412121DCC58F2BE0ECEEDF6C0C843BE5699C141EEC7EBC707CDAF"
+                   },
+                   {
+                       "file":  "voice-mobile-360-permission-denied-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "sha256":  "0FD7EF92A8F23F3D1D803307CFA54931BB55BB86DB86A0C1DECD585B5EF0EBED"
+                   },
+                   {
+                       "file":  "voice-mobile-390-permission-denied-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "sha256":  "0BCE05FD38CB1D6A0C1B102E6AB7DC82EF31934B612951B911025E238EE30124"
+                   },
+                   {
+                       "file":  "voice-mobile-390-permission-denied-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "sha256":  "1777FF33754FAE52831A38CEC3D703611C7CC5729EC4CCD882B94422DC36E757"
+                   },
+                   {
+                       "file":  "voice-tablet-768-permission-denied-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "sha256":  "8FCA7D046992F0CE69DD3B824C63960992A9DC9255FAE3DED9D98507D4ED3B6A"
+                   },
+                   {
+                       "file":  "voice-tablet-768-permission-denied-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "sha256":  "64EC041D9D92C3CF965F5274F8EE3745F4955DC328451B4D9239AF0E43D64ED7"
+                   }
+               ]
+}

@@ -1,0 +1,72 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Pricing",
+    "command":  "npx playwright test tests/e2e/pricing_ui_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/pricing-continuation-20261127-r3",
+    "result":  "7 passed",
+    "environment":  "Playwright Chromium; plan/provider responses are mocked; no checkout or charge",
+    "inspected":  [
+                      "mobile-390 pricing light/dark"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "pricing-desktop-1440-dark.png",
+                            "sha256":  "44E436326AA27D6306069B28300D858BC44A694A2101351D87763AF02203051A",
+                            "bytes":  123801
+                        },
+                        {
+                            "file":  "pricing-desktop-1440-light.png",
+                            "sha256":  "0581D48A3353EF0ED5C4759E2A2E2D3225598B773099C615D2F0C192386732CA",
+                            "bytes":  129983
+                        },
+                        {
+                            "file":  "pricing-desktop-1920-dark.png",
+                            "sha256":  "E3CD3FD2FFA8FCB1C9175E1B346F40358CFF9B85FCA81DC2F2325C2655A87758",
+                            "bytes":  147202
+                        },
+                        {
+                            "file":  "pricing-desktop-1920-light.png",
+                            "sha256":  "7D309A6BE18558C1E9E6C0042E3412762531FC5105CD2929E19FAEA2FC573316",
+                            "bytes":  153086
+                        },
+                        {
+                            "file":  "pricing-laptop-1024-dark.png",
+                            "sha256":  "FCF8AAB7E8F586C73804BA541A1EA86CFB7A302DB025F26D1BDDF7E7611D2160",
+                            "bytes":  96287
+                        },
+                        {
+                            "file":  "pricing-laptop-1024-light.png",
+                            "sha256":  "BA1BAF58B6E856FBA491A13E667B8155E5BE633B76D4CECA528490243E0A2EAA",
+                            "bytes":  99326
+                        },
+                        {
+                            "file":  "pricing-mobile-360-dark.png",
+                            "sha256":  "ED7193008B81DD7D0D1BB6BF1293FA8D507EC7FD59432CC09D036C89DAF7A3C5",
+                            "bytes":  41353
+                        },
+                        {
+                            "file":  "pricing-mobile-360-light.png",
+                            "sha256":  "F9EF43E50B9C3C8135507EBEE478B398BCDA64E8171A2807F39A211C40A4BE56",
+                            "bytes":  43725
+                        },
+                        {
+                            "file":  "pricing-mobile-390-dark.png",
+                            "sha256":  "B1897DEA67B4BAD97D1854F6348DBC21E6FFB96F06B18F47B52B360005C9F3A4",
+                            "bytes":  47474
+                        },
+                        {
+                            "file":  "pricing-mobile-390-light.png",
+                            "sha256":  "8B5DCF7E567E85A4C29CDCC201068634E773A6A6A6378A8B39163F3EAFCAFC3E",
+                            "bytes":  49928
+                        },
+                        {
+                            "file":  "pricing-tablet-768-dark.png",
+                            "sha256":  "3FA171A6CFF8E2BBCECE9F52031F8FB2C3006165D7CAF5AF93A51FB5D4857D84",
+                            "bytes":  71516
+                        },
+                        {
+                            "file":  "pricing-tablet-768-light.png",
+                            "sha256":  "E56F793B63AC2B24EFD5BC857D3C1BCBCD68DEA86B6953F6EF2D29D296DDC69B",
+                            "bytes":  75149
+                        }
+                    ]
+}

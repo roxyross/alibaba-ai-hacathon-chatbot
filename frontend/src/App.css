@@ -44,6 +44,23 @@
   --roxy-accent-hover: var(--color-accent-hover);
   --roxy-accent-text: var(--color-accent-text);
   --roxy-accent-subtle: var(--color-accent-subtle);
+
+  /* Workspace component compatibility aliases — maps per-workspace tokens
+     to the shared design system so all studios respect light/dark theme */
+  --bg-primary: var(--color-bg);
+  --bg-secondary: var(--color-input-bg);
+  --bg-surface: var(--color-surface);
+  --bg-card: var(--color-surface);
+  --bg-card-hover: var(--color-surface-elevated);
+  --bg-hover: var(--color-surface-elevated);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-muted);
+  --text-tertiary: var(--color-muted);
+  --text-muted: var(--color-muted);
+  --text-color: var(--color-text);
+  --border-color: var(--color-border);
+  --border-subtle: var(--color-border-subtle);
+  --accent-teal: var(--color-accent);
 }
 
 [data-theme="light"] {
@@ -309,6 +326,30 @@ html[dir="rtl"] .session-sidebar__nav-link {
   min-width: 0;
 }
 
+/* The IDE and Device & App Control Hub own their application chrome while standalone. */
+.app--code-studio > .session-sidebar,
+.app--device-hub > .session-sidebar {
+  display: none;
+}
+
+.app--code-studio > .app__main,
+.app--device-hub > .app__main {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.app--code-studio > .app__main > .app__header,
+.app--device-hub > .app__main > .app__header {
+  display: none;
+}
+
+.app--code-studio > .app__main > .code-studio-root,
+.app--device-hub > .app__main > .device-hub {
+  flex: 1;
+  min-height: 0;
+}
+
 /* Header */
 .app__header {
   display: flex;
@@ -442,16 +483,16 @@ html[dir="rtl"] .session-sidebar__nav-link {
 }
 
 .app__header-quick-action--cowork {
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(99, 102, 241, 0.08));
-  border-color: rgba(6, 182, 212, 0.3);
-  color: #0891b2;
+  background: var(--color-accent-subtle, rgba(15, 118, 110, 0.1));
+  border-color: var(--color-accent-border, rgba(15, 118, 110, 0.28));
+  color: var(--color-accent, #0f766e);
 }
 
 .app__header-quick-action--active {
-  background: linear-gradient(135deg, #06b6d4, #6366f1);
+  background: var(--color-accent, #0f766e);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 2px 8px rgba(6, 182, 212, 0.35);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
 }
 
 .app__header-quick-icon {
@@ -468,9 +509,15 @@ html[dir="rtl"] .session-sidebar__nav-link {
 }
 
 [data-theme="dark"] .app__header-quick-action--cowork {
-  background: rgba(6, 182, 212, 0.14);
-  border-color: rgba(6, 182, 212, 0.35);
-  color: #22d3ee;
+  background: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.32);
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .app__header-quick-action--active {
+  background: #0d9488;
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .app__chat--cowork {
@@ -1368,6 +1415,133 @@ html[dir="rtl"] .session-sidebar__nav-link {
 
   .app__title {
     font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app__header {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+
+  .app__header-left,
+  .app__header-right {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .app__header-left {
+    flex-wrap: wrap;
+  }
+
+  .app__header-left {
+    gap: 0.3rem;
+  }
+
+  .app__header-right {
+    justify-content: space-between;
+    gap: 0.2rem;
+  }
+
+  .app__hamburger,
+  .app__header-search-btn,
+  .app__header-quick-action,
+  .app__pin-btn,
+  .app__settings-btn,
+  .theme-toggle-btn,
+  .app__upgrade-btn,
+  .app__signout-btn,
+  .app__signin-btn,
+  .app__signup-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .app__hamburger,
+  .app__header-search-btn,
+  .app__pin-btn,
+  .app__settings-btn,
+  .theme-toggle-btn {
+    width: 44px;
+    height: 44px;
+    margin-right: 0;
+  }
+
+  .app__header-search-btn {
+    display: inline-flex;
+    padding: 0;
+    justify-content: center;
+    border-radius: 0.5rem;
+  }
+
+  .app__workspace-title-badge {
+    flex: 0 1 88px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .app__workspace-title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .app__header {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  .app__header-left,
+  .app__header-right {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .app__header-left {
+    flex-wrap: wrap;
+  }
+
+  .app__header-right {
+    justify-content: space-between;
+    gap: 0.2rem;
+  }
+
+  .app__hamburger,
+  .app__header-search-btn,
+  .app__header-quick-action,
+  .app__pin-btn,
+  .app__settings-btn,
+  .theme-toggle-btn,
+  .app__upgrade-btn,
+  .app__signout-btn,
+  .app__signin-btn,
+  .app__signup-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .app__header {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  .app__header-left,
+  .app__header-right {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .app__header-left {
+    flex-wrap: wrap;
+  }
+
+  .app__header-right {
+    justify-content: space-between;
+    gap: 0.35rem;
   }
 }
 

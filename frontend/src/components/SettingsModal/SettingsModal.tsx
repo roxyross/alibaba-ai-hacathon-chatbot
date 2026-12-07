@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { ReminderSoundSettings } from './ReminderSoundSettings';
 import './SettingsModal.css';
 
@@ -14,6 +14,7 @@ export interface SettingsModalProps {
   onToggleTheme: () => void;
   onClearAllHistory?: () => void;
   onNavigateView?: (view: string) => void;
+  initialTab?: TabKey;
 }
 
 export type TabKey =
@@ -260,8 +261,31 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onToggleTheme,
   onClearAllHistory,
   onNavigateView,
+  initialTab = 'profile',
 }) => {
   const [activeTab, setActiveTab] = useState<TabKey>('profile');
+
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setActiveTab(initialTab);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.requestAnimationFrame(() => {
+        previouslyFocused?.focus();
+      });
+    };
+  }, [isOpen, initialTab]);
   const [settings, setSettings] = useState<UserSettings>(() => {
     const cachedPersona = localStorage.getItem('roxy-custom-persona') || '';
     const cachedSpeed = (localStorage.getItem('roxy-stream-speed') as 'fast' | 'smooth') || 'fast';

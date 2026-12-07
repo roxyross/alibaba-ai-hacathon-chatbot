@@ -1,0 +1,203 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current uncommitted Chat UI changes included",
+    "route":  "Chat",
+    "command":  "npx playwright test tests/e2e/chat_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/chat-continuation-20261127-r2",
+    "result":  "27 passed",
+    "backend":  "API and stream responses mocked; no live model/provider call",
+    "screenshot_count":  30,
+    "required_viewports":  [
+                               "1920x1080",
+                               "1440x900",
+                               "1024x768",
+                               "768x1024",
+                               "390x844",
+                               "360x800"
+                           ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "images":  [
+                   {
+                       "file":  "chat-desktop-1440-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "sha256":  "13E0C487FADC69EEC13579C7D9B01EC06E1A7AA16539FAE68EDA6A03CAC3710B"
+                   },
+                   {
+                       "file":  "chat-desktop-1440-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "sha256":  "B1566B233A9945394F96E60FFA2B6F37A7BFE79C41A84996CDA1BBEE50268868"
+                   },
+                   {
+                       "file":  "chat-desktop-1920-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "sha256":  "C1B00AADE69AF0B6736668890F8F5DBD1FBAC4037C17AA9175530E4D6C1356EC"
+                   },
+                   {
+                       "file":  "chat-desktop-1920-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "sha256":  "026CF24EE08CC7992FE7AC41C0EE29BC4839CBD3EAA8C50576214C55F573439D"
+                   },
+                   {
+                       "file":  "chat-history-retry-error.png",
+                       "viewport":  "state-specific",
+                       "theme":  "not-applicable",
+                       "sha256":  "0762E59B2F47D520A9AF19AAFDF21A29E5BB0C6B5C010602AD189FAB6AC6E437"
+                   },
+                   {
+                       "file":  "chat-history-retry-recovered.png",
+                       "viewport":  "state-specific",
+                       "theme":  "not-applicable",
+                       "sha256":  "CCAA810152461C84FD99CDD28622FDEEBF58D2D2EBF63A0F3290C2D41160F141"
+                   },
+                   {
+                       "file":  "chat-laptop-1024-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "sha256":  "99680DDD25E464D6ABC9E4DD1E435C3AC298CC542BE7982C935B753528092525"
+                   },
+                   {
+                       "file":  "chat-laptop-1024-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "sha256":  "D0D2DD2A6CF51745F699F5CAEA10CCC14DEF75C4F07E1122C2475D6C85E0F629"
+                   },
+                   {
+                       "file":  "chat-long-history-mobile-code.png",
+                       "viewport":  "state-specific",
+                       "theme":  "not-applicable",
+                       "sha256":  "F3C415F058B52B1F031E57F681C8BF99DE4DA4DC821063AAA08C8B302BF63F56"
+                   },
+                   {
+                       "file":  "chat-long-history-mobile.png",
+                       "viewport":  "state-specific",
+                       "theme":  "not-applicable",
+                       "sha256":  "FEC750635C027434AA5EBC7B7DAAA6FEF401E237034A1B326674985A6932291A"
+                   },
+                   {
+                       "file":  "chat-mobile-360-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "sha256":  "3D957FF1E4A21173239B2B1B41DADB987EE2C4716EFE1FACA847EB0E46D6F78C"
+                   },
+                   {
+                       "file":  "chat-mobile-360-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "sha256":  "C1E402F1B41D29CEB435EB8D6A97ACC27576D9821A0107C959E7EB561A9A69F4"
+                   },
+                   {
+                       "file":  "chat-mobile-390-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "sha256":  "54FB530C00DBE863C611B849CA066F677D622364B47574B06DB95C90EE0BB0F4"
+                   },
+                   {
+                       "file":  "chat-mobile-390-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "sha256":  "29174E410475D83359B6F88C59AD859067FD53D3A0984B83F52E747385250DF5"
+                   },
+                   {
+                       "file":  "chat-retry-failure-visible.png",
+                       "viewport":  "state-specific",
+                       "theme":  "not-applicable",
+                       "sha256":  "FBBE46C7391E98694EC3067086FF474CAD8D608987EFF01C9F39D442B62B620C"
+                   },
+                   {
+                       "file":  "chat-retry-recovered.png",
+                       "viewport":  "state-specific",
+                       "theme":  "not-applicable",
+                       "sha256":  "5BB59C0813CC8472E3FADBE5BB6E750AA79F884193DF2E048A5BF59CED7ADD28"
+                   },
+                   {
+                       "file":  "chat-tablet-768-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "sha256":  "FD9DC2FC1C0985D0604EB71C948D56615574BCF9140B63A8ECC65D466248353B"
+                   },
+                   {
+                       "file":  "chat-tablet-768-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "sha256":  "8AF6C468673FDE578B650B40C90A9298E6EE92C0BF5B8BF65678CF16681132E5"
+                   },
+                   {
+                       "file":  "chat-task-workspace-desktop-1440-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "sha256":  "7F6A6CCD3A360100CCDE3F15EAF65F2F081BCD92B0112711796D956D807B6897"
+                   },
+                   {
+                       "file":  "chat-task-workspace-desktop-1440-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "sha256":  "E857C5AB21B90B4208E8EA3FB2E91046FDF4CE675FC92BC05CA49D006A54A94C"
+                   },
+                   {
+                       "file":  "chat-task-workspace-desktop-1920-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "sha256":  "5067A41D5D445CA1CFCD1ACCA2792BA9D5DBFBA08AC8150FCE99A5C0FD4CDF97"
+                   },
+                   {
+                       "file":  "chat-task-workspace-desktop-1920-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "sha256":  "27984C2007D27215BD63B71CEF6BCB44ABF2C56A1E2596988BC6A6ACC037C6C2"
+                   },
+                   {
+                       "file":  "chat-task-workspace-laptop-1024-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "sha256":  "D93733F571798D96573B98189DD4D2112645454CE5951AA265713A809BEB6D2F"
+                   },
+                   {
+                       "file":  "chat-task-workspace-laptop-1024-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "sha256":  "3E75970CF3D28640EAF3207C3D9B8FD96D8FAC0B235556EF8E0B17C39ED47D37"
+                   },
+                   {
+                       "file":  "chat-task-workspace-mobile-360-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "sha256":  "8C2DD45E55D10DBA12B40F3FFCCC4F41FA3B04F16C319E1E1C367B1F9AB30A20"
+                   },
+                   {
+                       "file":  "chat-task-workspace-mobile-360-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "sha256":  "FFBAFCFAD1281F0FD937A067E07AA114B2605197395BF1FF4606C958CD76E7DB"
+                   },
+                   {
+                       "file":  "chat-task-workspace-mobile-390-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "sha256":  "5CFE6B14D04C5F1A6CE9CCA5B70315982872ED28A33479BE0A1A7A3BC26CA539"
+                   },
+                   {
+                       "file":  "chat-task-workspace-mobile-390-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "sha256":  "D75473FF4F36FD4CB571BC129F542975D23E7461BA99677AF7E612EDAE42666E"
+                   },
+                   {
+                       "file":  "chat-task-workspace-tablet-768-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "sha256":  "E727505DCB314FA6B4C9A4B29DE9ECAB26E4C05D2248E7A0A0FF1DAE477944F3"
+                   },
+                   {
+                       "file":  "chat-task-workspace-tablet-768-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "sha256":  "65E10C5AA1AD74C6515F14DC5F8BBA57034964A91A65C2A34DE021BD9091EB8B"
+                   }
+               ]
+}

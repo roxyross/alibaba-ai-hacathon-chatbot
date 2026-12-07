@@ -22,6 +22,7 @@
 }
 
 .pricing-page__back-btn {
+  min-height: 44px;
   background: none;
   border: 1px solid var(--color-border, #e2e8e6);
   color: var(--color-muted, #64748b);
@@ -55,9 +56,15 @@
   font-weight: 600;
   color: var(--color-muted, #64748b);
   padding: 0.3rem 0.65rem;
+  min-height: 44px;
   border-radius: 0.4rem;
   cursor: pointer;
   transition: all 0.15s ease;
+}
+
+.pricing-page button:focus-visible {
+  outline: 3px solid var(--color-accent, #0d9488);
+  outline-offset: 2px;
 }
 
 .currency-btn.active {
@@ -108,6 +115,18 @@
   border: none;
   cursor: pointer;
   color: inherit;
+}
+
+.pricing-page .pricing-page__alert[role="alert"] {
+  border-color: #fca5a5 !important;
+  background: #fef2f2 !important;
+  color: #991b1b !important;
+}
+
+[data-theme="dark"] .pricing-page .pricing-page__alert[role="alert"] {
+  border-color: #754040 !important;
+  background: #3a2222 !important;
+  color: #fca5a5 !important;
 }
 
 /* Vertical stack of three elegant pricing cards centered */
@@ -228,6 +247,7 @@
 }
 
 .pricing-card__btn {
+  min-height: 44px;
   padding: 0.75rem 1.75rem;
   font-size: 0.92rem;
   font-weight: 600;
@@ -247,21 +267,46 @@
 }
 
 .pricing-card__btn--pro {
-  background: var(--color-accent, #0d9488);
-  border-color: var(--color-accent, #0d9488);
+  background: #0f766e;
+  border-color: #0f766e;
   color: #ffffff;
   box-shadow: 0 2px 10px rgba(13, 148, 136, 0.3);
 }
 
 .pricing-card__btn--pro:hover {
-  background: var(--color-accent-hover, #0f766e);
-  border-color: var(--color-accent-hover, #0f766e);
+  background: #115e59;
+  border-color: #115e59;
   color: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(13, 148, 136, 0.4);
 }
 
 @media (max-width: 768px) {
+  .pricing-page__header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-page__header > .pricing-page__back-btn {
+    align-self: flex-start;
+    min-height: 44px;
+  }
+
+  .pricing-page__header > div {
+    min-width: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem !important;
+  }
+
+  .pricing-page__currency-toggle {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
   .pricing-card {
     flex-direction: column;
     align-items: stretch;

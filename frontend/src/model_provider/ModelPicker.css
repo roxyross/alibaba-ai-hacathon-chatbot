@@ -10,10 +10,16 @@
   transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
-.model-picker:hover {
+.model-picker:hover,
+.model-picker:focus-within {
   border-color: var(--color-accent, #0d9488);
   background: var(--color-surface, #ffffff);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.model-picker:focus-within {
+  outline: 2px solid var(--color-accent, #0d9488);
+  outline-offset: 2px;
 }
 
 .model-picker__label {
@@ -61,9 +67,16 @@
 }
 
 .model-picker__error {
+  flex: 0 0 100%;
   margin: 0;
   color: var(--color-error, #ef4444);
   font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.model-picker--error {
+  flex-wrap: wrap;
+  border-radius: var(--radius-md, 0.625rem);
 }
 
 /* ─── Mobile (≤ 768px) ─────────────────────────────────────────── */

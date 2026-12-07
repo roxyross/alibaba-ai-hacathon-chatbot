@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import Link from "next/link";
 
 interface StudyDeckItem {
   id: string;
@@ -113,7 +114,7 @@ export default function StudyStudioPage() {
 
   // Quiz State
   const [quizTopic, setQuizTopic] = useState("");
-  const [quizSource, setQuizSource] = useState("");
+  const [quizSource] = useState("");
   const [quizCount, setQuizCount] = useState(5);
   const [isGeneratingQuiz, setIsGeneratingQuiz] = useState(false);
   const [activeQuizQuestions, setActiveQuizQuestions] = useState<QuizQuestionItem[]>([]);
@@ -132,10 +133,14 @@ export default function StudyStudioPage() {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const tok = localStorage.getItem("roxy_access_token") || localStorage.getItem("access_token");
+    const t = window.setTimeout(() => {
+      const tok =
+        localStorage.getItem("roxy.access_token") ||
+        localStorage.getItem("roxy_access_token") ||
+        localStorage.getItem("access_token");
       setAccessToken(tok);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   const authHeaders = useMemo((): Record<string, string> => {
@@ -186,10 +191,12 @@ export default function StudyStudioPage() {
   }, [accessToken, authHeaders]);
 
   useEffect(() => {
-    if (accessToken) {
-      loadDecksAndStats();
-      loadPastQuizzes();
-    }
+    if (!accessToken) return;
+    const t = window.setTimeout(() => {
+      void loadDecksAndStats();
+      void loadPastQuizzes();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [accessToken, loadDecksAndStats, loadPastQuizzes]);
 
   // Create Deck
@@ -558,12 +565,12 @@ export default function StudyStudioPage() {
                 <strong>Guest Mode:</strong> You can practice flashcards and generate quizzes locally, but persistent deck saving and Leitner spaced repetition tracking require signing in.
               </span>
             </div>
-            <a
+            <Link
               href="/"
               className="px-3 py-1 bg-amber-600 text-white rounded-lg font-medium hover:bg-amber-700 transition-colors whitespace-nowrap"
             >
               Sign In
-            </a>
+            </Link>
           </div>
         )}
 

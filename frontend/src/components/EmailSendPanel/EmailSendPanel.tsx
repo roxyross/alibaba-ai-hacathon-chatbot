@@ -75,6 +75,8 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
   const [sentEmails, setSentEmails] = useState<EmailItem[]>([]);
   const [templates, setTemplates] = useState<EmailTemplate[]>([]);
   const [loadingList, setLoadingList] = useState(false);
+  const [loadingTemplates, setLoadingTemplates] = useState(false);
+  const [templateError, setTemplateError] = useState<string | null>(null);
 
   // Optional SMTP Credentials configuration (for users without Google OAuth)
   const [showSettings, setShowSettings] = useState(false);
@@ -130,15 +132,18 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
   // Fetch template library
   const loadTemplates = useCallback(async () => {
     if (!accessToken) return;
+    setLoadingTemplates(true);
+    setTemplateError(null);
     try {
       const headers: Record<string, string> = { Authorization: `Bearer ${accessToken}` };
       const res = await fetch(`${API_BASE}/emails/templates`, { headers });
-      if (res.ok) {
-        const data = await res.json();
-        setTemplates(data.templates || []);
-      }
+      if (!res.ok) throw new Error('Unable to retrieve email templates from the server.');
+      const data = await res.json();
+      setTemplates(data.templates || []);
     } catch {
-      // ignore template fetch error
+      setTemplateError('Unable to load email templates. Check your connection or try again.');
+    } finally {
+      setLoadingTemplates(false);
     }
   }, [accessToken]);
 
@@ -461,6 +466,8 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
         <button
           type="button"
           role="tab"
+          id="email-tab-compose"
+          aria-controls="email-tab-panel"
           aria-selected={activeTab === 'compose'}
           className={`esp__tab ${activeTab === 'compose' ? 'esp__tab--active' : ''}`}
           onClick={() => setActiveTab('compose')}
@@ -470,6 +477,8 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
         <button
           type="button"
           role="tab"
+          id="email-tab-drafts"
+          aria-controls="email-tab-panel"
           aria-selected={activeTab === 'drafts'}
           className={`esp__tab ${activeTab === 'drafts' ? 'esp__tab--active' : ''}`}
           onClick={() => {
@@ -482,6 +491,8 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
         <button
           type="button"
           role="tab"
+          id="email-tab-outbox"
+          aria-controls="email-tab-panel"
           aria-selected={activeTab === 'outbox'}
           className={`esp__tab ${activeTab === 'outbox' ? 'esp__tab--active' : ''}`}
           onClick={() => {
@@ -494,6 +505,8 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
         <button
           type="button"
           role="tab"
+          id="email-tab-templates"
+          aria-controls="email-tab-panel"
           aria-selected={activeTab === 'templates'}
           className={`esp__tab ${activeTab === 'templates' ? 'esp__tab--active' : ''}`}
           onClick={() => {
@@ -506,14 +519,14 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
       </div>
 
       {notice && (
-        <div className="esp__notice">
+        <div className="esp__notice" role="status" aria-live="polite">
           <span>✨ {notice}</span>
           <button type="button" onClick={() => setNotice(null)} className="esp__notice-close">✕</button>
         </div>
       )}
 
       {fetchError && (
-        <div className="esp__error-banner">
+        <div className="esp__error-banner" role="alert">
           <span>⚠️ {fetchError}</span>
           <button type="button" onClick={() => void loadEmails()} className="esp__retry-btn">
             ↻ Retry Connection
@@ -528,12 +541,12 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
         </div>
       )}
 
-      <div className="esp__body">
+      <div className="esp__body" id="email-tab-panel" role="tabpanel" tabIndex={0} aria-labelledby={`email-tab-${activeTab}`}>
         {/* TAB 1: COMPOSE */}
         {activeTab === 'compose' && (
           <>
             {sent ? (
-              <div className="esp__success">
+              <div className="esp__success" role="status" aria-live="polite">
                 <span className="esp__success-icon">✅</span>
                 <p className="esp__success-title">Email Dispatched Successfully!</p>
                 <p className="esp__success-meta">
@@ -643,12 +656,12 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
                 </div>
 
                 {infoMessage && (
-                  <div style={{ maxWidth: '760px', marginBottom: '0.75rem', padding: '0.5rem 0.75rem', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '6px', color: '#34d399', fontSize: '0.82rem' }}>
+                  <div role="status" aria-live="polite" style={{ maxWidth: '760px', marginBottom: '0.75rem', padding: '0.5rem 0.75rem', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '6px', color: '#34d399', fontSize: '0.82rem' }}>
                     {infoMessage}
                   </div>
                 )}
 
-                {error && <div className="esp__error" style={{ maxWidth: '760px', marginBottom: '0.75rem' }}>{error}</div>}
+                {error && <div className="esp__error" role="alert" style={{ maxWidth: '760px', marginBottom: '0.75rem' }}>{error}</div>}
 
                 {/* Compose Form */}
                 <form className="esp__form" onSubmit={handleSubmit}>
@@ -889,6 +902,20 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
 
         {/* TAB 4: TEMPLATES */}
         {activeTab === 'templates' && (
+          <>
+          {loadingTemplates ? (
+            <p className="esp__template-state" role="status">Loading email templates…</p>
+          ) : templateError ? (
+            <div className="esp__template-state esp__template-state--error" role="alert">
+              <span>{templateError}</span>
+              <button type="button" className="esp__retry-btn" onClick={() => void loadTemplates()}>Retry templates</button>
+            </div>
+          ) : templates.length === 0 ? (
+            <div className="esp__template-state">
+              <strong>No email templates available</strong>
+              <span>{accessToken ? 'Templates from your account will appear here when available.' : 'Sign in to load templates from your account.'}</span>
+            </div>
+          ) : (
           <div className="esp__templates-grid">
             {templates.map((tpl) => (
               <div key={tpl.id} className="esp__template-card">
@@ -907,6 +934,8 @@ export const EmailSendPanel: React.FC<EmailSendPanelProps> = ({
               </div>
             ))}
           </div>
+          )}
+          </>
         )}
       </div>
     </div>

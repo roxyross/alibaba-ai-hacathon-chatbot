@@ -1,0 +1,57 @@
+﻿{
+    "tested_revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de plus uncommitted working-tree changes",
+    "test_command":  "npx playwright test tests/e2e/control_center_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/control-center-redesign-20261020",
+    "result":  "7 passed",
+    "coverage":  "1920x1080, 1440x900, 1024x768, 768x1024, 390x844, 360x800 in light/dark; mocked healthy/degraded subsystem data; keyboard tile activation; diagnostic dialog details/Escape/focus restore; mocked 503 health failure truthfully shown; page overflow",
+    "api_mode":  "Diagnostics/auth/proposals APIs mocked; no live health telemetry or account changes",
+    "screenshots":  [
+                        {
+                            "file":  "control-desktop-1440-dark.png",
+                            "sha256":  "7D862D3059A5387AE2BA5DF5D1A7C50094B8DF9A57ACA60630B3C042656931CA"
+                        },
+                        {
+                            "file":  "control-desktop-1440-light.png",
+                            "sha256":  "6B281B5199734B4908233CD3DAEA302BB4AF1148D76FB905755F7783D1F55B45"
+                        },
+                        {
+                            "file":  "control-desktop-1920-dark.png",
+                            "sha256":  "5BE22CDCB794E45396820148F1D9124AF143E8CCE84901714C6915C97B16A157"
+                        },
+                        {
+                            "file":  "control-desktop-1920-light.png",
+                            "sha256":  "06A14E4AF1D70C494B6E88630B7714F662584DCF3939BD3B05ABE77518CE3641"
+                        },
+                        {
+                            "file":  "control-laptop-1024-dark.png",
+                            "sha256":  "0F3C1943CE3F783F496A81C758F97061C3E3C9C790CEA944EC938B987514A674"
+                        },
+                        {
+                            "file":  "control-laptop-1024-light.png",
+                            "sha256":  "FAFE380386F6B29A62FF03F5AFD5EAA4EE522D055A256DE824741922CBB84B69"
+                        },
+                        {
+                            "file":  "control-mobile-360-dark.png",
+                            "sha256":  "E19214924119700D1E5DBF71DE2D502D6027984230F7E5FD560CDC561BC6C655"
+                        },
+                        {
+                            "file":  "control-mobile-360-light.png",
+                            "sha256":  "069A5EF430495190C24642B8AA8F51A2B068EA5714688EF83ABBD04A4B0967E8"
+                        },
+                        {
+                            "file":  "control-mobile-390-dark.png",
+                            "sha256":  "B51BC96AFEA2595969E3F943D47BDD4CBC293B1A7589A206F479C5DE6C593EB2"
+                        },
+                        {
+                            "file":  "control-mobile-390-light.png",
+                            "sha256":  "02EE7E41D949F7A1224C0466C77E4EFBDDE77E158EA081365F88E98F11D470AB"
+                        },
+                        {
+                            "file":  "control-tablet-768-dark.png",
+                            "sha256":  "1AFB0D066DA37FFE97D814DE5F92AC532DCAE670FA7CBE77F398A17B30108A68"
+                        },
+                        {
+                            "file":  "control-tablet-768-light.png",
+                            "sha256":  "C6E6E0C93E258E1C22392FED26C2069E2169E5BD1AD4F89F5028F919EFC31634"
+                        }
+                    ]
+}

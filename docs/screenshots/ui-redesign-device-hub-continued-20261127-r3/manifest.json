@@ -1,0 +1,133 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Device Hub / Universal App Control",
+    "command":  "npx playwright test tests/e2e/device_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/device-hub-continuation-20261127-r1",
+    "result":  "9 passed",
+    "environment":  "Playwright Chromium; device and telemetry APIs are fixtures; no physical device or native action",
+    "inspected":  [
+                      "mobile-390 empty state",
+                      "mobile-390 service failure/recovery"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "device-hub-desktop-1440-dark-empty.png",
+                            "sha256":  "76937B3F82F9086EA98F051D23B9545A6D61B8F6DA0CF52735A821FD13AA674C",
+                            "bytes":  116986
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light.png",
+                            "sha256":  "8463394F60031BDCA8BD2EF86DFEE326CA1703D96F070A8C431458B3C31225FD",
+                            "bytes":  119613
+                        },
+                        {
+                            "file":  "device-hub-desktop-1440-light-empty.png",
+                            "sha256":  "E0ADFA9C95AFEDBF62A988F90D3DE34D3BE7D665B8C8D42C2EB8E8A0B6E28D5E",
+                            "bytes":  119533
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-dark-empty.png",
+                            "sha256":  "75FF3DC6E1B230B1322B3665036F1021A74BD24B109CCDD5EC63A95907C5BDE4",
+                            "bytes":  125575
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light.png",
+                            "sha256":  "9ED4DA3711E878255B66B6273299513D21421047925903723FDDAA29CB0F3DB0",
+                            "bytes":  128875
+                        },
+                        {
+                            "file":  "device-hub-desktop-1920-light-empty.png",
+                            "sha256":  "3EEB126CD26844040837DF9CF6A65BDA2ADBCE572F3D728AF6140D9A7450A337",
+                            "bytes":  128572
+                        },
+                        {
+                            "file":  "device-hub-enrollment-without-issued-token.png",
+                            "sha256":  "850565970BC9B4ED6B648655404FB5ECA2B7127CC871770678FE552DB528EF19",
+                            "bytes":  144138
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-dark-empty.png",
+                            "sha256":  "3137CAD6D5C8FD0D91B67FEAD18558475A74EA54560599FDC6E0E174DC683BD4",
+                            "bytes":  94143
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light.png",
+                            "sha256":  "4BAC6E80AE2316FA0B9DE8CDCFDA6563A7BF335E655CD8E42D483DCA25FAC218",
+                            "bytes":  101419
+                        },
+                        {
+                            "file":  "device-hub-laptop-1024-light-empty.png",
+                            "sha256":  "639CEE084D3B4693A1343D51A4015D3F56091FFD24F8A5A2FA25783C731318E9",
+                            "bytes":  95190
+                        },
+                        {
+                            "file":  "device-hub-list-error-mobile-390.png",
+                            "sha256":  "BBD7EEA9E055DA9EEB3A89A8161B56B04DAE0AEC952CE9911F616DB0052B34DD",
+                            "bytes":  58991
+                        },
+                        {
+                            "file":  "device-hub-list-error-mobile-390-dark.png",
+                            "sha256":  "F6692100E758BE04DB4E103F357CC9113A770BAC120247A81C822BF9FF1454BE",
+                            "bytes":  51715
+                        },
+                        {
+                            "file":  "device-hub-list-recovered-mobile-390.png",
+                            "sha256":  "BF86420FCBA41CE47E1589341DD9CB2276E14631F56728C0BE614F98CD4B640B",
+                            "bytes":  48861
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-dark-empty.png",
+                            "sha256":  "D68274FF1866E9102F7FD605235173EE0F5ABE4799ADC8BE860F89D246DFCC12",
+                            "bytes":  34469
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light.png",
+                            "sha256":  "D21A7123D5E25870D57064E480DDFC31A5C989E41695EDF2BF9FE0B66A6D76B8",
+                            "bytes":  49578
+                        },
+                        {
+                            "file":  "device-hub-mobile-360-light-empty.png",
+                            "sha256":  "2EA6BD582800067C89481F13069688C9546095558F4414198A15133AAF75345A",
+                            "bytes":  36356
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-dark-empty.png",
+                            "sha256":  "775473C88D0EBF75D987C6D041D8E21C7F75A76C5FC37D8D68454E04A611EE08",
+                            "bytes":  46082
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light.png",
+                            "sha256":  "2B52FE8D19E6B3252AEEB4EDCAD2F7C11BAD6C4F9738584DD39B029DF3A4B62D",
+                            "bytes":  54381
+                        },
+                        {
+                            "file":  "device-hub-mobile-390-light-empty.png",
+                            "sha256":  "D5B07B293D106893D9AEA9F174A2773D999A5881D32AE2C45042B7D9889312B2",
+                            "bytes":  47646
+                        },
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry.png",
+                            "sha256":  "37D126A85917E0C0E45753681A093382D1659D1C7018864FF858F7766A4B66EE",
+                            "bytes":  113900
+                        },
+                        {
+                            "file":  "device-hub-registered-device-without-telemetry-dark.png",
+                            "sha256":  "1081742B842066B07CA43AF269B5F79F230E20F79F05D62BE97EBB9665798FB2",
+                            "bytes":  112609
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-dark-empty.png",
+                            "sha256":  "CDF42C7AD45884E80A65A5E18AA59EE837193BA7137C65AB348B062C54E6F384",
+                            "bytes":  68599
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light.png",
+                            "sha256":  "C047AD655D0A1DD0F10B49F3FDED68C8A0A558A6C7E7F09220DACC9EF26A4523",
+                            "bytes":  69330
+                        },
+                        {
+                            "file":  "device-hub-tablet-768-light-empty.png",
+                            "sha256":  "570B094F687835DCD4824DD07DE3D195220A78B26D3D4ABD4F7BCFA0F45F524A",
+                            "bytes":  69246
+                        }
+                    ]
+}

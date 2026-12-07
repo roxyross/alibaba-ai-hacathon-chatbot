@@ -549,8 +549,8 @@ export const AuditStudio: React.FC<AuditStudioProps> = ({ onBack, accessToken })
         </div>
         <div className="audit-studio__stat-chip">
           <span className="audit-studio__stat-chip-label">Cryptographic Integrity</span>
-          <span className={`audit-studio__stat-chip-val ${verification?.is_valid ? 'success' : 'danger'}`}>
-            {verification?.is_valid ? '✓ Verified (SHA-256)' : '⚠️ Compromised'}
+          <span className={`audit-studio__stat-chip-val ${verification == null ? 'pending' : verification.is_valid ? 'success' : 'danger'}`}>
+            {verifying ? 'Verifying…' : verification == null ? 'Not verified' : verification.is_valid ? '✓ Verified (SHA-256)' : '⚠️ Compromised'}
           </span>
         </div>
         <div className="audit-studio__stat-chip">
@@ -615,7 +615,7 @@ export const AuditStudio: React.FC<AuditStudioProps> = ({ onBack, accessToken })
 
       {/* Error Banner */}
       {error && (
-        <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#f87171', padding: '0.75rem 1rem', borderRadius: '8px', marginBottom: '1.25rem' }}>
+        <div role="alert" style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#f87171', padding: '0.75rem 1rem', borderRadius: '8px', marginBottom: '1.25rem' }}>
           {error}
         </div>
       )}
@@ -687,7 +687,12 @@ export const AuditStudio: React.FC<AuditStudioProps> = ({ onBack, accessToken })
           </div>
 
           <div className="audit-studio__feed">
-            {events.length === 0 ? (
+            {loading ? (
+              <div className="audit-studio__empty" role="status">
+                <RefreshCw size={28} className="spin audit-studio__empty-icon" />
+                <p>Loading audit events…</p>
+              </div>
+            ) : events.length === 0 && !error ? (
               <div className="audit-studio__empty">
                 <ShieldCheck size={48} className="audit-studio__empty-icon" />
                 <h3>No Audit Events Found</h3>
@@ -751,7 +756,23 @@ export const AuditStudio: React.FC<AuditStudioProps> = ({ onBack, accessToken })
           {/* Cryptographic Verification Banner */}
           <div className="audit-verification-card">
             <div className="audit-verification-card__status">
-              {verification?.is_valid ? (
+              {verifying ? (
+                <div className="audit-verification-card__badge pending" role="status">
+                  <RefreshCw size={24} className="spin" />
+                  <div>
+                    <h4>Verifying cryptographic hash chain…</h4>
+                    <p>Integrity status is pending the server verification response.</p>
+                  </div>
+                </div>
+              ) : verification == null ? (
+                <div className="audit-verification-card__badge pending" role="status">
+                  <AlertTriangle size={24} />
+                  <div>
+                    <h4>Hash chain status not verified</h4>
+                    <p>Run verification to receive an authoritative integrity status.</p>
+                  </div>
+                </div>
+              ) : verification.is_valid ? (
                 <div className="audit-verification-card__badge valid">
                   <CheckCircle2 size={24} color="#10b981" />
                   <div>

@@ -166,6 +166,7 @@
 
 .fin-view__input {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
@@ -685,6 +686,8 @@
   justify-content: center;
   z-index: 1000;
   padding: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .fin-modal-card {
@@ -692,6 +695,9 @@
   border: 1px solid var(--color-border, #e2e8e6);
   border-radius: 0.85rem;
   max-width: 480px;
+  max-height: calc(100vh - 3rem);
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
   width: 100%;
   padding: 1.5rem;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
@@ -932,6 +938,26 @@
   opacity: 1;
 }
 
+.fin-view button {
+  min-height: 44px;
+}
+
+.fin-account-row button {
+  min-width: 44px;
+}
+
+.fin-view button:focus-visible,
+.fin-view select:focus-visible,
+.fin-view input:focus-visible {
+  outline: 3px solid var(--color-accent, #0d9488);
+  outline-offset: 2px;
+}
+
+.fin-view button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
 /* Dark Mode Overrides */
 [data-theme="dark"] .fin-view {
   background: #141d1d;
@@ -1031,22 +1057,59 @@
     width: 100%;
     flex-wrap: wrap;
   }
+
+  .fin-modal-overlay {
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+
+  .fin-modal-card {
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
 }
 
 @media (max-width: 480px) {
   .fin-view__plus-menu {
-    width: calc(100vw - 2rem);
-    left: 0;
+    position: fixed;
+    top: auto;
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    left: 0.75rem;
+    width: auto;
+    max-height: min(70vh, 32rem);
+    max-height: min(70dvh, 32rem);
+    overflow-y: auto;
+    z-index: 1001;
   }
 
   .fin-view__title {
     font-size: 1.15rem;
   }
 
-  .fin-view__send-btn,
-  .fin-view__mic-btn {
-    min-width: 38px;
-    min-height: 38px;
+  .fin-view__input-bar {
+    flex-wrap: wrap;
+    border-radius: 1rem;
+  }
+
+  .fin-view__input {
+    flex: 1 1 calc(100% - 7rem);
+    min-height: 44px;
+  }
+
+  .fin-view__send-btn {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fin-view *,
+  .fin-view *::before,
+  .fin-view *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

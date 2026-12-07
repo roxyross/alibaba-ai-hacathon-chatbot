@@ -46,7 +46,7 @@ export default function BillingPage() {
     status: "Active",
   });
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodInfo | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [, setIsLoading] = useState(true);
   const [notification, setNotification] = useState<string | null>(null);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
 
@@ -101,14 +101,23 @@ export default function BillingPage() {
       if (invRes.ok) {
         const invData = await invRes.json();
         if (Array.isArray(invData.invoices)) {
+          type RawInvoice = {
+            id: string;
+            date: string;
+            amount_usd?: number;
+            amount_pkr?: number;
+            status?: "Paid" | "Pending";
+            description?: string;
+            invoice_pdf_url?: string;
+          };
           setInvoices(
-            invData.invoices.map((inv: any) => ({
+            (invData.invoices as RawInvoice[]).map((inv) => ({
               id: inv.id,
               number: inv.id.toUpperCase(),
               date: inv.date,
               amountUSD: inv.amount_usd ?? 0,
               amountPKR: inv.amount_pkr ?? 0,
-              status: inv.status || "Paid",
+              status: inv.status === "Pending" ? "Pending" : "Paid",
               description: inv.description || "Subscription / Top-up",
               invoicePdfUrl: inv.invoice_pdf_url,
             }))
@@ -124,7 +133,10 @@ export default function BillingPage() {
   }, []);
 
   useEffect(() => {
-    fetchBillingData();
+    const t = window.setTimeout(() => {
+      void fetchBillingData();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [fetchBillingData]);
 
   const handleCancelPlan = async () => {

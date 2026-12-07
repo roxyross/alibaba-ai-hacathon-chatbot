@@ -1,0 +1,102 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "uncommitted changes present; test screenshots reflect current working tree",
+    "captured_utc":  "2026-10-20T13:16:49.5226658Z",
+    "browser":  "Playwright desktop-standard",
+    "route":  "/ (SPA initial chat view)",
+    "api_behavior":  "mocked by Playwright",
+    "viewport_matrix":  [
+                            "320x568",
+                            "320x740",
+                            "360x800",
+                            "375x812",
+                            "390x844",
+                            "430x932",
+                            "768x1024",
+                            "820x1180",
+                            "1024x768",
+                            "1280x800",
+                            "1366x768",
+                            "1440x900",
+                            "1920x1080"
+                        ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "result":  "38 focused tests passed; screenshot set includes 13 viewport cases and sidebar expanded/collapsed/mobile/short-height states",
+    "screenshots":  [
+                        {
+                            "file":  "collapsed-desktop-rail.png",
+                            "sha256":  "C5EF46EB81DB1F875FDAF3810C79D445E1F128777451BD8C17EDC3F8AB6EAFE1"
+                        },
+                        {
+                            "file":  "expanded-dark.png",
+                            "sha256":  "BCE38990651ECC7AD6DE3F78BE46231539B5FA28E17752285520A51BC7B4F30D"
+                        },
+                        {
+                            "file":  "expanded-light.png",
+                            "sha256":  "C72F69979055C20026457B350A9DC3E5D58188B82A5144E3A8C402239483FAA4"
+                        },
+                        {
+                            "file":  "mobile-drawer.png",
+                            "sha256":  "590B8E43983C5B6A234A192DCC3160FF3B1AAF022CEB52DACACB5C8A3E7471EB"
+                        },
+                        {
+                            "file":  "short-desktop-height.png",
+                            "sha256":  "F35EDF0C23F3059F9DED5A26E56C532505CD9AC90A50DF7C7C368710511B69F0"
+                        },
+                        {
+                            "file":  "viewport-desktop-hd-1920.png",
+                            "sha256":  "20B7DDE6B4D00EE41FD3D6A730533BB449A5AEE16F8B3963E0C9F0297F34DF3A"
+                        },
+                        {
+                            "file":  "viewport-desktop-standard-1440.png",
+                            "sha256":  "D58790976A6FFF788755C722DF1631FB7DBB4CBC4576B094C7F254E334F7F8C5"
+                        },
+                        {
+                            "file":  "viewport-laptop-common-1366.png",
+                            "sha256":  "DCA25D93A69777B1AA0CCC356F82586765714A187F4B6EB16D5E80CA2D5A99DD"
+                        },
+                        {
+                            "file":  "viewport-laptop-small-1280.png",
+                            "sha256":  "3D36825541507EF8B46A11B9E7508EFAAEC83CAA0448084F4AEF1A7805118359"
+                        },
+                        {
+                            "file":  "viewport-mobile-android-360.png",
+                            "sha256":  "F7B1980C4BBBEE0D86E3ADBB2F3BDA37E236ABFA8EEFADA21C55BCD0C2E1A9B5"
+                        },
+                        {
+                            "file":  "viewport-mobile-compact-320.png",
+                            "sha256":  "DD878DA954035F294B71D120B9E7BB37A90C1114D0129744D86CAA057060B9CD"
+                        },
+                        {
+                            "file":  "viewport-mobile-iphone-375.png",
+                            "sha256":  "585C644D317673709E9835A977FF73A388DB979A4F00C46635AEE782B54A4EE8"
+                        },
+                        {
+                            "file":  "viewport-mobile-iphone-max-430.png",
+                            "sha256":  "B289A5E464915C5C45281EBC291BAB1A87FA410FCD3A361F67D11228650A13F8"
+                        },
+                        {
+                            "file":  "viewport-mobile-iphone-pro-390.png",
+                            "sha256":  "5BE19ADF36752DC08258B4CD3F5E3C41E0F967D41A3D43199C5B099C438E0FB5"
+                        },
+                        {
+                            "file":  "viewport-mobile-tall-320.png",
+                            "sha256":  "FD3CC6CADC62D7DC8D7FC8CC77CBB73977455C7F4B7EA7D2BD8463BF05086D2A"
+                        },
+                        {
+                            "file":  "viewport-tablet-landscape-1024.png",
+                            "sha256":  "6E1B293A287AFC08D4F92854D1E2ECB11A8CB82D3975492B6276AB7E28E74F1E"
+                        },
+                        {
+                            "file":  "viewport-tablet-portrait-768.png",
+                            "sha256":  "A8C45836368540076F0B8A33435627F1C1A9210DB41920912EB7D1D82FE2E98D"
+                        },
+                        {
+                            "file":  "viewport-tablet-tall-820.png",
+                            "sha256":  "6CFAA0C14BCFFEED0C3252A2E2311CF4173BB1C4E12B03E84F69ED2A55D8EE53"
+                        }
+                    ]
+}

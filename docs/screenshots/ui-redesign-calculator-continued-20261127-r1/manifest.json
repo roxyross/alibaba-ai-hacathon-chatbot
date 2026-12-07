@@ -1,0 +1,121 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "working_tree":  "dirty; current calculator state included",
+    "route":  "Calculator",
+    "command":  "npx playwright test tests/e2e/calculator_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/calculator-continuation-20261127-r2",
+    "result":  "11 passed",
+    "backend":  "Python calculator API mocked 503; chat stream response mocked; local arithmetic evaluated in browser",
+    "screenshot_count":  16,
+    "viewports":  [
+                      "320x568",
+                      "360x800",
+                      "375x812",
+                      "390x844",
+                      "768x1024",
+                      "1024x768",
+                      "1440x900",
+                      "1920x1080"
+                  ],
+    "themes":  [
+                   "light",
+                   "dark"
+               ],
+    "images":  [
+                   {
+                       "file":  "calculator-desktop-1440-dark.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "dark",
+                       "sha256":  "2B115DD849D3122E661280007149A8BB788015C81F1CE051E440DE09025E79D4"
+                   },
+                   {
+                       "file":  "calculator-desktop-1440-light.png",
+                       "viewport":  "desktop-1440",
+                       "theme":  "light",
+                       "sha256":  "81A200AF53F8C6E2E4C729F8DB3B6D379194EBD6C494AC12657B162924C628B9"
+                   },
+                   {
+                       "file":  "calculator-desktop-1920-dark.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "dark",
+                       "sha256":  "E30E3C7648FE02598E80E05425386AD4704DC93258B233B6D8012DBC4CD95861"
+                   },
+                   {
+                       "file":  "calculator-desktop-1920-light.png",
+                       "viewport":  "desktop-1920",
+                       "theme":  "light",
+                       "sha256":  "D7ED180A4DED568C021F2601D6EA5D8BF51AA87CA062219B1FDB5199AE678714"
+                   },
+                   {
+                       "file":  "calculator-laptop-1024-dark.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "dark",
+                       "sha256":  "D7C5E31E1AA7FC0F845892C6C5E56C7A0908378EBDC484756D2B32F489C3D296"
+                   },
+                   {
+                       "file":  "calculator-laptop-1024-light.png",
+                       "viewport":  "laptop-1024",
+                       "theme":  "light",
+                       "sha256":  "E35542929EABF3737443BFEB19405D946CAB5D06563C0B23B4986BA63FD03BD0"
+                   },
+                   {
+                       "file":  "calculator-mobile-320-dark.png",
+                       "viewport":  "mobile-320",
+                       "theme":  "dark",
+                       "sha256":  "D9B2521B1A498DEC3821AFC4B88A1AFD7A231A4F26FF9F5A5FF1313E2600A0A0"
+                   },
+                   {
+                       "file":  "calculator-mobile-320-light.png",
+                       "viewport":  "mobile-320",
+                       "theme":  "light",
+                       "sha256":  "9203CB5013554AEDD1CB34DA1142EA971AC7B8D10E3622AC383FC63C7D4CE68E"
+                   },
+                   {
+                       "file":  "calculator-mobile-360-dark.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "dark",
+                       "sha256":  "EB764FA3913BF154C5DE117CA5DF1CDD302111B833B755F028CF695A2AA4D7B4"
+                   },
+                   {
+                       "file":  "calculator-mobile-360-light.png",
+                       "viewport":  "mobile-360",
+                       "theme":  "light",
+                       "sha256":  "5CDFE52890985517003C7F84718357523E7CBC6207D62C3A51F40C60E143216A"
+                   },
+                   {
+                       "file":  "calculator-mobile-375-dark.png",
+                       "viewport":  "mobile-375",
+                       "theme":  "dark",
+                       "sha256":  "9CEFEF888FE7C37B13F41239F1CAE353C3E071BFE5E1D215D750A5B5BF481A7D"
+                   },
+                   {
+                       "file":  "calculator-mobile-375-light.png",
+                       "viewport":  "mobile-375",
+                       "theme":  "light",
+                       "sha256":  "51E03DE2E226D73D8EA2278DBEB8147610B2AA25AEC6186EBB301522CA7D0C14"
+                   },
+                   {
+                       "file":  "calculator-mobile-390-dark.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "dark",
+                       "sha256":  "301AD57A68C5185EB954E1AF86E6B05DE3E99DBE8D992EA2FE61FADB1160DBCD"
+                   },
+                   {
+                       "file":  "calculator-mobile-390-light.png",
+                       "viewport":  "mobile-390",
+                       "theme":  "light",
+                       "sha256":  "A4D03DF6750415ED5CACF25960C82C2D07F98FE0D1A7CE8A0134B814796189E2"
+                   },
+                   {
+                       "file":  "calculator-tablet-768-dark.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "dark",
+                       "sha256":  "52F1FB514AA03882A16431D45AD2D037498AE023C5A01CD356BEBF7BC6FF4F02"
+                   },
+                   {
+                       "file":  "calculator-tablet-768-light.png",
+                       "viewport":  "tablet-768",
+                       "theme":  "light",
+                       "sha256":  "6A4FE8505767CC4CA9379BCDC023EEDE4296A88A6C2C18FCE45637B7B86CC5CE"
+                   }
+               ]
+}

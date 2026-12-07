@@ -782,14 +782,12 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .browser-studio__task-card:hover {
   background: var(--bg-card-hover, rgba(255, 255, 255, 0.06));
   border-color: rgba(56, 189, 248, 0.3);
-  transform: translateY(-2px);
 }
 
 .browser-studio__task-card-top {
@@ -812,6 +810,22 @@
   font-weight: 600;
   margin: 0;
   color: var(--text-primary, #f1f5f9);
+}
+
+.browser-studio__task-open-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.browser-studio__task-open-btn:focus-visible {
+  outline: 2px solid var(--accent-primary, #0f766e);
+  outline-offset: 3px;
 }
 
 .browser-studio__task-url {
@@ -966,12 +980,13 @@
   margin: 0;
   font-family: monospace;
   font-size: 0.78rem;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--color-bg, #f8faf9);
+  border: 1px solid var(--color-border, #d8e2df);
   padding: 1rem;
   border-radius: 8px;
   max-height: 280px;
   overflow-y: auto;
-  color: #cbd5e1;
+  color: var(--color-text, #1e292b);
 }
 
 .browser-studio__modal-footer {
@@ -1163,5 +1178,69 @@
   .browser-studio__inspection-header {
     padding: 1rem;
   }
+}
+
+/* Shared Roxy accent and legible action states */
+.browser-studio__icon-box {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-border);
+  color: var(--color-accent-text);
+}
+
+.browser-studio__tab--active,
+.browser-studio__filter-pill--active {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-border);
+  color: var(--color-accent-text);
+}
+
+.browser-studio__badge,
+.browser-studio__h-level,
+.browser-studio__step-pill {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-border);
+  color: var(--color-accent-text);
+}
+
+.browser-studio__search-form:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-subtle);
+}
+
+.browser-studio__inspect-btn:not(:disabled),
+.browser-studio__run-flow-btn:not(:disabled) {
+  background: var(--color-accent-hover);
+  border: 1px solid var(--color-accent-hover);
+  color: #ffffff;
+  opacity: 1;
+}
+
+.browser-studio__inspect-btn:not(:disabled):hover,
+.browser-studio__run-flow-btn:not(:disabled):hover {
+  background: var(--color-accent-hover);
+  opacity: 1;
+}
+
+.browser-studio__chip:hover,
+.browser-studio__link-url:hover,
+.browser-studio__stat-val,
+.browser-studio__modal-copy-btn {
+  color: var(--color-accent-text);
+}
+
+.browser-studio__task-card:hover {
+  border-color: var(--color-accent);
+}
+
+.browser-studio__modal-copy-btn {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .browser-studio__inspect-btn:not(:disabled),
+[data-theme="dark"] .browser-studio__run-flow-btn:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #082b28;
 }
 

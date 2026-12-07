@@ -371,9 +371,32 @@ function FormattedContent({
 
   const renderTextWithFormatting = (text: string, key: string): React.ReactNode => {
     const lines = text.split('\n');
+    const consumedTableLines = new Set<number>();
+    const tableCells = (line: string) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((cell) => cell.trim());
+    const isTableRule = (line: string) => /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim());
     return (
-      <span key={key}>
+      <div key={key} className="chat-message__formatted">
         {lines.map((line, lIdx) => {
+          if (consumedTableLines.has(lIdx)) return null;
+          if (lIdx + 1 < lines.length && line.includes('|') && isTableRule(lines[lIdx + 1])) {
+            const headers = tableCells(line);
+            const rows: string[][] = [];
+            consumedTableLines.add(lIdx + 1);
+            for (let rowIndex = lIdx + 2; rowIndex < lines.length && lines[rowIndex].includes('|'); rowIndex += 1) {
+              rows.push(tableCells(lines[rowIndex]));
+              consumedTableLines.add(rowIndex);
+            }
+            return (
+              <div className="chat-message__table-wrap" role="region" aria-label="Scrollable message table" tabIndex={0} key={`table-${lIdx}`}>
+                <table className="chat-message__table">
+                  <thead><tr>{headers.map((cell, index) => <th scope="col" key={`h-${index}`}>{cell}</th>)}</tr></thead>
+                  <tbody>{rows.map((row, rowIndex) => (
+                    <tr key={`r-${rowIndex}`}>{headers.map((_, cellIndex) => <td key={`c-${cellIndex}`}>{row[cellIndex] || ''}</td>)}</tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            );
+          }
           const isBullet = line.trim().startsWith('- ') || line.trim().startsWith('* ');
           const lineContent = isBullet ? line.trim().substring(2) : line;
 
@@ -457,7 +480,7 @@ function FormattedContent({
             </React.Fragment>
           );
         })}
-      </span>
+      </div>
     );
   };
 

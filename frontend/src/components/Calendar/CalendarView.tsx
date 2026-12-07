@@ -59,6 +59,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   const [newEventLocation, setNewEventLocation] = useState('');
   const [newEventCategory, setNewEventCategory] = useState<'meeting' | 'hackathon' | 'deadline' | 'personal' | 'reminder'>('meeting');
   const [newEventDescription, setNewEventDescription] = useState('');
+  const [newEventError, setNewEventError] = useState<string | null>(null);
+  const [isSavingEvent, setIsSavingEvent] = useState(false);
 
   // AI Prompt Scheduling state
   const [aiPrompt, setAiPrompt] = useState('');
@@ -74,6 +76,24 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   const [isExecutingVoice, setIsExecutingVoice] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const eventDialogOpenerRef = useRef<HTMLElement | null>(null);
+
+  const closeAddModal = useCallback(() => {
+    setShowAddModal(false);
+    window.requestAnimationFrame(() => eventDialogOpenerRef.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    if (!showAddModal) return;
+    const handleDialogEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeAddModal();
+      }
+    };
+    window.addEventListener('keydown', handleDialogEscape);
+    return () => window.removeEventListener('keydown', handleDialogEscape);
+  }, [closeAddModal, showAddModal]);
 
   // Fetch live events from API
   const fetchEvents = useCallback(async () => {
@@ -166,7 +186,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
   const handleAddEvent = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newEventSummary.trim()) return;
+    if (!newEventSummary.trim() || isSavingEvent) return;
     if (!accessToken) {
       showNotification('Sign in to create and save calendar events.', 'info');
       return;
@@ -181,6 +201,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       location: newEventLocation.trim() || undefined,
     };
 
+    setIsSavingEvent(true);
+    setNewEventError(null);
     try {
       const res = await fetch(`${API_BASE}/calendar/events`, {
         method: 'POST',
@@ -193,18 +215,19 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       if (res.ok) {
         await fetchEvents();
         showNotification(`Event "${payload.title}" scheduled successfully.`, 'success');
+        setNewEventSummary('');
+        setNewEventDescription('');
+        setNewEventLocation('');
+        closeAddModal();
       } else {
         const err = await res.json().catch(() => ({}));
-        showNotification(err.detail || 'Failed to create calendar event.', 'error');
+        setNewEventError(err.detail || 'Failed to create calendar event. Your details are still here; you can retry.');
       }
     } catch {
-      showNotification('Network error while creating calendar event.', 'error');
+      setNewEventError('Network error while creating calendar event. Your details are still here; you can retry.');
+    } finally {
+      setIsSavingEvent(false);
     }
-
-    setNewEventSummary('');
-    setNewEventDescription('');
-    setNewEventLocation('');
-    setShowAddModal(false);
   };
 
   const handleDeleteEvent = async (id: string) => {
@@ -532,6 +555,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             type="button"
             className="calendar-btn-add"
             onClick={() => {
+              eventDialogOpenerRef.current = document.activeElement as HTMLElement;
+              setNewEventError(null);
               setNewEventDate(selectedDate);
               setShowAddModal(true);
             }}
@@ -647,7 +672,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       )}
 
       {/* AI Quick Scheduling Prompt Bar */}
-      <div style={{
+      <div className="calendar-ai-prompt" style={{
         display: 'flex',
         gap: '0.5rem',
         background: 'var(--color-surface, #1e1e2e)',
@@ -656,10 +681,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         border: '1px solid var(--color-border, #313244)',
         alignItems: 'center',
       }}>
-        <span style={{ fontSize: '1.1rem' }}>⚡</span>
+        <span className="calendar-ai-prompt__icon" aria-hidden="true" style={{ fontSize: '1.1rem' }}>⚡</span>
         <input
+          className="calendar-ai-prompt__input"
           type="text"
-          placeholder='Schedule with AI: e.g. "Sprint sync with team tomorrow at 3pm for 45 minutes on Zoom"'
+          aria-label="Describe an event to schedule with AI"
+          placeholder="Describe an event to schedule with AI…"
           value={aiPrompt}
           onChange={(e) => setAiPrompt(e.target.value)}
           onKeyDown={(e) => {
@@ -678,6 +705,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           }}
         />
         <button
+          className="calendar-ai-prompt__submit"
           type="button"
           onClick={handleParseAi}
           disabled={!aiPrompt.trim() || isParsingAI}
@@ -808,6 +836,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               type="button"
               className="calendar-agenda__add-btn"
               onClick={() => {
+                eventDialogOpenerRef.current = document.activeElement as HTMLElement;
                 setNewEventDate(selectedDate);
                 setShowAddModal(true);
               }}
@@ -831,6 +860,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   type="button"
                   className="calendar-btn-today"
                   onClick={() => {
+                    eventDialogOpenerRef.current = document.activeElement as HTMLElement;
                     setNewEventDate(selectedDate);
                     setShowAddModal(true);
                   }}
@@ -896,14 +926,36 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
       {/* Add Event Modal */}
       {showAddModal && (
-        <div className="calendar-modal-overlay" onClick={() => setShowAddModal(false)}>
-          <div className="calendar-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="calendar-modal-overlay" onClick={closeAddModal}>
+          <div
+            className="calendar-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="calendar-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(event) => {
+              if (event.key !== 'Tab') return;
+              const focusable = event.currentTarget.querySelectorAll<HTMLElement>(
+                'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [href], [tabindex]:not([tabindex="-1"])',
+              );
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+              if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last?.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
+              }
+            }}
+          >
             <div className="calendar-modal__header">
-              <h3 className="calendar-modal__title">New Calendar Event</h3>
+              <h3 id="calendar-modal-title" className="calendar-modal__title">New Calendar Event</h3>
               <button
                 type="button"
                 className="calendar-modal__close"
-                onClick={() => setShowAddModal(false)}
+                aria-label="Close event form"
+                onClick={closeAddModal}
               >
                 ✕
               </button>
@@ -1009,19 +1061,23 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 />
               </div>
 
+              {newEventError && <div className="calendar-form__error" role="alert">{newEventError}</div>}
+
               <div className="calendar-form__actions">
                 <button
                   type="button"
                   className="calendar-btn-cancel"
-                  onClick={() => setShowAddModal(false)}
+                  onClick={closeAddModal}
+                  disabled={isSavingEvent}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   className="calendar-btn-submit"
+                  disabled={isSavingEvent}
                 >
-                  Save Event
+                  {isSavingEvent ? 'Saving…' : 'Save Event'}
                 </button>
               </div>
             </form>

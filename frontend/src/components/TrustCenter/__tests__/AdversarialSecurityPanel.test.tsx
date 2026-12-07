@@ -10,6 +10,8 @@ describe('Phase 24: Adversarial Security Panel Component Suite', () => {
   it('renders Adversarial Security Panel header and audit controls', () => {
     const html = renderToString(<AdversarialSecurityPanel {...mockProps} />);
     expect(html).toContain('Adversarial Security Defense Suite');
+    expect(html).toContain('NOT EVALUATED');
+    expect(html).not.toContain('>HARDENED</span>');
     expect(html).toContain('Run Full Security Audit');
     expect(html).toContain('Prompt, Command, SQL, Path, SSRF');
   });

@@ -1,0 +1,119 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "tested_worktree":  "dirty; pre-existing user changes preserved plus scoped UI/CSS/test changes",
+    "run_date":  "2026-11-11",
+    "command":  "npx playwright test tests/e2e/research_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/research-hub-redesign-final3-20261111",
+    "result":  "6 passed",
+    "api_behavior":  "Mocked saved reports, authentication, sessions/models; research returns an intentional 503 and URL fetch returns a mocked 404; no live research, source fetch, or provider use",
+    "contrast":  "Enabled Run Deep Research foreground/background pair computed in browser and calculated \u003e=4.5:1 in light and dark. Surface token colors and mobile tab bounds/scroll are asserted.",
+    "screenshots":  [
+                        {
+                            "file":  "research-desktop-1440-dark.png",
+                            "sha256":  "4E9918822BC2303299CD997EE2E35FB4FBFEFE3F44B03A8E63302EF617340855",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher with mocked research and URL-fetch service errors",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-desktop-1440-light.png",
+                            "sha256":  "19065201CDB1E12C2991AAC149C34FAB0A59B61E1C50F58C262A9E4ED1E1437D",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher initial state; failed services are surfaced in test assertions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-desktop-1920-dark.png",
+                            "sha256":  "1EF435DABF719ECECB6CA0098A24897F2AB69115EE2EECE421AB1772DC88C738",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher with mocked research and URL-fetch service errors",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-desktop-1920-light.png",
+                            "sha256":  "A555E7739EC66E27C060E501689726BE9805BB266C53D8874E28EC463D767CA0",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher initial state; failed services are surfaced in test assertions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-laptop-1024-dark.png",
+                            "sha256":  "73F1CB31BDB6AF8FB384C5981C1C9DFFD5319E709AA3B314A7BDA06BA7BFAE03",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher with mocked research and URL-fetch service errors",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-laptop-1024-light.png",
+                            "sha256":  "C38120FB9101A7DB6A13A6EA07CB1224097787497A92A9C88210CE2B08FE40F0",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher initial state; failed services are surfaced in test assertions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-mobile-360-dark.png",
+                            "sha256":  "88F2614C3FAA0E6D476A9A8B189AD8A283D7EFE03E0F36D13F7196EA55900906",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher with mocked research and URL-fetch service errors",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-mobile-360-light.png",
+                            "sha256":  "71A444ED7C6DE9D5B6EAA2088031C76C1F4119A0211C13DD9FF7BFF2F26B74C8",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher initial state; failed services are surfaced in test assertions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-mobile-390-dark.png",
+                            "sha256":  "3A9D916970BA114B0F799AF921ECB716EE0E3ECA1ABF9A1FB55FEA9E5FADDA12",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher with mocked research and URL-fetch service errors",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-mobile-390-light.png",
+                            "sha256":  "AA29DA3C0A3CECF3B2B213ACA172C07B612196F756755CAF0ED80AB400D328E0",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher initial state; failed services are surfaced in test assertions",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-tablet-768-dark.png",
+                            "sha256":  "6D303B706B3D0D014747F40DAE04A88170E695D3535A1FEC4371BC81DE9555DA",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher with mocked research and URL-fetch service errors",
+                            "result":  "PASS"
+                        },
+                        {
+                            "file":  "research-tablet-768-light.png",
+                            "sha256":  "CA0C074716C84D2579B704BB59DBDF4B79D028D4EC7B705B82ACCA4C703A4710",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "route":  "SPA Deep Research view",
+                            "state":  "Launcher initial state; failed services are surfaced in test assertions",
+                            "result":  "PASS"
+                        }
+                    ]
+}

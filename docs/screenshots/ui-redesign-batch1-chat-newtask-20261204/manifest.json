@@ -1,0 +1,244 @@
+{
+  "testedRevision": "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+  "branch": "design/roxy-ui-ux-redesign",
+  "suite": "Batch 1 Chat & New Task Playwright (API-fixture-backed)",
+  "command": "npx playwright test tests/e2e/new_task_redesign.spec.ts tests/e2e/chat_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1",
+  "result": "38 passed",
+  "screenshots": [
+    {
+      "file": "chat-mobile-390-dark.png",
+      "sha256": "C1D68D8225956F856DE27D05D88C771FC26734344A6ED8650F3258DF73B0931A",
+      "bytes": 38871
+    },
+    {
+      "file": "chat-mobile-390-light.png",
+      "sha256": "F3ED13452B736EFCD0EBB25050D767B8168C17A869B0FB494717DAD68B805D0B",
+      "bytes": 80952
+    },
+    {
+      "file": "chat-mobile-360-dark.png",
+      "sha256": "9309B395F83ACF0CC9706DCF9A8950A8A71E0E312F71C4B4417BA03CD3E1EB6C",
+      "bytes": 39167
+    },
+    {
+      "file": "chat-mobile-360-light.png",
+      "sha256": "43C03795811CB814AC64B4314D59F9672D105A589EF76546246D26C7FFB4BD89",
+      "bytes": 82016
+    },
+    {
+      "file": "chat-laptop-1024-dark.png",
+      "sha256": "127C0C04F75A7B44A23BA9FC7474DE6733F4551974879058E0E14BF0E59D6DC8",
+      "bytes": 82705
+    },
+    {
+      "file": "chat-laptop-1024-light.png",
+      "sha256": "153572066B5C3651EE421083D269A37CE137DA1F0656E4C6C0074E5EC44F1D3B",
+      "bytes": 150556
+    },
+    {
+      "file": "chat-desktop-1920-dark.png",
+      "sha256": "0AA27EDE0516D4D7E1BCB956F0816E88A68484AE79E5B337B0E3B7B06B92E0DF",
+      "bytes": 101933
+    },
+    {
+      "file": "chat-desktop-1920-light.png",
+      "sha256": "22F93C4D24B466E9A1A999684BB3776543CB0A23EF192CD337C55E19EF38E043",
+      "bytes": 179277
+    },
+    {
+      "file": "chat-tablet-768-dark.png",
+      "sha256": "B36F21FB69FAB8BA0CA423A57EB93B4A1FF315488B93FF131330756DBAF42E71",
+      "bytes": 45789
+    },
+    {
+      "file": "chat-tablet-768-light.png",
+      "sha256": "AE03F4C5CEB6B90E26EEE834A4C152C65C110554BEADA0B68D90E976645C3E50",
+      "bytes": 114597
+    },
+    {
+      "file": "chat-desktop-1440-dark.png",
+      "sha256": "5C262013AF34D87A1B85A248BEC1A3559F3071E9F49093AA76DA3DE8086A2E42",
+      "bytes": 91914
+    },
+    {
+      "file": "chat-desktop-1440-light.png",
+      "sha256": "CC2AF86715A5D05093FA212F2BD9BB3DC1333454315398E1EACE879B39AFEEF9",
+      "bytes": 151627
+    },
+    {
+      "file": "chat-scratchpad-handoff.png",
+      "sha256": "CCD6C83576B2770B643689D264980A1BC86FEDE66B6272E5E9101F321F0FD4A5",
+      "bytes": 125070
+    },
+    {
+      "file": "chat-history-retry-error.png",
+      "sha256": "FF090DD46226922CA53972223B31B1B14BCABE2F382DB7241DF66E79D166FA7D",
+      "bytes": 169277
+    },
+    {
+      "file": "chat-history-retry-recovered.png",
+      "sha256": "57518626C2CD04772C6A7A0BB3A7A14D67E9E65CD9A7E59701C5DAA6288768D1",
+      "bytes": 120798
+    },
+    {
+      "file": "chat-long-history-mobile-code.png",
+      "sha256": "1246BEB5EE735171B59B8FDD759FA8F85574654A76C759CEBCBBEBEC1E921097",
+      "bytes": 40727
+    },
+    {
+      "file": "chat-long-history-mobile.png",
+      "sha256": "08DB20B7745067ED9D1034D1F448891CA866EF78AD06D159E1154A79251FD4C6",
+      "bytes": 50296
+    },
+    {
+      "file": "chat-retry-failure-visible.png",
+      "sha256": "D0CAFE44FC37E5197C9251D91FBA42D2E6286318603E10ED0B047EC576C284E7",
+      "bytes": 102698
+    },
+    {
+      "file": "chat-retry-recovered.png",
+      "sha256": "42CE959600AB73D9E73E68DC6EACB824A19316CD44C8633CA6C0A6701744F58E",
+      "bytes": 103086
+    },
+    {
+      "file": "chat-scroll-alpha-restored-mobile.png",
+      "sha256": "CB8882D08D45106E6415BB92692012F54CD11E983F9B1DE7EE1FD695E138D4BC",
+      "bytes": 70197
+    },
+    {
+      "file": "chat-scroll-alpha-saved-mobile.png",
+      "sha256": "96F0D5EB628811BC1E3697C60F0FBE6859A733261C62A469FA55F8ABB8C3FCF6",
+      "bytes": 53086
+    },
+    {
+      "file": "chat-task-workspace-laptop-1024-light.png",
+      "sha256": "56AF85092B938DDA7ACDF5F3EA7352155B407A0F6286024498FA05AD53400071",
+      "bytes": 103730
+    },
+    {
+      "file": "chat-task-workspace-desktop-1440-light.png",
+      "sha256": "37B476092E0CF7892CC0801E7C91E20E1313EDB3D700376BFD6942C516B80FAF",
+      "bytes": 121640
+    },
+    {
+      "file": "chat-task-workspace-tablet-768-light.png",
+      "sha256": "9FB7DD92BC46152C4E102BCC0C381717CFBCFB45E6E075D92BF5775B725890D1",
+      "bytes": 71441
+    },
+    {
+      "file": "chat-task-workspace-desktop-1440-dark.png",
+      "sha256": "7E3F5EF061264C7B9D6A731F49740C97AF67314D57B456D265A144EA3D888D82",
+      "bytes": 116130
+    },
+    {
+      "file": "chat-task-workspace-mobile-360-light.png",
+      "sha256": "2D996A498D6D610A85171DC32C6A470DFC3C83B416FEA4F74F183C28B227959D",
+      "bytes": 54131
+    },
+    {
+      "file": "chat-task-workspace-desktop-1920-light.png",
+      "sha256": "70D02E9A370B75E8E88470DBC5241E909C351ADC1CDA5640A32A455285B0329F",
+      "bytes": 125352
+    },
+    {
+      "file": "chat-task-workspace-tablet-768-dark.png",
+      "sha256": "A8A21B715838D4871796AE2F139BCF9676BC969641A45A52CB29E0AF3FFC9AEF",
+      "bytes": 67922
+    },
+    {
+      "file": "chat-task-workspace-mobile-390-dark.png",
+      "sha256": "3766C951F0138CD0809B3CCE8403F25B01FAAB0B3F8EABB021FB2EDE62809FA8",
+      "bytes": 54874
+    },
+    {
+      "file": "chat-task-workspace-mobile-390-light.png",
+      "sha256": "A7FEDC8D36BD2F381DC1DB88DC472045CA387A3FA934DF2D9AF52EEC09BBCBEE",
+      "bytes": 59399
+    },
+    {
+      "file": "chat-task-workspace-laptop-1024-dark.png",
+      "sha256": "70D9F9F4C05616136147185B38B4FBD88CF1574560AB797BD5BC8E967E5CFD3C",
+      "bytes": 100701
+    },
+    {
+      "file": "chat-task-workspace-desktop-1920-dark.png",
+      "sha256": "1B94A6ADC54AF517D4EA0BD2B23B71D18A9B8722EC5184A7A145814722D2E898",
+      "bytes": 120156
+    },
+    {
+      "file": "chat-task-workspace-mobile-360-dark.png",
+      "sha256": "03FB3336E2DFEB4CF8F09E999BC868DDAE2CE0383BB7EC05B9A6C7CDF2649B1F",
+      "bytes": 53389
+    },
+    {
+      "file": "task-tablet-768-dark.png",
+      "sha256": "FF9C13399088EDCF372751BE11BD79F54D3271D37F2FF3C2D8DC6B8ABB73EA2E",
+      "bytes": 100413
+    },
+    {
+      "file": "task-tablet-768-light.png",
+      "sha256": "9D9C3C09C970C4736CF8C2358B2D8D1FEFD00A7CD3B0C86F6DF3309EFA28A1DC",
+      "bytes": 235104
+    },
+    {
+      "file": "task-session-creating-mobile.png",
+      "sha256": "FD89C6141A6C244275291552806B6422AABA4F766F1B89F292A0425D12223A85",
+      "bytes": 167989
+    },
+    {
+      "file": "task-mobile-390-dark.png",
+      "sha256": "0500BA001761CB773F56948A81F4993C75EA111B6F9526C5F453FA6F4D417962",
+      "bytes": 143878
+    },
+    {
+      "file": "task-mobile-390-light.png",
+      "sha256": "A83213EB05B2F89E112FD15B620AA77CE62CF649AAECD71F7D557B8E671E2FAF",
+      "bytes": 83160
+    },
+    {
+      "file": "task-session-failure-mobile.png",
+      "sha256": "3E97753E22AADC1C4154DA9C522CC98ECB0FB2A084234E148B3AD6DBCE4BC3F0",
+      "bytes": 179883
+    },
+    {
+      "file": "task-desktop-1440-dark.png",
+      "sha256": "2811361D01B3B7831D364D1C4503A259BC75106BFE2F73BE9982D4E423218C00",
+      "bytes": 181324
+    },
+    {
+      "file": "task-desktop-1440-light.png",
+      "sha256": "F178CDDE85D271D6A6ECCB0752B57F10D7F00F3FCC53B160EE18E3D6BD99E284",
+      "bytes": 171150
+    },
+    {
+      "file": "task-laptop-1024-dark.png",
+      "sha256": "776B903FD5F2AC227C6EE3E10E3DEFD1D3E2142581E6984E0FE91F16FEFB0529",
+      "bytes": 135160
+    },
+    {
+      "file": "task-laptop-1024-light.png",
+      "sha256": "4A575546C4AD39F805225ABB034D84515F5D4F3BDACA04B3A63C82AEA1A2A49B",
+      "bytes": 140653
+    },
+    {
+      "file": "task-mobile-360-dark.png",
+      "sha256": "5535D563491A3978F1EC9CFF4BCA42A4A508884037322ED84AD60DEB6FD56985",
+      "bytes": 75999
+    },
+    {
+      "file": "task-mobile-360-light.png",
+      "sha256": "88CF768D0031B5CD4244DCBB1165E1F7FED57AE48EC2428A279B55B5EB9B3073",
+      "bytes": 110381
+    },
+    {
+      "file": "task-desktop-1920-dark.png",
+      "sha256": "E00214D91DFF9F5C17D671DDC7489E63C97706123C756269BC0F3B839EE1C956",
+      "bytes": 173789
+    },
+    {
+      "file": "task-desktop-1920-light.png",
+      "sha256": "00AA7B78B9D47A52E49AA013443738A1776726D4BA2613A7A6AE1DCBDCB75B2B",
+      "bytes": 183236
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Deep Research",
+    "command":  "npx playwright test tests/e2e/research_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/research-continuation-20261127-r5",
+    "result":  "8 passed",
+    "environment":  "Playwright Chromium; research and URL extraction responses are fixtures; no live provider/fetch",
+    "inspected":  [
+                      "desktop-1440 populated report light/dark",
+                      "mobile-390 research controls light/dark"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "research-desktop-1440-dark.png",
+                            "sha256":  "1CDA64BBB792BFD05EE00979789E58262D51647B9D2C4B3F79185760E15FC3AE",
+                            "bytes":  124387
+                        },
+                        {
+                            "file":  "research-desktop-1440-light.png",
+                            "sha256":  "F27CCB92EDE557275424F4702D446F58370D679868FA039B53C861FFE8118954",
+                            "bytes":  123767
+                        },
+                        {
+                            "file":  "research-desktop-1920-dark.png",
+                            "sha256":  "FA8AC819F7E698CEA69B5267D8EDF8F1242B9819C23AE5629D296C87200B7E92",
+                            "bytes":  134475
+                        },
+                        {
+                            "file":  "research-desktop-1920-light.png",
+                            "sha256":  "0191D38167785B8341DE99E9C5EE40F27C9D61C5C060706AB1738FD6506C40BB",
+                            "bytes":  133665
+                        },
+                        {
+                            "file":  "research-laptop-1024-dark.png",
+                            "sha256":  "04D927D01CFAEBCBA1473080119915D42486C345463A27DE8324EFFCA73EA23E",
+                            "bytes":  107575
+                        },
+                        {
+                            "file":  "research-laptop-1024-light.png",
+                            "sha256":  "F4BBB4E20FB096F7EC7412D0399FB2487FB9CD95CEA350D9CC1B6029574F8C30",
+                            "bytes":  110679
+                        },
+                        {
+                            "file":  "research-mobile-360-dark.png",
+                            "sha256":  "CDADE09BDB7E12A5C7D9626716CF7552FF9235D4404054E9B26BC92438A82C10",
+                            "bytes":  47877
+                        },
+                        {
+                            "file":  "research-mobile-360-light.png",
+                            "sha256":  "8BCBD731FAED4B06B27DBAE402133A16C1BBA7A3D918CD59FCF7160C37B45C3A",
+                            "bytes":  53044
+                        },
+                        {
+                            "file":  "research-mobile-390-dark.png",
+                            "sha256":  "E016BB1F7AE2F7102893DED1B474B3E16C5DB95956D1A1054A76539F1A7EDCF3",
+                            "bytes":  54361
+                        },
+                        {
+                            "file":  "research-mobile-390-light.png",
+                            "sha256":  "30FA5BCCBB85B6B6D17F6D87D34DDFF2E54144B9DB31E0926E32A457822B9F47",
+                            "bytes":  58825
+                        },
+                        {
+                            "file":  "research-populated-report-1440-dark.png",
+                            "sha256":  "E065105A07092654A8CDFD8E8EBB603488CDF76B4652B89D57859D62B98AF3D4",
+                            "bytes":  139555
+                        },
+                        {
+                            "file":  "research-populated-report-1440-light.png",
+                            "sha256":  "35335CF90769E64C79FDB98E3A54737A40373FCD3085E64D1227F5D82EF7321F",
+                            "bytes":  150911
+                        },
+                        {
+                            "file":  "research-tablet-768-dark.png",
+                            "sha256":  "AB5945A75AB4F6F350AA537FB900B0B17361265D32C973A8C3BCB3B82971E03B",
+                            "bytes":  79298
+                        },
+                        {
+                            "file":  "research-tablet-768-light.png",
+                            "sha256":  "415FE8F67C7E7339F2D6B326671176E00018D295CEDE7A791EFD65E1E6061A41",
+                            "bytes":  77740
+                        }
+                    ]
+}

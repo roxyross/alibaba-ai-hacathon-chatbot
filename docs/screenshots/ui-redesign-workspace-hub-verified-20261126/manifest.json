@@ -1,0 +1,220 @@
+﻿{
+    "testedHead":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "generated":  "2026-11-26",
+    "route":  "workspace_hub",
+    "testCommand":  "npx playwright test tests/e2e/workspace_hub_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/workspace-hub-redesign-final-20261126",
+    "result":  "15 passed",
+    "apiBehavior":  "Mocked; no live project API or tenant boundary verified",
+    "screenshots":  [
+                        {
+                            "file":  "workspace-hub-create-project-mobile-360.png",
+                            "sha256":  "9471A7E8FFD21512EC52FBA7B142F4BB7E8000C644E2259364C25EC48F1E590F",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "create project dialog",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1440-empty-dark.png",
+                            "sha256":  "87ECC74A72C999ED5A0B377A1682B776260ED6BC20A022E7B6970351687122B7",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1440-empty-light.png",
+                            "sha256":  "5F5EE6656D018AF4D5F78D720C4D5B25FADC42FD651C1F7605CDC855998E4AF0",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1440-project.png",
+                            "sha256":  "A29DB214CD654BC6D10D701C8B43D8C41F6C999704E2838B1788BCCDEBC5D193",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated project card",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1920-empty-dark.png",
+                            "sha256":  "09B3747D3FE63E4FCE3B26618EC991A744BAF66D8CB0BF8E36468EC7681F52F8",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1920-empty-light.png",
+                            "sha256":  "06DEECCC3A35409802CFC9B0F57D0E47DAAE65FE403BEF0092746B18E250F7E8",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-desktop-1920-project.png",
+                            "sha256":  "81BFA7612DAE8BB268A726DD19156CAB590CA08AC6316DD13A5E4A472E147854",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated project card",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-laptop-1024-empty-dark.png",
+                            "sha256":  "37179E5D5680069C7DF6F6F4E3F70A25137AA575A72E6764481E3F6F261C1390",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-laptop-1024-empty-light.png",
+                            "sha256":  "6FEC39EAD711EE6B8750DC89E20F6705E0AA59C8D2B5C6FAC4EEB858F2764A12",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-laptop-1024-project.png",
+                            "sha256":  "35EE455EDD9060907E3937E879D8707FCD24026A320E1AC56E4B5AAD602C8A7A",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated project card",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-360-empty-dark.png",
+                            "sha256":  "63D49BBA77332EAA4B392033837EA2F48A2218B80CF2CE0219E53E6463C20259",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-360-empty-light.png",
+                            "sha256":  "65A9387732425F69684AA08C3B2F528673842302EE938F8F1793C303A09CEF86",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-360-project.png",
+                            "sha256":  "41D6B138E9806EA51926F0D6F20FD038AAA246813FD352EE3695F923185F3C12",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated project card",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-390-empty-dark.png",
+                            "sha256":  "04A9F4F9BBEAC22E6CFB41C6C2FDEDA37FA9C6A0997A2678651F8CCAA1E8B612",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-390-empty-light.png",
+                            "sha256":  "FFD67E1D23EB3B45CFB6B98F5769440FA42E66FBD659A4C3F6ABD712814FCCF2",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-mobile-390-project.png",
+                            "sha256":  "A7D27543278CDBF9690D3A53F2AB68F9BA0E83238659825B930D05A33509305C",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated project card",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-project-details-mobile-360.png",
+                            "sha256":  "B584AB5F3955D095FD0A3A62DB5AC975412A133858AC490120AFDEB90A06D140",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "project details dialog",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-project-load-error-desktop-1440.png",
+                            "sha256":  "6BE34AADEB06A96499DC43505E32C17211E1E204544BAA9C7A58912D254E4099",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "project load error",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-tablet-768-empty-dark.png",
+                            "sha256":  "F17A9D23209B769A91593546F5837CF9A948FEA7BF362EA10B72A1CBF306A797",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-tablet-768-empty-light.png",
+                            "sha256":  "DBAB6EF026993B5DB304A2DB7E8528EA9D2ADAD7D3726C796F9CD00B9031CDF8",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty projects",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "workspace-hub-tablet-768-project.png",
+                            "sha256":  "4281AB5B1DAA03152500E9DC26F8955EB8697F12F25BA735D2A34443F62EFBA8",
+                            "route":  "workspace_hub",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated project card",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        }
+                    ]
+}

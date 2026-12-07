@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import './WorkspaceHub.css';
 
 interface ProjectItem {
@@ -57,9 +57,28 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [newDocTitle, setNewDocTitle] = useState('');
   const [newDocId, setNewDocId] = useState('');
+  const [detailsLoading, setDetailsLoading] = useState(false);
+  const modalReturnFocusRef = useRef<{ element: HTMLElement; action: 'open' | 'create'; projectId?: string } | null>(null);
 
   const [projects, setProjects] = useState<ProjectItem[]>([]);
-  const [_isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const restoreModalFocus = () => {
+    const target = modalReturnFocusRef.current;
+    const element = target?.element.isConnected
+      ? target.element
+      : target?.action === 'open'
+        ? Array.from(document.querySelectorAll<HTMLButtonElement>('[data-workspace-open-project]'))
+          .find((button) => button.dataset.workspaceOpenProject === target.projectId)
+        : document.querySelector<HTMLButtonElement>('[data-workspace-create-trigger]');
+    element?.focus();
+  };
+
+  const closeWorkspaceDialog = () => {
+    setActiveProject(null);
+    setShowNewModal(false);
+    window.requestAnimationFrame(restoreModalFocus);
+  };
 
   const fetchProjects = useCallback(async () => {
     if (!accessToken) {
@@ -87,6 +106,8 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
               completedCount: p.completed_count || 0,
             }))
           );
+        } else {
+          setErrorBanner('The workspace service returned an unexpected project list.');
         }
       } else {
         setErrorBanner('Failed to load workspace projects.');
@@ -103,8 +124,48 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
     fetchProjects();
   }, [fetchProjects]);
 
+  useEffect(() => {
+    if (!activeProject && !showNewModal) return;
+    const dialog = document.querySelector<HTMLElement>('[data-workspace-dialog="true"]');
+    const focusable = () => Array.from(dialog?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    ) ?? []).filter((element) => element.offsetParent !== null);
+    const previousFocus = modalReturnFocusRef.current?.element ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    focusable()[0]?.focus();
+
+    const handleDialogKeydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeWorkspaceDialog();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const elements = focusable();
+      if (elements.length === 0) return;
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleDialogKeydown);
+    return () => {
+      document.removeEventListener('keydown', handleDialogKeydown);
+      if (previousFocus?.isConnected) previousFocus.focus();
+      else restoreModalFocus();
+    };
+  }, [activeProject, showNewModal]);
+
   const openProjectDetails = async (project: ProjectItem) => {
     setActiveProject(project);
+    setProjectTasks([]);
+    setProjectDocs([]);
+    setDetailsLoading(true);
     try {
       const headers: Record<string, string> = {};
       if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
@@ -121,6 +182,8 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
       setProjectTasks([]);
       setProjectDocs([]);
       setErrorBanner('Network error loading project details.');
+    } finally {
+      setDetailsLoading(false);
     }
   };
 
@@ -395,13 +458,17 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
         <button
           type="button"
           className="workspace-hub__new-btn"
-          onClick={() => setShowNewModal(true)}
+          onClick={(event) => {
+            modalReturnFocusRef.current = { element: event.currentTarget, action: 'create' };
+            event.currentTarget.dataset.workspaceCreateTrigger = 'true';
+            setShowNewModal(true);
+          }}
         >
           + New Project
         </button>
       </header>
 
-      <div className="workspace-hub__body">
+      <div className="workspace-hub__body" aria-busy={isLoading}>
         <div className="workspace-hub__hero">
           <h1 className="workspace-hub__title">Projects & Workspace Hub</h1>
           <p className="workspace-hub__subtitle">
@@ -457,15 +524,28 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
               type="button"
               className={`filter-btn ${filterStatus === status ? 'active' : ''}`}
               onClick={() => setFilterStatus(status)}
+              aria-pressed={filterStatus === status}
             >
-              {status === 'all' ? 'All Projects' : status.replace('_', ' ')}
+              {status === 'all'
+                ? 'All Projects'
+                : status.split('_').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
             </button>
           ))}
         </div>
 
         {/* Projects List */}
-        <div className="workspace-hub__grid">
-          {filteredProjects.length === 0 ? (
+        <div className="workspace-hub__grid" aria-live="polite">
+          {isLoading ? (
+            <div className="workspace-hub__state workspace-hub__loading" role="status">
+              <span className="workspace-hub__spinner" aria-hidden="true" />
+              <span>Loading workspace projects…</span>
+            </div>
+          ) : errorBanner && projects.length === 0 ? (
+            <div className="workspace-hub__state workspace-hub__empty" role="status">
+              <h2>Projects could not be loaded</h2>
+              <p>Retry the connection to check your workspace projects again.</p>
+            </div>
+          ) : filteredProjects.length === 0 ? (
             <div
               className="workspace-hub__empty"
               style={{
@@ -479,7 +559,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
             >
               <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.6rem' }}>📁</span>
               <h3 style={{ margin: '0 0 0.4rem 0', fontWeight: 700, fontSize: '1.15rem' }}>
-                No workspace projects yet
+                {projects.length > 0 ? 'No projects in this status' : 'No workspace projects yet'}
               </h3>
               <p
                 style={{
@@ -489,12 +569,18 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                   margin: '0 auto 1.2rem',
                 }}
               >
-                Create a workspace project to organize multi-turn tasks, documents, and agent workflows in one dedicated space.
+                {projects.length > 0
+                  ? 'Choose another status filter to see your projects.'
+                  : 'Create a workspace project to organize multi-turn tasks, documents, and agent workflows in one dedicated space.'}
               </p>
               <button
                 type="button"
                 className="workspace-hub__new-btn"
-                onClick={() => setShowNewModal(true)}
+                onClick={(event) => {
+                  modalReturnFocusRef.current = { element: event.currentTarget, action: 'create' };
+                  event.currentTarget.dataset.workspaceCreateTrigger = 'true';
+                  setShowNewModal(true);
+                }}
               >
                 + New Project
               </button>
@@ -539,12 +625,17 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                   <button
                     type="button"
                     className="project-card__action-btn"
-                    onClick={() => openProjectDetails(project)}
+                    data-workspace-open-project={project.id}
+                    onClick={(event) => {
+                      modalReturnFocusRef.current = { element: event.currentTarget, action: 'open', projectId: project.id };
+                      openProjectDetails(project);
+                    }}
                   >
                     🚀 Open
                   </button>
                   <select
                     className="project-card__status-select"
+                    aria-label={`Status for ${project.name}`}
                     value={project.status}
                     onChange={(e) =>
                       handleStatusChange(project.id, e.target.value as ProjectItem['status'])
@@ -560,6 +651,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                     className="project-card__delete-btn"
                     onClick={() => handleDelete(project.id)}
                     title="Delete project"
+                    aria-label={`Delete ${project.name}`}
                   >
                     🗑️
                   </button>
@@ -573,10 +665,10 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
       {/* Project Details Modal / Drawer */}
       {activeProject && (
         <div className="workspace-modal-overlay">
-          <div className="workspace-modal" style={{ maxWidth: '640px' }}>
+          <section className="workspace-modal workspace-modal--details" data-workspace-dialog="true" role="dialog" aria-modal="true" aria-labelledby="workspace-project-dialog-title" tabIndex={-1}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div>
-                <h2 className="workspace-modal__title" style={{ margin: 0 }}>{activeProject.name}</h2>
+                <h2 className="workspace-modal__title" id="workspace-project-dialog-title" style={{ margin: 0 }}>{activeProject.name}</h2>
                 <p style={{ margin: '0.2rem 0 0', color: 'var(--color-muted, #64748b)', fontSize: '0.85rem' }}>
                   {activeProject.description}
                 </p>
@@ -585,7 +677,8 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                 type="button"
                 className="modal-cancel-btn"
                 style={{ padding: '0.25rem 0.6rem' }}
-                onClick={() => setActiveProject(null)}
+                onClick={closeWorkspaceDialog}
+                aria-label="Close project details"
               >
                 ✕
               </button>
@@ -598,11 +691,18 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                   Tasks ({projectTasks.filter((t) => t.status === 'done').length}/{projectTasks.length})
                 </h3>
               </div>
+            </div>
 
+              {detailsLoading ? (
+                <p className="workspace-modal__loading" role="status">Loading project details…</p>
+              ) : (
+              <>
+            <div style={{ marginBottom: '1.5rem' }}>
               {/* Add Task Form */}
               <form onSubmit={handleCreateTask} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.8rem' }}>
                 <input
                   type="text"
+                  aria-label="New task title"
                   placeholder="Add a new milestone or action item..."
                   value={newTaskTitle}
                   onChange={(e) => setNewTaskTitle(e.target.value)}
@@ -652,6 +752,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeleteTask(task.id)}
+                        aria-label={`Delete task ${task.title}`}
                         style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', fontSize: '0.8rem' }}
                       >
                         ✕
@@ -670,6 +771,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
               <form onSubmit={handleLinkDocument} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.6rem' }}>
                 <input
                   type="text"
+                  aria-label="Document title or reference"
                   placeholder="Document title or reference..."
                   value={newDocTitle}
                   onChange={(e) => setNewDocTitle(e.target.value)}
@@ -709,6 +811,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                       <button
                         type="button"
                         onClick={() => handleUnlinkDocument(doc.id)}
+                        aria-label={`Unlink document ${doc.title}`}
                         style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', fontSize: '0.8rem' }}
                       >
                         ✕
@@ -718,6 +821,8 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                 )}
               </div>
             </div>
+              </>
+              )}
 
             {/* Modal Actions */}
             <div className="workspace-modal__actions" style={{ justifyContent: 'space-between' }}>
@@ -740,19 +845,20 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                 Close
               </button>
             </div>
-          </div>
+          </section>
         </div>
       )}
 
       {/* New Project Modal */}
       {showNewModal && (
         <div className="workspace-modal-overlay">
-          <div className="workspace-modal">
-            <h2 className="workspace-modal__title">Create New Project</h2>
+          <section className="workspace-modal" data-workspace-dialog="true" role="dialog" aria-modal="true" aria-labelledby="workspace-create-dialog-title" tabIndex={-1}>
+            <h2 className="workspace-modal__title" id="workspace-create-dialog-title">Create New Project</h2>
             <form onSubmit={handleCreate}>
               <div className="workspace-modal__field">
-                <label>Project Name</label>
+                <label htmlFor="workspace-project-name">Project Name</label>
                 <input
+                  id="workspace-project-name"
                   type="text"
                   required
                   placeholder="e.g. Q4 Growth & Autonomous Marketing"
@@ -762,8 +868,9 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
               </div>
 
               <div className="workspace-modal__field">
-                <label>Description</label>
+                <label htmlFor="workspace-project-description">Description</label>
                 <textarea
+                  id="workspace-project-description"
                   rows={3}
                   placeholder="What is this workspace project achieving?"
                   value={newDesc}
@@ -775,7 +882,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                 <button
                   type="button"
                   className="modal-cancel-btn"
-                  onClick={() => setShowNewModal(false)}
+                  onClick={closeWorkspaceDialog}
                 >
                   Cancel
                 </button>
@@ -784,7 +891,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({
                 </button>
               </div>
             </form>
-          </div>
+          </section>
         </div>
       )}
     </div>

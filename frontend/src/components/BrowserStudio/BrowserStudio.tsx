@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   Compass,
   Globe,
@@ -157,6 +157,45 @@ export const BrowserStudio: React.FC<BrowserStudioProps> = ({
   const [statusFilter, setStatusFilter] = useState<'all' | 'completed' | 'pending' | 'failed'>('all');
   const [selectedTask, setSelectedTask] = useState<BrowserTaskItem | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const taskDetailTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const taskDetailCloseRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!selectedTask) return;
+
+    taskDetailCloseRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setSelectedTask(null);
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const dialog = event.currentTarget as Document;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          '.browser-studio__modal button:not(:disabled), .browser-studio__modal a[href], .browser-studio__modal [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      taskDetailTriggerRef.current?.focus();
+    };
+  }, [selectedTask]);
 
   // Copy helper
   const handleCopy = useCallback((text: string, id: string) => {
@@ -857,10 +896,9 @@ export const BrowserStudio: React.FC<BrowserStudioProps> = ({
             ) : (
               <div className="browser-studio__tasks-grid">
                 {filteredTasks.map((t) => (
-                  <div
+                  <article
                     key={t.id}
                     className={`browser-studio__task-card ${selectedTask?.id === t.id ? 'browser-studio__task-card--selected' : ''}`}
-                    onClick={() => setSelectedTask(t)}
                   >
                     <div className="browser-studio__task-card-top">
                       <span className={`browser-studio__status-chip browser-studio__status-chip--${t.status}`}>
@@ -870,7 +908,19 @@ export const BrowserStudio: React.FC<BrowserStudioProps> = ({
                       <span className="browser-studio__action-badge">{t.action_type}</span>
                     </div>
 
-                    <h3 className="browser-studio__task-title">{t.title}</h3>
+                    <h3 className="browser-studio__task-title">
+                      <button
+                        type="button"
+                        className="browser-studio__task-open-btn"
+                        aria-label={`View browser task ${t.title}`}
+                        onClick={(event) => {
+                          taskDetailTriggerRef.current = event.currentTarget;
+                          setSelectedTask(t);
+                        }}
+                      >
+                        {t.title}
+                      </button>
+                    </h3>
                     <p className="browser-studio__task-url">{t.url}</p>
 
                     {t.tags.length > 0 && (
@@ -910,7 +960,7 @@ export const BrowserStudio: React.FC<BrowserStudioProps> = ({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
             )}
@@ -920,16 +970,21 @@ export const BrowserStudio: React.FC<BrowserStudioProps> = ({
               <div className="browser-studio__modal-backdrop" onClick={() => setSelectedTask(null)}>
                 <div
                   className="browser-studio__modal"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="browser-task-dialog-title"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="browser-studio__modal-header">
                     <div>
-                      <h3 className="browser-studio__modal-title">{selectedTask.title}</h3>
+                      <h3 id="browser-task-dialog-title" className="browser-studio__modal-title">{selectedTask.title}</h3>
                       <p className="browser-studio__modal-url">{selectedTask.url}</p>
                     </div>
                     <button
+                      ref={taskDetailCloseRef}
                       type="button"
                       className="browser-studio__close-btn"
+                      aria-label="Close browser task details"
                       onClick={() => setSelectedTask(null)}
                     >
                       ✕

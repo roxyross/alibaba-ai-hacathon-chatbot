@@ -80,18 +80,13 @@ export const VideoStudio: React.FC<VideoStudioProps> = ({ accessToken, onBack })
   // Asset Library State
   const [assetLibrary, setAssetLibrary] = useState<Array<{ id: string; title: string; url: string; duration_seconds?: number }>>([]);
   const [libraryLoading, setLibraryLoading] = useState(false);
+  const [libraryError, setLibraryError] = useState<string | null>(null);
 
   // Timeline Multi-Track State
   const [videoClips, setVideoClips] = useState<VideoClip[]>([]);
-  const [audioTracks, setAudioTracks] = useState<AudioTrackItem[]>([
-    { id: 'aud-1', name: 'Cinematic Ambient Score', startTime: 0, duration: 15, volume: 80, muted: false },
-  ]);
-  const [textCaptions, setTextCaptions] = useState<TextCaptionItem[]>([
-    { id: 'txt-1', text: 'ROXY AI Media Sequence', startTime: 0, duration: 4, fontSize: 24, color: '#ffffff' },
-  ]);
-  const [effects, setEffects] = useState<EffectItem[]>([
-    { id: 'fx-1', type: 'cross_dissolve', startTime: 4.5, duration: 1 },
-  ]);
+  const [audioTracks, setAudioTracks] = useState<AudioTrackItem[]>([]);
+  const [textCaptions, setTextCaptions] = useState<TextCaptionItem[]>([]);
+  const [effects, setEffects] = useState<EffectItem[]>([]);
 
   // Playhead & Playback
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -142,18 +137,28 @@ export const VideoStudio: React.FC<VideoStudioProps> = ({ accessToken, onBack })
 
   // Fetch video asset library
   const fetchLibrary = useCallback(async () => {
-    if (!accessToken) return;
+    if (!accessToken) {
+      setLibraryError('Sign in to view your video library.');
+      return;
+    }
     setLibraryLoading(true);
+    setLibraryError(null);
     try {
       const res = await fetch(`${API_BASE}/media/assets?media_type=video`, {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
       if (res.ok) {
         const data = await res.json();
-        setAssetLibrary(data.assets || []);
+        if (Array.isArray(data.assets)) {
+          setAssetLibrary(data.assets);
+        } else {
+          setLibraryError('The video library returned an unexpected response.');
+        }
+      } else {
+        setLibraryError('Failed to load the video library from the studio server.');
       }
     } catch {
-      // offline handled
+      setLibraryError('Unable to connect to the video library service.');
     } finally {
       setLibraryLoading(false);
     }
@@ -440,14 +445,10 @@ export const VideoStudio: React.FC<VideoStudioProps> = ({ accessToken, onBack })
           <button
             type="button"
             className="video-studio__export-btn"
-            onClick={() => {
-              showNotification(
-                `Exported timeline with ${videoClips.length} video clips, ${audioTracks.length} audio tracks, and ${textCaptions.length} titles.`,
-                'success'
-              );
-            }}
+            disabled
+            title="Video export is not available yet. Your timeline remains editable."
           >
-            🚀 Export Video Project
+            Export unavailable
           </button>
         </div>
       </header>
@@ -476,7 +477,7 @@ export const VideoStudio: React.FC<VideoStudioProps> = ({ accessToken, onBack })
           {activeSideTab === 'generate' ? (
             <div className="video-gen-form">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <label className="form-label" style={{ marginBottom: 0 }}>Video Prompt</label>
+                <label className="form-label" htmlFor="video-studio-prompt" style={{ marginBottom: 0 }}>Video Prompt</label>
                 <VoiceInputControl
                   toolId="video-studio"
                   size="sm"
@@ -497,8 +498,9 @@ export const VideoStudio: React.FC<VideoStudioProps> = ({ accessToken, onBack })
               )}
               <textarea
                 className="form-textarea"
+                id="video-studio-prompt"
                 rows={3}
-                placeholder="Cinematic drone shot soaring over cybernetic neon metropolis at sunset, ultra photorealistic, 4k..."
+                placeholder="Describe the video you want to create"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
               />
@@ -647,38 +649,51 @@ export const VideoStudio: React.FC<VideoStudioProps> = ({ accessToken, onBack })
               )}
             </div>
           ) : (
-            <div className="clip-bin-container">
+            <div className="clip-bin-container" aria-busy={libraryLoading}>
               {libraryLoading ? (
-                <p className="bin-empty">Loading video library...</p>
+                <p className="bin-empty" role="status">Loading video library...</p>
+              ) : libraryError && assetLibrary.length === 0 ? (
+                <div className="video-library-error" role="alert">
+                  <p>{libraryError}</p>
+                  {accessToken && (
+                    <button type="button" className="video-library-retry" onClick={() => void fetchLibrary()}>
+                      Retry loading video library
+                    </button>
+                  )}
+                </div>
               ) : assetLibrary.length === 0 ? (
                 <p className="bin-empty">No videos generated yet. Synthesize your first clip above!</p>
               ) : (
-                <div className="bin-grid">
-                  {assetLibrary.map((item) => (
-                    <div key={item.id} className="bin-card">
-                      <div className="bin-card-thumb">
-                        <video src={item.url} preload="metadata" />
-                        <span className="bin-duration">
-                          {item.duration_seconds ? `${item.duration_seconds}s` : 'Video'}
-                        </span>
-                      </div>
-                      <p className="bin-title">{item.title}</p>
-                      <button
-                        type="button"
-                        className="bin-add-btn"
-                        onClick={() =>
-                          handleAddClipToTimeline(
-                            item.url,
-                            item.title,
-                            item.duration_seconds || 5
-                          )
-                        }
-                      >
-                        + Add to Timeline
+                <>
+                  {libraryError && (
+                    <div className="video-library-error" role="alert">
+                      <p>{libraryError} Previously loaded clips remain available.</p>
+                      <button type="button" className="video-library-retry" onClick={() => void fetchLibrary()}>
+                        Retry loading video library
                       </button>
                     </div>
-                  ))}
-                </div>
+                  )}
+                  <div className="bin-grid">
+                    {assetLibrary.map((item) => (
+                      <div key={item.id} className="bin-card">
+                        <div className="bin-card-thumb">
+                          <video src={item.url} preload="metadata" />
+                          <span className="bin-duration">
+                            {item.duration_seconds ? `${item.duration_seconds}s` : 'Video'}
+                          </span>
+                        </div>
+                        <p className="bin-title">{item.title}</p>
+                        <button
+                          type="button"
+                          className="bin-add-btn"
+                          onClick={() => handleAddClipToTimeline(item.url, item.title, item.duration_seconds || 5)}
+                        >
+                          + Add to Timeline
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </>
               )}
             </div>
           )}
@@ -814,21 +829,10 @@ export const VideoStudio: React.FC<VideoStudioProps> = ({ accessToken, onBack })
                 <button
                   type="button"
                   className="timeline-action-btn"
-                  onClick={() => {
-                    const newAud: AudioTrackItem = {
-                      id: `aud-${Date.now()}`,
-                      name: 'Ambient Electronic Beat',
-                      startTime: currentTime,
-                      duration: 10,
-                      volume: 90,
-                      muted: false,
-                    };
-                    setAudioTracks((prev) => [...prev, newAud]);
-                    showNotification('Added background audio track.', 'success');
-                  }}
-                  title="Add music/audio layer"
+                  disabled
+                  title="Audio import is not available yet."
                 >
-                  🎵 Add Audio
+                  Audio unavailable
                 </button>
               </div>
 
@@ -838,7 +842,9 @@ export const VideoStudio: React.FC<VideoStudioProps> = ({ accessToken, onBack })
                   className="timeline-action-btn timeline-action-btn--danger"
                   onClick={() => {
                     setVideoClips([]);
+                    setAudioTracks([]);
                     setTextCaptions([]);
+                    setEffects([]);
                     setCurrentTime(0);
                     showNotification('Timeline tracks cleared.', 'info');
                   }}

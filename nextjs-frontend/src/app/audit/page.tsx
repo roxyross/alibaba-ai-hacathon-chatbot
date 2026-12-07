@@ -92,10 +92,15 @@ export default function AuditPage() {
 
   // Auth initialization
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("access_token") || localStorage.getItem("auth_token");
+    const t = window.setTimeout(() => {
+      const stored =
+        localStorage.getItem("roxy.access_token") ||
+        localStorage.getItem("roxy_access_token") ||
+        localStorage.getItem("access_token") ||
+        localStorage.getItem("auth_token");
       if (stored) setToken(stored);
-    }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   const authHeaders = useMemo(() => {
@@ -133,8 +138,8 @@ export default function AuditPage() {
       if (!res.ok) throw new Error(`Failed to load audit logs (${res.status})`);
       const data = await res.json();
       setEvents(data.items || []);
-    } catch (err: any) {
-      const msg = err.message || "Failed to load audit logs";
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to load audit logs";
       setError(msg);
       showToast("error", msg);
     } finally {
@@ -143,8 +148,11 @@ export default function AuditPage() {
   }, [agentFilter, tierFilter, statusFilter, searchQuery, authHeaders, showToast]);
 
   useEffect(() => {
-    void fetchEvents();
-    void fetchStats();
+    const t = window.setTimeout(() => {
+      void fetchEvents();
+      void fetchStats();
+    }, 0);
+    return () => window.clearTimeout(t);
   }, [fetchEvents, fetchStats]);
 
   // Run Risk Gate Check
@@ -181,8 +189,8 @@ export default function AuditPage() {
       const verdict = (await res.json()) as RiskCheckResponse;
       setRiskVerdict(verdict);
       showToast("success", `Risk verdict computed: ${verdict.risk_verdict.toUpperCase()}`);
-    } catch (err: any) {
-      const msg = err.message || "Risk evaluation failed";
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Risk evaluation failed";
       setRiskError(msg);
       showToast("error", msg);
     } finally {
@@ -208,8 +216,8 @@ export default function AuditPage() {
       window.URL.revokeObjectURL(url);
       setExportSuccess("Audit archive exported successfully (GDPR & CCPA Compliant).");
       showToast("success", "Audit archive exported successfully.");
-    } catch (err: any) {
-      showToast("error", err.message || "Export failed");
+    } catch (err: unknown) {
+      showToast("error", err instanceof Error ? err.message : "Export failed");
     } finally {
       setExporting(false);
     }
@@ -240,7 +248,7 @@ export default function AuditPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0e1515] text-[#e0e7e7] pb-16">
+    <div className="min-h-screen nx-studio-dark bg-[#0e1515] text-[#e0e7e7] pb-16">
       {/* Toast Notification */}
       {toast && (
         <div
@@ -316,7 +324,7 @@ export default function AuditPage() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {/* Guest Authentication Banner */}
         {!token && (
           <div className="mb-6 p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-800/60 text-emerald-200 text-xs flex items-center justify-between gap-3">
@@ -356,7 +364,7 @@ export default function AuditPage() {
             onClick={() => setActiveTab("timeline")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === "timeline"
-                ? "bg-emerald-950/60 text-emerald-300 border border-emerald-700/60 shadow-sm"
+                ? "bg-[#0f766e] text-white border border-[#0f766e] shadow-sm"
                 : "text-[#95a8a8] hover:text-white hover:bg-[#1a2525]"
             }`}
           >
@@ -371,7 +379,7 @@ export default function AuditPage() {
             onClick={() => setActiveTab("risk_gate")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === "risk_gate"
-                ? "bg-emerald-950/60 text-emerald-300 border border-emerald-700/60 shadow-sm"
+                ? "bg-[#0f766e] text-white border border-[#0f766e] shadow-sm"
                 : "text-[#95a8a8] hover:text-white hover:bg-[#1a2525]"
             }`}
           >
@@ -383,7 +391,7 @@ export default function AuditPage() {
             onClick={() => setActiveTab("compliance")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === "compliance"
-                ? "bg-emerald-950/60 text-emerald-300 border border-emerald-700/60 shadow-sm"
+                ? "bg-[#0f766e] text-white border border-[#0f766e] shadow-sm"
                 : "text-[#95a8a8] hover:text-white hover:bg-[#1a2525]"
             }`}
           >
@@ -812,7 +820,7 @@ export default function AuditPage() {
             </div>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

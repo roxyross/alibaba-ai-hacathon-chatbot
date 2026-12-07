@@ -86,7 +86,8 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
     fetchDocs();
   }, [fetchDocs]);
 
-  const folders = ['All', 'Finance', 'Engineering', 'Strategy', 'General'];
+  // The current document API has no folder metadata; only expose real filters.
+  const folders = ['All', 'General'];
 
   const filteredDocs = documents.filter((doc) => {
     const matchesFolder = selectedFolder === 'All' || doc.folder === selectedFolder;
@@ -294,7 +295,7 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
 
       {/* Action Toast Notice */}
       {notice && (
-        <div className={`vault-notice vault-notice--${notice.type}`}>
+        <div className={`vault-notice vault-notice--${notice.type}`} role={notice.type === 'error' ? 'alert' : 'status'} aria-live={notice.type === 'error' ? 'assertive' : 'polite'}>
           <span className="vault-notice__icon">{notice.type === 'success' ? '✓' : '⚠️'}</span>
           <span className="vault-notice__text">{notice.text}</span>
           <button type="button" className="vault-notice__close" onClick={() => setNotice(null)}>×</button>
@@ -327,7 +328,7 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
 
           {/* Connection Error Banner */}
           {fetchError && (
-            <div className="vault-error-banner">
+            <div className="vault-error-banner" role="alert" aria-live="assertive">
               <div className="vault-error-banner__content">
                 <span className="vault-error-banner__icon">⚠️</span>
                 <div>
@@ -340,6 +341,7 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
                 className="vault-error-banner__retry-btn"
                 onClick={fetchDocs}
                 disabled={isLoading}
+                aria-label={isLoading ? 'Retrying Knowledge Vault connection' : 'Retry Knowledge Vault connection'}
               >
                 {isLoading ? 'Retrying...' : '↻ Retry Connection'}
               </button>
@@ -352,6 +354,7 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
               <span>🔍</span>
               <input
                 type="search"
+                aria-label="Search Knowledge Vault documents"
                 placeholder="Search documents or semantic contents..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -364,6 +367,7 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
                   type="button"
                   className={`folder-chip ${selectedFolder === folder ? 'active' : ''}`}
                   onClick={() => setSelectedFolder(folder)}
+                  aria-pressed={selectedFolder === folder}
                 >
                   📁 {folder}
                 </button>
@@ -378,7 +382,7 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
               {activeDoc && (
                 <span className="knowledge-vault__active-filter-badge">
                   Filtered to: <strong>{activeDoc.name}</strong>
-                  <button type="button" onClick={() => setActiveDoc(null)}>✕</button>
+                  <button type="button" aria-label="Clear selected document filter" onClick={() => setActiveDoc(null)}>✕</button>
                 </span>
               )}
             </div>
@@ -392,14 +396,20 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
               <div className="knowledge-vault__empty" style={{ padding: '3rem 1.5rem', textAlign: 'center' }}>
                 <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.6rem' }}>📂</span>
                 <h4 style={{ margin: '0 0 0.4rem 0', fontWeight: 700, fontSize: '1.1rem' }}>
-                  {!accessToken ? 'No documents available in guest mode' : 'Your Knowledge Vault is empty'}
+                  {!accessToken
+                    ? 'No documents available in guest mode'
+                    : documents.length === 0
+                      ? 'Your Knowledge Vault is empty'
+                      : 'No documents match your search or filter'}
                 </h4>
                 <p style={{ color: 'var(--color-muted, #64748b)', fontSize: '0.88rem', maxWidth: '440px', margin: '0 auto 1rem' }}>
                   {!accessToken
                     ? 'Please sign in to upload and manage your private files with vector search and RAG synthesis.'
-                    : 'Upload PDFs, Word documents, spreadsheets, or text files to index your files and ground AI answers.'}
+                    : documents.length === 0
+                      ? 'Upload PDFs, Word documents, spreadsheets, or text files to index your files and ground AI answers.'
+                      : 'Try a different search or folder, or clear the current filters.'}
                 </p>
-                {accessToken && (
+                {accessToken && documents.length === 0 && (
                   <button
                     type="button"
                     className="knowledge-vault__upload-btn"
@@ -408,14 +418,26 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
                     + Upload Document
                   </button>
                 )}
+                {accessToken && documents.length > 0 && (
+                  <button
+                    type="button"
+                    className="knowledge-vault__upload-btn"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setSelectedFolder('All');
+                      setActiveDoc(null);
+                    }}
+                  >
+                    Clear filters
+                  </button>
+                )}
               </div>
             ) : (
               <div className="knowledge-vault__docs-grid">
                 {filteredDocs.map((doc) => (
-                  <div
+                  <article
                     key={doc.id}
                     className={`doc-card ${activeDoc?.id === doc.id ? 'doc-card--active' : ''}`}
-                    onClick={() => setActiveDoc(activeDoc?.id === doc.id ? null : doc)}
                   >
                     <div className="doc-card__header">
                       <span className="doc-card__icon">📄</span>
@@ -432,14 +454,21 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
                         </button>
                       </div>
                     </div>
-                    <h4 className="doc-card__title">{doc.name}</h4>
+                    <button
+                      type="button"
+                      className="doc-card__select-btn"
+                      onClick={() => setActiveDoc(activeDoc?.id === doc.id ? null : doc)}
+                      aria-pressed={activeDoc?.id === doc.id}
+                    >
+                      <h4 className="doc-card__title">{doc.name}</h4>
+                    </button>
                     <p className="doc-card__snippet">{doc.snippet}</p>
                     <div className="doc-card__footer">
                       <span>{doc.size}</span>
                       <span>•</span>
                       <span>{doc.updatedAt}</span>
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
             )}
@@ -465,7 +494,7 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
 
           <div className="vault-chat__messages">
             {vaultChatMessages.map((m, idx) => (
-              <div key={idx} className={`vault-chat__bubble vault-chat__bubble--${m.sender} ${m.error ? 'vault-chat__bubble--error' : ''}`}>
+              <div key={idx} className={`vault-chat__bubble vault-chat__bubble--${m.sender} ${m.error ? 'vault-chat__bubble--error' : ''}`} role={m.error ? 'alert' : undefined} aria-live={m.error ? 'assertive' : undefined}>
                 <div className="vault-chat__text">{m.text}</div>
                 {m.sources && m.sources.length > 0 && (
                   <div className="vault-chat__sources">
@@ -491,6 +520,7 @@ export const KnowledgeVault: React.FC<KnowledgeVaultProps> = ({ accessToken, onB
               type="text"
               className="vault-chat__input"
               placeholder={activeDoc ? `Ask about ${activeDoc.name}...` : 'Ask across all vault documents...'}
+              aria-label={activeDoc ? `Ask about ${activeDoc.name}` : 'Ask across all vault documents'}
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               onKeyDown={(e) => {

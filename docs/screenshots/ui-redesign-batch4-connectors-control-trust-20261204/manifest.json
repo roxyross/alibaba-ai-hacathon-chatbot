@@ -1,0 +1,187 @@
+﻿{
+    "batch":  "ui-redesign-batch4-connectors-control-trust-20261204",
+    "generatedAt":  "2026-12-04T20:41:47.2452574+05:00",
+    "count":  36,
+    "screenshots":  [
+                        {
+                            "file":  "connectors-desktop-1440-dark.png",
+                            "bytes":  108068,
+                            "sha256":  "0b494370b68054ae138ca283cb221b05da748fabe715bdb9b677a49895938b1b"
+                        },
+                        {
+                            "file":  "connectors-desktop-1440-light.png",
+                            "bytes":  109559,
+                            "sha256":  "1c0e82f6cc7941a166612a9397a6ef14cca7356a09988d5f1d254b796ce228b8"
+                        },
+                        {
+                            "file":  "connectors-desktop-1920-dark.png",
+                            "bytes":  118320,
+                            "sha256":  "aacbab5853374985b15059a70e81cb5ed8135f3d9f3bab90d86cca2fff129749"
+                        },
+                        {
+                            "file":  "connectors-desktop-1920-light.png",
+                            "bytes":  120723,
+                            "sha256":  "4a9aa185f8ae202bf293705408c7c991671161b0783296897a6e9e74461940c2"
+                        },
+                        {
+                            "file":  "connectors-laptop-1024-dark.png",
+                            "bytes":  96284,
+                            "sha256":  "d72bdebbc7f292f8f5522b9db9e553b0a8ed12f0d0a2126dd82bac774080b5f6"
+                        },
+                        {
+                            "file":  "connectors-laptop-1024-light.png",
+                            "bytes":  100843,
+                            "sha256":  "e25ff04a80a1c0b85302084b2959ea08ee3a7e029cc84a483664a756019a3677"
+                        },
+                        {
+                            "file":  "connectors-mobile-360-dark.png",
+                            "bytes":  47884,
+                            "sha256":  "1f2b290d3601e59d95d72a4ec3f77e7d54b19b73988f58e5d33e35d389b58431"
+                        },
+                        {
+                            "file":  "connectors-mobile-360-light.png",
+                            "bytes":  48398,
+                            "sha256":  "528c9014cf1fbda4ebf1ab8ce95b112f5bbf60a10482ad7d8362d076ba82bed8"
+                        },
+                        {
+                            "file":  "connectors-mobile-390-dark.png",
+                            "bytes":  49761,
+                            "sha256":  "78c38954aca61ef2ad461c2f5aaf16a3ff6c0d72b68dc409429ffa4fa9512cce"
+                        },
+                        {
+                            "file":  "connectors-mobile-390-light.png",
+                            "bytes":  51288,
+                            "sha256":  "e264ee2484e51fcfbc4309896901bc121c297e5380286740a62111ff7c69da22"
+                        },
+                        {
+                            "file":  "connectors-tablet-768-dark.png",
+                            "bytes":  60514,
+                            "sha256":  "53f4b95e43cd8482d9313bbb0da38d80561886ecbef6edd6f2cceee576651bdd"
+                        },
+                        {
+                            "file":  "connectors-tablet-768-light.png",
+                            "bytes":  62299,
+                            "sha256":  "28214dc36bcfd68082f428e112516810be95be5a8f78f444e2359a2b95c04331"
+                        },
+                        {
+                            "file":  "control-desktop-1440-dark.png",
+                            "bytes":  125420,
+                            "sha256":  "b157f18cff1be74230bc453cb8705f58bdf36c2fae43058816b01458d36f0cf9"
+                        },
+                        {
+                            "file":  "control-desktop-1440-light.png",
+                            "bytes":  117088,
+                            "sha256":  "7652e871129bf91fe0092f5bc21f567c7652ca428d2d4357989a521940b12c1c"
+                        },
+                        {
+                            "file":  "control-desktop-1920-dark.png",
+                            "bytes":  142661,
+                            "sha256":  "bc5dcc9be05e5aa7dd6554a5096ff6725342adec3908cc27c19fe0447aa3cbd1"
+                        },
+                        {
+                            "file":  "control-desktop-1920-light.png",
+                            "bytes":  134474,
+                            "sha256":  "64c5fafe565458659ebe9b1fc6bcfea3594dd85fabf09144ed9a03dd7caacdbf"
+                        },
+                        {
+                            "file":  "control-laptop-1024-dark.png",
+                            "bytes":  99716,
+                            "sha256":  "bccb3a76695e20376ca3f01557738c223c0d60556bb06a34061bd1ae08528de6"
+                        },
+                        {
+                            "file":  "control-laptop-1024-light.png",
+                            "bytes":  97193,
+                            "sha256":  "73c4ff5c109ac33f705b8370d713ac99564a3c70f13d146c569ea9397cd908cd"
+                        },
+                        {
+                            "file":  "control-mobile-360-dark.png",
+                            "bytes":  49833,
+                            "sha256":  "fb4e95e0aacda0f0f3d7da6fba5cd80fbcf8e4d700875b2078bc715132ab6f84"
+                        },
+                        {
+                            "file":  "control-mobile-360-light.png",
+                            "bytes":  51752,
+                            "sha256":  "5fb55e2752db0d6d2a5032aa55bf9c0cdd1ab9e7cd05450bf6073d96c072b098"
+                        },
+                        {
+                            "file":  "control-mobile-390-dark.png",
+                            "bytes":  54058,
+                            "sha256":  "4eb636992e77cbb852ae9605eee7c0f3e76e3fe134c8c8b1d006795013243c7b"
+                        },
+                        {
+                            "file":  "control-mobile-390-light.png",
+                            "bytes":  52695,
+                            "sha256":  "ea7df8abd497d35e0f3b3c55643130fea0b8f1bbab19c8b5621d8a0460ff56ee"
+                        },
+                        {
+                            "file":  "control-tablet-768-dark.png",
+                            "bytes":  80447,
+                            "sha256":  "d63e2cded4a6bea86e304aa2a6cd34d3ec0438e1f93d0fec147639caea50c35a"
+                        },
+                        {
+                            "file":  "control-tablet-768-light.png",
+                            "bytes":  74032,
+                            "sha256":  "7af7c7687f37d9edf558c622baed77e3c626a613762fcf03b9aa55c40b6dc220"
+                        },
+                        {
+                            "file":  "trust-desktop-1440-dark.png",
+                            "bytes":  128323,
+                            "sha256":  "cc3d2f367ca2fe1087fdab740bfb293ae3f9871c7447726cbf33b9911a0d6c7a"
+                        },
+                        {
+                            "file":  "trust-desktop-1440-light.png",
+                            "bytes":  131018,
+                            "sha256":  "cbdc8b1bf8ddff4796af53bafeec5b0b0fd30a4ae0d426690ed7972d5e6159c8"
+                        },
+                        {
+                            "file":  "trust-desktop-1920-dark.png",
+                            "bytes":  135454,
+                            "sha256":  "7d2c4708bcdb3950ded1158f897bb41a0f355a216ad897f3510ec5817da82762"
+                        },
+                        {
+                            "file":  "trust-desktop-1920-light.png",
+                            "bytes":  142464,
+                            "sha256":  "22ba97ef863bc5ac5c468297b79425f6c9f49a267260f07fbb76feabfb9d0922"
+                        },
+                        {
+                            "file":  "trust-laptop-1024-dark.png",
+                            "bytes":  106981,
+                            "sha256":  "ce24e98393fd463d2650fe798eb646f01d967763e9018c088875a0e1236607e6"
+                        },
+                        {
+                            "file":  "trust-laptop-1024-light.png",
+                            "bytes":  108938,
+                            "sha256":  "9ae9fd8350f1d42c0f0c74e40b4efb2993bdac97d359bb139fa1c6c4945b2f7b"
+                        },
+                        {
+                            "file":  "trust-mobile-360-dark.png",
+                            "bytes":  51273,
+                            "sha256":  "58c605a5523bd3f105e773f87f25dc6f78da48c706cbf517367e842e1e8ce2ce"
+                        },
+                        {
+                            "file":  "trust-mobile-360-light.png",
+                            "bytes":  52773,
+                            "sha256":  "afab6909cfbfb247847a8ce012b39002ed4b2b0ea7d5c6963a6aacc0b18e8449"
+                        },
+                        {
+                            "file":  "trust-mobile-390-dark.png",
+                            "bytes":  55236,
+                            "sha256":  "3a142b465009a28aa434b65ff56883dcc942ca2dfa2c23ab9625a0280e8e5dc8"
+                        },
+                        {
+                            "file":  "trust-mobile-390-light.png",
+                            "bytes":  56928,
+                            "sha256":  "b3bc3dd2fad8d3d71e464b8cc201fbcae67c7818ab84ab86ef9049fa30cdc9d5"
+                        },
+                        {
+                            "file":  "trust-tablet-768-dark.png",
+                            "bytes":  82860,
+                            "sha256":  "c54e2f4d5738cc10fbf7c133ecbd30ffefb7d4e81e40217daabb79d40e6a600e"
+                        },
+                        {
+                            "file":  "trust-tablet-768-light.png",
+                            "bytes":  85118,
+                            "sha256":  "8c27642ba723a28989f26757e5d42262539e4affcea3c2acf0fc905be924fbfa"
+                        }
+                    ]
+}

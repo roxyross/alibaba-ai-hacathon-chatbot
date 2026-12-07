@@ -146,6 +146,7 @@ export const ApplicationsPanel: React.FC<ApplicationsPanelProps> = ({
             type="button"
             className="apps-panel__btn apps-panel__btn--secondary"
             onClick={() => setShowEmbedModal(true)}
+            disabled={!device}
             title="Open Workspace Embedding Session (Phase 16)"
           >
             <Layout size={14} />
@@ -161,7 +162,7 @@ export const ApplicationsPanel: React.FC<ApplicationsPanelProps> = ({
             type="button"
             className="apps-panel__btn apps-panel__btn--primary"
             onClick={() => onScanApps(false)}
-            disabled={scanningApps}
+            disabled={!device || scanningApps}
             title="Run Deep Application Scanner on Host OS"
           >
             <RefreshCw size={14} className={scanningApps ? 'spin' : ''} />

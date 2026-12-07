@@ -1,0 +1,72 @@
+﻿{
+    "revision":  "72112ea211f7ae12ecfd86df2eee3b084ec789de + uncommitted working-tree changes",
+    "route":  "Study Studio",
+    "command":  "npx playwright test tests/e2e/study_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/study-continuation-20261127-r1",
+    "result":  "6 passed",
+    "environment":  "Playwright Chromium; generated study content and persistence APIs are fixtures; no live model/provider",
+    "inspected":  [
+                      "mobile-390 workflow light/dark"
+                  ],
+    "screenshots":  [
+                        {
+                            "file":  "study-desktop-1440-dark.png",
+                            "sha256":  "376DB59BD23B2C34F49CFEF992C04532BE83EBD6302449E943EB6D73D8DE65D8",
+                            "bytes":  119817
+                        },
+                        {
+                            "file":  "study-desktop-1440-light.png",
+                            "sha256":  "6CFB23B7AA6D9E45C5B5498EB48043744D62DD535A483E5FDB6CD83EFBEAE193",
+                            "bytes":  113301
+                        },
+                        {
+                            "file":  "study-desktop-1920-dark.png",
+                            "sha256":  "F7B4D5D25F75DB866187E2292AEF1364DCF029F566451FED3B13D9D5FC6B441A",
+                            "bytes":  134566
+                        },
+                        {
+                            "file":  "study-desktop-1920-light.png",
+                            "sha256":  "34AECA444961448F5CE44BC480300FC911B3432157BF8915898DDEB8C4D4188D",
+                            "bytes":  122436
+                        },
+                        {
+                            "file":  "study-laptop-1024-dark.png",
+                            "sha256":  "1B3B80F21951D65A3134CBBE9CE6582B9F7A098414D2943135A3B988D8D664F8",
+                            "bytes":  90811
+                        },
+                        {
+                            "file":  "study-laptop-1024-light.png",
+                            "sha256":  "B0CF1E9D9502A6A048C6F3F1833312C2FA4F5A4207626B6AEA6051D51E9AC0F8",
+                            "bytes":  98845
+                        },
+                        {
+                            "file":  "study-mobile-360-dark.png",
+                            "sha256":  "41C0F31A20D666C1A78207D3201A220CF38E70749A25B666745ABE44A42DBD2D",
+                            "bytes":  42285
+                        },
+                        {
+                            "file":  "study-mobile-360-light.png",
+                            "sha256":  "2ADE5491DA2EB9EE27516EF8237A91FDFFB2F4DD9EE1F0D58DA726F5A8882AD2",
+                            "bytes":  47971
+                        },
+                        {
+                            "file":  "study-mobile-390-dark.png",
+                            "sha256":  "40AF527150D192AC04B004C824299F68EE741D719C299FB218B3B108BEE40B13",
+                            "bytes":  44952
+                        },
+                        {
+                            "file":  "study-mobile-390-light.png",
+                            "sha256":  "78BEC5BFAD0E547AC6A5D6803ED154017E6D396C6EE57FA2E8C0686C49C91935",
+                            "bytes":  49757
+                        },
+                        {
+                            "file":  "study-tablet-768-dark.png",
+                            "sha256":  "8D108A14DAF98516997309261EB944BA3BEDF9AC07DE7160C351BF2AA4E5AE88",
+                            "bytes":  66928
+                        },
+                        {
+                            "file":  "study-tablet-768-light.png",
+                            "sha256":  "FD73565397703205AFC0B09AA27016CF9CACDF6091E5A45932976146D8EAD3E6",
+                            "bytes":  62267
+                        }
+                    ]
+}

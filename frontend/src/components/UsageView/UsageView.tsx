@@ -17,15 +17,18 @@ export const UsageView: React.FC<UsageViewProps> = ({
 }) => {
   const [topUpSuccess, setTopUpSuccess] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [loadingPack, setLoadingPack] = useState<string | null>(null);
+  const [usageLoading, setUsageLoading] = useState(true);
+  const [usageError, setUsageError] = useState<string | null>(null);
 
   const [stats, setStats] = useState({
-    remainingCredits: 100.0,
-    usedThisMonth: 0.0,
-    estimatedCostUsd: 0.0,
-    estimatedCostPkr: 0.0,
+    remainingCredits: null as number | null,
+    usedThisMonth: null as number | null,
+    estimatedCostUsd: null as number | null,
+    estimatedCostPkr: null as number | null,
   });
 
-  const [timelinePoints, setTimelinePoints] = useState<number[]>(new Array(30).fill(0));
+  const [timelinePoints, setTimelinePoints] = useState<number[]>([]);
 
   const [recentActivity, setRecentActivity] = useState<
     Array<{
@@ -40,39 +43,44 @@ export const UsageView: React.FC<UsageViewProps> = ({
   >([]);
 
   const fetchUsage = React.useCallback(async () => {
+    setUsageLoading(true);
+    setUsageError(null);
     try {
       const headers: Record<string, string> = {};
       if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
       const res = await fetch(`${API_BASE}/usage/stats`, { headers });
-      if (res.ok) {
-        const data = await res.json();
-        setStats({
-          remainingCredits: data.remaining_credits ?? 100.0,
-          usedThisMonth: data.used_this_month ?? 0.0,
-          estimatedCostUsd: data.estimated_cost_usd ?? 0.0,
-          estimatedCostPkr: data.estimated_cost_pkr ?? 0.0,
-        });
-
-        if (Array.isArray(data.timeline) && data.timeline.length > 0) {
-          setTimelinePoints(data.timeline.map((t: any) => t.tokens || 0));
-        }
-
-        if (Array.isArray(data.recent_activity)) {
-          setRecentActivity(
-            data.recent_activity.map((a: any) => ({
-              id: a.id,
-              feature: a.feature || 'AI Inference',
-              model: a.model || 'model',
-              tokens: a.tokens || 0,
-              costUsd: a.cost_usd || 0,
-              costPkr: a.cost_pkr || 0,
-              time: a.time ? (a.time.includes('T') ? new Date(a.time).toLocaleTimeString() : a.time) : 'Recently',
-            }))
-          );
-        }
+      if (!res.ok) {
+        setUsageError(`Usage data could not be loaded (status ${res.status}).`);
+        return;
       }
+      const data = await res.json();
+      const optionalNumber = (value: unknown): number | null => typeof value === 'number' && Number.isFinite(value) ? value : null;
+      setStats({
+        remainingCredits: optionalNumber(data.remaining_credits),
+        usedThisMonth: optionalNumber(data.used_this_month),
+        estimatedCostUsd: optionalNumber(data.estimated_cost_usd),
+        estimatedCostPkr: optionalNumber(data.estimated_cost_pkr),
+      });
+
+      setTimelinePoints(Array.isArray(data.timeline)
+        ? data.timeline.map((point: any) => optionalNumber(point.tokens)).filter((value: number | null): value is number => value !== null)
+        : []);
+
+      setRecentActivity(Array.isArray(data.recent_activity)
+        ? data.recent_activity.map((activity: any) => ({
+          id: activity.id,
+          feature: activity.feature || 'AI Inference',
+          model: activity.model || 'model',
+          tokens: activity.tokens || 0,
+          costUsd: activity.cost_usd || 0,
+          costPkr: activity.cost_pkr || 0,
+          time: activity.time ? (activity.time.includes('T') ? new Date(activity.time).toLocaleTimeString() : activity.time) : 'Recently',
+        }))
+        : []);
     } catch {
-      // Keep zeroed empty states
+      setUsageError('Usage data could not be loaded. Check your connection and retry.');
+    } finally {
+      setUsageLoading(false);
     }
   }, [accessToken]);
 
@@ -80,8 +88,8 @@ export const UsageView: React.FC<UsageViewProps> = ({
     fetchUsage();
   }, [fetchUsage]);
 
-  const maxTokens = Math.max(...timelinePoints);
-  const minTokens = Math.min(...timelinePoints);
+  const maxTokens = timelinePoints.length > 0 ? Math.max(...timelinePoints) : 0;
+  const minTokens = timelinePoints.length > 0 ? Math.min(...timelinePoints) : 0;
   const diff = maxTokens - minTokens;
   const chartHeight = 140;
   const chartWidth = 760;
@@ -97,13 +105,18 @@ export const UsageView: React.FC<UsageViewProps> = ({
     })
     .join(' ');
 
+  const formatCurrencySummary = (usd: number | null, pkr: number | null) => [
+    usd === null ? null : `$${usd.toFixed(2)}`,
+    pkr === null ? null : `Rs ${pkr.toLocaleString()}`,
+  ].filter((value): value is string => value !== null).join(' / ') || 'Not reported';
+
   const topUpPacks = [
     { id: 'pack_5', name: 'Starter Boost', usd: 5, pkr: 1400, credits: '500K tokens' },
     { id: 'pack_10', name: 'Power Surge', usd: 10, pkr: 2800, credits: '1.2M tokens' },
     { id: 'pack_20', name: 'Studio Ultra', usd: 20, pkr: 5600, credits: '2.8M tokens' },
   ];
 
-  const handleTopUp = async (packId: string, packName: string, usd: number, pkr: number) => {
+  const handleTopUp = async (packId: string) => {
     setErrorMessage(null);
     setTopUpSuccess(null);
 
@@ -112,25 +125,38 @@ export const UsageView: React.FC<UsageViewProps> = ({
       return;
     }
 
+    setLoadingPack(packId);
     try {
-      const res = await fetch(`${API_BASE}/billing/topup`, {
+      const currency = 'USD';
+      const res = await fetch(`${API_BASE}/billing/topup-checkout`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${accessToken}`,
         },
-        body: JSON.stringify({ pack_id: packId }),
+        body: JSON.stringify({
+          pack_id: packId,
+          currency,
+          provider: 'stripe',
+          return_url: `${window.location.origin}/billing?payment=return`,
+          cancel_url: `${window.location.origin}/usage?payment=canceled`,
+        }),
       });
       if (res.ok) {
-        await fetchUsage();
-        setTopUpSuccess(`Added ${packName} ($${usd} / Rs ${pkr.toLocaleString()}) to your credit wallet.`);
-        setTimeout(() => setTopUpSuccess(null), 5000);
+        const data = await res.json();
+        if (typeof data.checkout_url === 'string' && data.checkout_url.startsWith('https://')) {
+          window.location.assign(data.checkout_url);
+        } else {
+          setErrorMessage('The payment provider did not return a secure checkout link. No credits were added.');
+        }
       } else {
         const errData = await res.json().catch(() => ({}));
         setErrorMessage(errData.detail || 'Top-up transaction could not be completed.');
       }
     } catch {
       setErrorMessage('Network connection error while purchasing credit pack.');
+    } finally {
+      setLoadingPack(null);
     }
   };
 
@@ -154,20 +180,21 @@ export const UsageView: React.FC<UsageViewProps> = ({
 
       <div className="usage-view__body">
         {!accessToken && (
-          <div className="usage-view__alert" role="status" style={{ background: '#f8fafc', borderColor: '#cbd5e1', color: '#475569' }}>
+          <div className="usage-view__alert usage-view__alert--guest" role="status">
             <span>🔒</span>
             <span>Guest mode: Sign in to sync your token wallet and view real-time model usage.</span>
           </div>
         )}
 
         {errorMessage && (
-          <div className="usage-view__alert" role="alert" style={{ background: '#fef2f2', borderColor: '#fca5a5', color: '#991b1b' }}>
+          <div className="usage-view__alert usage-view__alert--error" role="alert">
             <span>⚠️</span>
             <span>{errorMessage}</span>
             <button
               type="button"
               onClick={() => setErrorMessage(null)}
-              style={{ marginLeft: 'auto', background: 'transparent', border: 'none', color: '#991b1b', cursor: 'pointer', fontWeight: 'bold' }}
+              className="usage-view__alert-close"
+              aria-label="Dismiss checkout error"
             >
               ✕
             </button>
@@ -181,29 +208,36 @@ export const UsageView: React.FC<UsageViewProps> = ({
           </div>
         )}
 
+        {usageError && (
+          <div className="usage-view__alert usage-view__alert--error" role="alert">
+            <span>{usageError}</span>
+            <button type="button" onClick={fetchUsage} disabled={usageLoading}>
+              {usageLoading ? 'Retrying…' : 'Retry usage data'}
+            </button>
+          </div>
+        )}
+
         {/* 3 Metric Cards */}
         <div className="usage-view__metrics-grid">
           <div className="usage-metric-card">
             <span className="metric-label">Remaining Credits</span>
             <div className="metric-val">
-              ${stats.remainingCredits.toFixed(2)}{' '}
-              <span className="metric-sub">/ Rs {(stats.remainingCredits * 300).toLocaleString()}</span>
+              {usageLoading ? 'Loading…' : usageError ? 'Unavailable' : formatCurrencySummary(stats.remainingCredits, null)}
             </div>
-            <span className="metric-status">Ready for all models</span>
+            <span className="metric-status">{stats.remainingCredits === null ? 'Not reported' : 'Available credit'}</span>
           </div>
 
           <div className="usage-metric-card">
             <span className="metric-label">Used This Month</span>
-            <div className="metric-val">{stats.usedThisMonth.toFixed(1)} M Tokens</div>
-            <span className="metric-status">~42% of monthly quota</span>
+            <div className="metric-val">
+              {usageLoading ? 'Loading…' : usageError ? 'Unavailable' : stats.usedThisMonth === null ? 'Not reported' : `${stats.usedThisMonth.toFixed(1)} M Tokens`}
+            </div>
+            <span className="metric-status">Reported for this month</span>
           </div>
 
           <div className="usage-metric-card">
             <span className="metric-label">Estimated Cost</span>
-            <div className="metric-val">
-              ${stats.estimatedCostUsd.toFixed(2)}{' '}
-              <span className="metric-sub">/ Rs {stats.estimatedCostPkr.toLocaleString()}</span>
-            </div>
+            <div className="metric-val">{usageLoading ? 'Loading…' : usageError ? 'Unavailable' : formatCurrencySummary(stats.estimatedCostUsd, stats.estimatedCostPkr)}</div>
             <span className="metric-status">Current billing cycle</span>
           </div>
         </div>
@@ -215,7 +249,7 @@ export const UsageView: React.FC<UsageViewProps> = ({
             <span className="usage-chart-legend">● Daily token volume</span>
           </div>
           <div className="usage-chart-container">
-            <svg
+            {usageLoading ? <p role="status">Loading token trend…</p> : usageError ? <p>Trend unavailable.</p> : timelinePoints.length === 0 ? <p className="usage-chart-empty">No trend data is available yet.</p> : <svg
               viewBox={`0 0 ${chartWidth} ${chartHeight}`}
               className="usage-svg-chart"
               preserveAspectRatio="none"
@@ -238,13 +272,13 @@ export const UsageView: React.FC<UsageViewProps> = ({
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-            </svg>
+            </svg>}
           </div>
-          <div className="usage-chart-dates">
+          {timelinePoints.length > 0 && !usageError && <div className="usage-chart-dates">
             <span>30 days ago</span>
             <span>15 days ago</span>
             <span>Today</span>
-          </div>
+          </div>}
         </div>
 
         {/* Quick Top-Up Packs */}
@@ -261,9 +295,10 @@ export const UsageView: React.FC<UsageViewProps> = ({
                 <button
                   type="button"
                   className="topup-card__btn"
-                  onClick={() => handleTopUp(pack.id, pack.name, pack.usd, pack.pkr)}
+                  disabled={loadingPack !== null}
+                  onClick={() => handleTopUp(pack.id)}
                 >
-                  Top-Up ${pack.usd}
+                  {loadingPack === pack.id ? 'Opening secure checkout…' : `Top-Up $${pack.usd}`}
                 </button>
               </div>
             ))}
@@ -281,7 +316,11 @@ export const UsageView: React.FC<UsageViewProps> = ({
               <span>Cost ($ & Rs)</span>
               <span>Time</span>
             </div>
-            {recentActivity.length === 0 ? (
+            {usageLoading ? (
+              <div className="usage-activity-empty" role="status">Loading recent activity…</div>
+            ) : usageError ? (
+              <div className="usage-activity-empty" role="status">Recent activity is unavailable until usage data loads.</div>
+            ) : recentActivity.length === 0 ? (
               <div style={{ padding: '2.5rem 1rem', textAlign: 'center', color: 'var(--color-muted, #64748b)' }}>
                 <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>📊</div>
                 <div style={{ fontWeight: 600, color: 'var(--color-text, #1e292b)', marginBottom: '0.25rem' }}>

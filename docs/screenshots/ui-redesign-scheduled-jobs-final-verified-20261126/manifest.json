@@ -1,0 +1,340 @@
+﻿{
+    "testedHead":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "generated":  "2026-11-26",
+    "route":  "jobs",
+    "testCommand":  "npx playwright test tests/e2e/scheduled_jobs_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/scheduled-jobs-redesign-final-20261126",
+    "result":  "16 passed",
+    "apiBehavior":  "Mocked; no live job scheduler or execution verified",
+    "screenshots":  [
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-empty-dark.png",
+                            "sha256":  "F54DAA804EC23F40B2EADF29F29928362BBFF19483D8A2D145669D2CA715448B",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-empty-light.png",
+                            "sha256":  "E134C18BAF1DD716D1E073B5746BF32D0DE4886DA49AD95A8AECFC1835CC57CC",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-loading.png",
+                            "sha256":  "E134C18BAF1DD716D1E073B5746BF32D0DE4886DA49AD95A8AECFC1835CC57CC",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "loading",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-populated-dark.png",
+                            "sha256":  "052C0F733046141BFEC1E744C24210524B1A598E2F1BCFE54BD45A40A7C7E28B",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "desktop-1440",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1440-populated-light.png",
+                            "sha256":  "29AF47B99CF286D55BBD3D1608628BB5C19B8E95BA901C7C986D55D0CD04EB28",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-empty-dark.png",
+                            "sha256":  "83D43397562AE2D3F24F2B91BC70585E7E81C41B670491671FEF517438BB3370",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-empty-light.png",
+                            "sha256":  "E2AB872671AFA4F0FCE03A4E7BDDAE73E606BE5271C6ED815998ABA143629680",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-loading.png",
+                            "sha256":  "E2AB872671AFA4F0FCE03A4E7BDDAE73E606BE5271C6ED815998ABA143629680",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "loading",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-populated-dark.png",
+                            "sha256":  "B6943382D5F75ABC9412829CD4B70852A6895B2FE67F0ECFE1C19DD86DE577FD",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "desktop-1920",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-desktop-1920-populated-light.png",
+                            "sha256":  "AA2A14F32B55D39669DAC8CC6D8D698EE573819AD311379BD2AD136349B115D0",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "desktop-1920",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-history-mobile-360.png",
+                            "sha256":  "709D7484856C4E28616C5B3907E33EE2C3DFFB1995A16F364C1116603163D99F",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "execution history dialog",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-empty-dark.png",
+                            "sha256":  "E3FE28AF8C37A9C0F2EACEBDBE1A9C8BE4B46BAD1C7BBA6D53DF3F121F2CA9FA",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-empty-light.png",
+                            "sha256":  "C22FDA031B0BDB45DB02E5F31D9BA44B6E1A19AAEE9D6F2A2BBC7F929A22E646",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-loading.png",
+                            "sha256":  "C22FDA031B0BDB45DB02E5F31D9BA44B6E1A19AAEE9D6F2A2BBC7F929A22E646",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "loading",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-populated-dark.png",
+                            "sha256":  "990135D43771EAB2A282011C9B9E020433B93E27CF25883B84B0F64B6BA5A589",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "laptop-1024",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-laptop-1024-populated-light.png",
+                            "sha256":  "B7C404CA4DC711879CC327C0A6229B3CB8C1A930A5D08C367D825E60F278BF3B",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "laptop-1024",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-load-error-desktop-1440.png",
+                            "sha256":  "251D6E7B3C0778AF6E420D3D3B07AC908FFD39B523F6549DBD77CC3B99AE82E3",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "job load error",
+                            "viewport":  "desktop-1440",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-empty-dark.png",
+                            "sha256":  "1405EE834676D903D8546F0C5420EBA7F19B9F3587BA9A13D4F9A6E7A06C3615",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-empty-light.png",
+                            "sha256":  "6DCF982EA94B820BD5DCD7E723C3E05118AF6B6308157A797F81A659AA2F46EA",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-loading.png",
+                            "sha256":  "5B7BB0925E6A4CC6EA0A31945B40CC52641E8DB403EA942BAF222670CC76535C",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "loading",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-populated-dark.png",
+                            "sha256":  "EE1CF11E27466DD38DF6C7F920390F44E23B38B1762813C97F139631F00DA381",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "mobile-360",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-360-populated-light.png",
+                            "sha256":  "2A1ABCB66C354CC84E654BE3B0B781E3982D5A631DCF9E1802ABF73D18870EC0",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "mobile-360",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-empty-dark.png",
+                            "sha256":  "514A70EE736B9213B93E1B75E3622FD98A09BDBAB81E7746BC3C1B7783F19B88",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-empty-light.png",
+                            "sha256":  "4AB75B860C18A903077C4FEE86C143F9EFF7A67817546E2EE005BED4766F0102",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-loading.png",
+                            "sha256":  "80550C666D86CBCCAB282E7B2C958CD1ECE98927327B1131AB0A9FA3EBD42AD0",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "loading",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-populated-dark.png",
+                            "sha256":  "42EDE1772C1FB4DC05607802BE6D6D123255625B06D779995E933D16E80A1C54",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "mobile-390",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-mobile-390-populated-light.png",
+                            "sha256":  "3E2D5631A04E97B5D9868306C2F6DDBA6C567534B99C9A4C38B4D84B1DB379A0",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-empty-dark.png",
+                            "sha256":  "B9EC3AF4C03272B5A2661D566559DA74EF91C2FA0829A8C1D7BEC44E01EF440D",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-empty-light.png",
+                            "sha256":  "0CEF00799FDED4271B8FB273D85C8532EF67723C620068BDADF577669787584F",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "empty jobs",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-loading.png",
+                            "sha256":  "EEEA36B692405A214E4F2401A50B07A331BD7C194BBC44525AB7FF2AFC557349",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "loading",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-populated-dark.png",
+                            "sha256":  "8AC9A2403644C7DFC8559830106357FB853E5F69CBE75541CCC08999F0F6AB2F",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "tablet-768",
+                            "theme":  "dark",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-tablet-768-populated-light.png",
+                            "sha256":  "B6C6F2EA78402E9492674FAE4A571F5574DB6CE673A9C2122574E93AEA2A895E",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "populated jobs",
+                            "viewport":  "tablet-768",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        },
+                        {
+                            "file":  "scheduled-jobs-tools-menu-mobile-390.png",
+                            "sha256":  "969CEDB7C6B0E51E711D7B6D45FC6E07C36095930B74464F96D475D57BB6CFF2",
+                            "route":  "jobs",
+                            "browser":  "Chromium desktop-standard",
+                            "state":  "Tools \u0026 Actions popover",
+                            "viewport":  "mobile-390",
+                            "theme":  "light",
+                            "testResult":  "PASS"
+                        }
+                    ]
+}

@@ -1,0 +1,71 @@
+﻿{
+    "tested_head":  "72112ea211f7ae12ecfd86df2eee3b084ec789de",
+    "branch":  "design/roxy-ui-ux-redesign",
+    "test_command":  "npx playwright test tests/e2e/usage_redesign.spec.ts --project=desktop-standard --reporter=line --workers=1 --output=test-results/usage-redesign-verified-20261126",
+    "result":  "8 passed",
+    "regression_command":  "npx playwright test tests/e2e/billing_checkout.spec.ts --project=desktop-standard --reporter=line --workers=1 --grep Usage top-up --output=test-results/usage-checkout-regression-final-20261126",
+    "regression_result":  "1 passed; mocked checkout URL; no real provider operation",
+    "note":  "Usage statistics populated from deterministic mocked API data. Screenshots are fresh browser output from tested working tree at this HEAD.",
+    "screenshots":  [
+                        {
+                            "file":  "usage-desktop-1440-populated-dark.png",
+                            "sha256":  "AC4C55CEDA449F6D096AFB453576BEE64F663B14CA710F93FF86257DA5C02E01",
+                            "bytes":  110771
+                        },
+                        {
+                            "file":  "usage-desktop-1440-populated-light.png",
+                            "sha256":  "1D9B42D644861151676695C4E1BF5B6997E98A47B72E38679D6D17E7B070B8B9",
+                            "bytes":  117073
+                        },
+                        {
+                            "file":  "usage-desktop-1920-populated-dark.png",
+                            "sha256":  "CACE7C8F206C2C7E85391EBA998E27C334046463405AC6DFAD11B811EDA454FD",
+                            "bytes":  124850
+                        },
+                        {
+                            "file":  "usage-desktop-1920-populated-light.png",
+                            "sha256":  "0605748660501076F6878B46E45E53C9D2FCA868586BCBDF0CB8300691F24D31",
+                            "bytes":  131886
+                        },
+                        {
+                            "file":  "usage-laptop-1024-populated-dark.png",
+                            "sha256":  "76BF8DFE6B5C670F7168A20C8823A66411C235F89B675F262B4D0D1D9A667349",
+                            "bytes":  88919
+                        },
+                        {
+                            "file":  "usage-laptop-1024-populated-light.png",
+                            "sha256":  "F651C3AA4B9A9549D2D9B24C1074E0B8743521241063227C6F8DC2B905D17161",
+                            "bytes":  91744
+                        },
+                        {
+                            "file":  "usage-mobile-360-populated-dark.png",
+                            "sha256":  "5860DF7B9AAE9FF2E59C9B9D92AFE97C975BF9CBDEA6035B04B2E16C325B87DD",
+                            "bytes":  39255
+                        },
+                        {
+                            "file":  "usage-mobile-360-populated-light.png",
+                            "sha256":  "6E3A26AFB410988DF777A67655C53E3EABF75004271E330234331F300D68D4E5",
+                            "bytes":  41271
+                        },
+                        {
+                            "file":  "usage-mobile-390-populated-dark.png",
+                            "sha256":  "F28D38D28B3BF8AAC63D98E5F1BCEA64246D7FA3BB1FF4CDD67CED3C9AB62789",
+                            "bytes":  41309
+                        },
+                        {
+                            "file":  "usage-mobile-390-populated-light.png",
+                            "sha256":  "67BD88DE540F5E58B3D86D2CD417B508A4B1AB27D50A8BB74350B9C3E9B0FAA1",
+                            "bytes":  43517
+                        },
+                        {
+                            "file":  "usage-tablet-768-populated-dark.png",
+                            "sha256":  "7DD761180997FDDD797DEE8716CCB63A50846FB37636B9EA306948CB267C08A6",
+                            "bytes":  66219
+                        },
+                        {
+                            "file":  "usage-tablet-768-populated-light.png",
+                            "sha256":  "84E33514EC54E6311FB1BD0B45C9FE341DC65CC1EE7C2414716BADBA47650E3D",
+                            "bytes":  69700
+                        }
+                    ]
+}
