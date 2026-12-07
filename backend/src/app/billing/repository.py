@@ -17,6 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.billing.providers.base import is_production_environment
 from app.db import get_session_factory
 from app.models.subscription import (
     CreditWallet,
@@ -60,16 +61,7 @@ class BillingRepository:
     @staticmethod
     def _is_production() -> bool:
         """Detect production environment."""
-        env = os.environ.get("ENVIRONMENT", "").lower()
-        app_env = os.environ.get("APP_ENV", "").lower()
-        node_env = os.environ.get("NODE_ENV", "").lower()
-        return (
-            env in ("production", "prod")
-            or app_env in ("production", "prod")
-            or node_env in ("production", "prod")
-            or bool(os.environ.get("K_SERVICE"))
-            or bool(os.environ.get("VERCEL"))
-        )
+        return is_production_environment()
 
     def _get_factory(self) -> async_sessionmaker[AsyncSession] | None:
         if not os.environ.get("DATABASE_URL"):
@@ -419,7 +411,416 @@ class BillingRepository:
 
     async def list_invoices(self, user_id: str) -> list[dict[str, Any]]:
         """List billing invoices for user."""
+        factory = self._get_factory()
+        if factory is not None:
+            async with factory() as db:
+                result = await db.execute(
+                    select(Payment)
+                    .where(Payment.user_id == user_id, Payment.status == "paid")
+                    .order_by(Payment.updated_at.desc())
+                )
+                return [self._payment_invoice(row) for row in result.scalars().all()]
         return _MEM_INVOICES.get(user_id, [])
+
+    @staticmethod
+    def _payment_invoice(payment: Payment) -> dict[str, Any]:
+        """Project a committed payment order as its invoice; no separate paid flag exists."""
+        currency = payment.currency.upper()
+        return {
+            "id": payment.id,
+            "date": payment.updated_at.strftime("%b %d, %Y"),
+            "description": payment.metadata_json.get("description", f"Roxy-AI {payment.plan_id or 'Payment'}"),
+            "amount_usd": payment.amount if currency == "USD" else 0.0,
+            "amount_pkr": payment.amount if currency == "PKR" else 0.0,
+            "currency": currency,
+            "status": "Paid",
+            "invoice_pdf_url": "#",
+        }
+
+    async def create_pending_payment_order(
+        self,
+        *,
+        order_id: str,
+        user_id: str,
+        provider: str,
+        amount: float,
+        currency: str,
+        payment_type: str,
+        plan_id: str,
+        metadata: dict[str, Any],
+    ) -> None:
+        """Persist the server-priced order before creating a provider checkout."""
+        record = {
+            "id": order_id,
+            "user_id": user_id,
+            "provider": provider,
+            "provider_payment_id": None,
+            "provider_customer_id": None,
+            "provider_session_id": None,
+            "amount": float(amount),
+            "currency": currency.upper(),
+            "status": "pending",
+            "payment_type": payment_type,
+            "plan_id": plan_id,
+            "metadata_json": dict(metadata),
+            "created_at": datetime.now(UTC).isoformat(),
+        }
+        factory = self._get_factory()
+        if factory is not None:
+            async with factory() as db:
+                db.add(Payment(
+                    id=order_id,
+                    user_id=user_id,
+                    provider=provider,
+                    amount=float(amount),
+                    currency=currency.upper(),
+                    status="pending",
+                    payment_type=payment_type,
+                    plan_id=plan_id,
+                    metadata_json=dict(metadata),
+                ))
+                await db.commit()
+        elif self._is_production():
+            raise RuntimeError("Durable payment order storage is required in production.")
+        else:
+            with _MEM_LOCK:
+                _MEM_PAYMENTS.setdefault(user_id, []).insert(0, record)
+
+    async def attach_provider_checkout_session(
+        self,
+        *,
+        order_id: str,
+        provider: str,
+        session_id: str,
+    ) -> None:
+        """Bind the provider-created checkout ID to its previously stored order."""
+        if not session_id or len(session_id) > 128:
+            raise ValueError("Provider returned an invalid checkout session identifier.")
+        factory = self._get_factory()
+        if factory is not None:
+            async with factory() as db:
+                result = await db.execute(
+                    select(Payment).where(Payment.id == order_id, Payment.provider == provider).with_for_update()
+                )
+                order = result.scalars().first()
+                if order is None or order.status != "pending" or order.provider_session_id is not None:
+                    raise RuntimeError("Pending payment order could not be bound to provider checkout.")
+                order.provider_session_id = session_id
+                await db.commit()
+            return
+        with _MEM_LOCK:
+            for payments in _MEM_PAYMENTS.values():
+                for memory_order in payments:
+                    if memory_order["id"] == order_id and memory_order["provider"] == provider:
+                        if memory_order["status"] != "pending" or memory_order["provider_session_id"] is not None:
+                            raise RuntimeError("Pending payment order could not be bound to provider checkout.")
+                        memory_order["provider_session_id"] = session_id
+                        return
+        raise RuntimeError("Pending payment order was not found.")
+
+    async def has_checkout_order(self, *, provider: str, session_id: str) -> bool:
+        """Cheap preflight lookup; finalization rechecks and locks the order atomically."""
+        factory = self._get_factory()
+        if factory is not None:
+            async with factory() as db:
+                result = await db.execute(
+                    select(Payment.id).where(
+                        Payment.provider == provider,
+                        Payment.provider_session_id == session_id,
+                    ).limit(1)
+                )
+                return result.scalar_one_or_none() is not None
+        with _MEM_LOCK:
+            return any(
+                order["provider"] == provider and order.get("provider_session_id") == session_id
+                for payments in _MEM_PAYMENTS.values()
+                for order in payments
+            )
+
+    async def checkout_order_belongs_to_user(self, *, provider: str, session_id: str, user_id: str) -> bool:
+        """Authorize a customer's payment-status lookup without exposing another order."""
+        factory = self._get_factory()
+        if factory is not None:
+            async with factory() as db:
+                result = await db.execute(
+                    select(Payment.id).where(
+                        Payment.provider == provider,
+                        Payment.provider_session_id == session_id,
+                        Payment.user_id == user_id,
+                    ).limit(1)
+                )
+                return result.scalar_one_or_none() is not None
+        with _MEM_LOCK:
+            return any(
+                order["provider"] == provider
+                and order.get("provider_session_id") == session_id
+                and order["user_id"] == user_id
+                for payments in _MEM_PAYMENTS.values()
+                for order in payments
+            )
+
+    async def finalize_verified_payment(
+        self,
+        *,
+        provider: str,
+        event_id: str,
+        event_type: str,
+        raw_payload: dict[str, Any],
+        session_id: str,
+        provider_payment_id: str | None,
+        provider_customer_id: str | None,
+        amount: float,
+        currency: str,
+        actual_account_fingerprint: str,
+        verified_order_id: str | None,
+        payment_status: str,
+        checkout_status: str,
+        checkout_mode: str | None,
+        customer_email_hash: str | None,
+    ) -> dict[str, Any]:
+        """Validate and commit one paid order, entitlement, wallet, and event atomically."""
+        factory = self._get_factory()
+        if factory is None:
+            if self._is_production():
+                raise RuntimeError("Durable database storage is required to finalize a payment.")
+            return self._finalize_verified_payment_in_memory(
+                provider=provider,
+                event_id=event_id,
+                event_type=event_type,
+                session_id=session_id,
+                provider_payment_id=provider_payment_id,
+                provider_customer_id=provider_customer_id,
+                amount=amount,
+                currency=currency,
+                actual_account_fingerprint=actual_account_fingerprint,
+                verified_order_id=verified_order_id,
+                payment_status=payment_status,
+                checkout_status=checkout_status,
+                checkout_mode=checkout_mode,
+                customer_email_hash=customer_email_hash,
+            )
+
+        try:
+            async with factory() as db:  # noqa: SIM117 - session lifetime encloses transaction
+                async with db.begin():
+                    # Insert first to serialize concurrent deliveries on the unique event key.
+                    dialect = db.bind.dialect.name if db.bind is not None else ""
+                    event_insert: Any
+                    if dialect == "postgresql":
+                        from sqlalchemy.dialects.postgresql import insert as pg_event_insert
+                        event_insert = pg_event_insert(PaymentEvent)
+                    elif dialect == "sqlite":
+                        from sqlalchemy.dialects.sqlite import insert as sqlite_event_insert
+                        event_insert = sqlite_event_insert(PaymentEvent)
+                    else:
+                        raise RuntimeError(f"Unsupported transactional billing database: {dialect}")
+                    await db.execute(
+                        event_insert.values(
+                            provider=provider,
+                            provider_event_id=event_id,
+                            event_id=event_id,
+                            event_type=event_type,
+                            payload=raw_payload,
+                            processed=False,
+                        )
+                        .on_conflict_do_nothing(index_elements=["provider", "provider_event_id"])
+                    )
+                    event_result = await db.execute(
+                        select(PaymentEvent)
+                        .where(PaymentEvent.provider == provider, PaymentEvent.provider_event_id == event_id)
+                        .with_for_update()
+                    )
+                    event = event_result.scalars().first()
+                    if event is None:
+                        raise RuntimeError("Webhook idempotency record could not be locked.")
+                    if event.processed:
+                        return {"status": "already_processed", "event_id": event_id}
+                    if event_type != "payment.succeeded":
+                        return {"status": "rejected", "reason": "non_success_event"}
+
+                    order_result = await db.execute(
+                        select(Payment)
+                        .where(Payment.provider == provider, Payment.provider_session_id == session_id)
+                        .with_for_update()
+                    )
+                    order = order_result.scalars().first()
+                    if order is None:
+                        return {"status": "rejected", "reason": "unknown_order"}
+                    if (
+                        order.metadata_json.get("account_fingerprint") != actual_account_fingerprint
+                        or verified_order_id != order.id
+                    ):
+                        return {"status": "rejected", "reason": "order_binding_mismatch"}
+                    if order.status != "pending":
+                        if order.status == "paid":
+                            event.processed = True
+                            event.processed_at = datetime.now(UTC)
+                            return {"status": "already_paid", "event_id": event_id}
+                        return {"status": "rejected", "reason": "order_not_pending"}
+                    if (
+                        payment_status != "paid"
+                        or checkout_status != "complete"
+                        or checkout_mode != ("payment" if order.payment_type == "topup" else "subscription")
+                    ):
+                        return {"status": "rejected", "reason": "provider_payment_not_paid"}
+                    if round(float(order.amount) * 100) != round(float(amount) * 100) or order.currency.upper() != currency.upper():
+                        return {"status": "rejected", "reason": "amount_or_currency_mismatch"}
+                    if not customer_email_hash or order.metadata_json.get("customer_email_hash") != customer_email_hash:
+                        return {"status": "rejected", "reason": "customer_mismatch"}
+                    expected_plan_id = order.plan_id
+                    if order.payment_type not in ("subscription", "topup"):
+                        return {"status": "rejected", "reason": "unknown_order_type"}
+
+                    order.provider_payment_id = provider_payment_id or session_id
+                    order.provider_customer_id = provider_customer_id
+                    order.status = "paid"
+                    order.updated_at = datetime.now(UTC)
+
+                    # Serialize per-owner financial updates with the unique wallet row.
+                    if order.payment_type == "topup":
+                        if dialect == "sqlite":
+                            from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+                            wallet_insert: Any = sqlite_insert(CreditWallet)
+                        else:
+                            from sqlalchemy.dialects.postgresql import insert as pg_insert
+                            wallet_insert = pg_insert(CreditWallet)
+                        await db.execute(
+                            wallet_insert.values(
+                                user_id=order.user_id,
+                                remaining_credits=100.0,
+                                used_this_month=0.0,
+                                estimated_cost_usd=0.0,
+                                estimated_cost_pkr=0.0,
+                            ).on_conflict_do_nothing(index_elements=["user_id"])
+                        )
+                        wallet_result = await db.execute(
+                            select(CreditWallet).where(CreditWallet.user_id == order.user_id).with_for_update()
+                        )
+                        wallet = wallet_result.scalars().first()
+                        if wallet is None:
+                            raise RuntimeError("Credit wallet row could not be locked.")
+                        from app.billing.service import TOP_UP_PACKS
+                        pack = next((item for item in TOP_UP_PACKS if item["id"] == expected_plan_id), None)
+                        if pack is None:
+                            raise RuntimeError("Stored payment order references an unknown top-up pack.")
+                        wallet.remaining_credits += float(pack["credits"])
+                        wallet.estimated_cost_usd = (wallet.estimated_cost_usd or 0.0) + (amount if currency.upper() == "USD" else 0.0)
+                        wallet.estimated_cost_pkr = (wallet.estimated_cost_pkr or 0.0) + (amount if currency.upper() == "PKR" else 0.0)
+                    else:
+                        subscription_result = await db.execute(
+                            select(Subscription).where(Subscription.user_id == order.user_id).order_by(Subscription.created_at.desc()).limit(1).with_for_update()
+                        )
+                        subscription = subscription_result.scalars().first()
+                        from app.billing.service import PLANS
+                        plan = next((item for item in PLANS if item["id"] == expected_plan_id), None)
+                        if plan is None:
+                            raise RuntimeError("Stored payment order references an unknown subscription plan.")
+                        now = datetime.now(UTC)
+                        values = {
+                            "plan": expected_plan_id,
+                            "provider": provider,
+                            "status": "active",
+                            "provider_customer_id": provider_customer_id,
+                            "provider_subscription_id": None,
+                            "amount_usd": float(plan["price_usd"]),
+                            "amount_pkr": float(plan["price_pkr"]),
+                            "cancel_at_period_end": False,
+                            "current_period_start": now,
+                            "current_period_end": now + timedelta(days=30),
+                        }
+                        if subscription is None:
+                            db.add(Subscription(user_id=order.user_id, **values))
+                        else:
+                            for key, value in values.items():
+                                setattr(subscription, key, value)
+
+                    event.processed = True
+                    event.processed_at = datetime.now(UTC)
+            return {"status": "success", "event_id": event_id}
+        except Exception as exc:
+            logger.exception("Atomic verified payment finalization failed")
+            raise RuntimeError("Atomic payment finalization failed; safe webhook retry required.") from exc
+
+    def _finalize_verified_payment_in_memory(self, **kwargs: Any) -> dict[str, Any]:
+        """Test-only in-memory equivalent, protected by one process-wide lock."""
+        with _MEM_LOCK:
+            provider = kwargs["provider"]
+            event_id = kwargs["event_id"]
+            event_key = f"{provider}:{event_id}"
+            if event_key in _MEM_EVENTS:
+                return {"status": "already_processed", "event_id": event_id}
+            if kwargs["event_type"] != "payment.succeeded":
+                return {"status": "rejected", "reason": "non_success_event"}
+            order = next(
+                (item for payments in _MEM_PAYMENTS.values() for item in payments
+                 if item["provider"] == provider and item.get("provider_session_id") == kwargs["session_id"]),
+                None,
+            )
+            if order is None:
+                return {"status": "rejected", "reason": "unknown_order"}
+            if (
+                order["metadata_json"].get("account_fingerprint") != kwargs["actual_account_fingerprint"]
+                or kwargs["verified_order_id"] != order["id"]
+            ):
+                return {"status": "rejected", "reason": "order_binding_mismatch"}
+            if order["status"] == "paid":
+                _MEM_EVENTS.add(event_key)
+                return {"status": "already_paid", "event_id": event_id}
+            if order["status"] != "pending":
+                return {"status": "rejected", "reason": "order_not_pending"}
+            if (
+                kwargs["payment_status"] != "paid"
+                or kwargs["checkout_status"] != "complete"
+                or kwargs["checkout_mode"] != ("payment" if order["payment_type"] == "topup" else "subscription")
+                or round(float(order["amount"]) * 100) != round(float(kwargs["amount"]) * 100)
+                or order["currency"] != kwargs["currency"].upper()
+                or not kwargs["customer_email_hash"]
+                or order["metadata_json"].get("customer_email_hash") != kwargs["customer_email_hash"]
+            ):
+                return {"status": "rejected", "reason": "provider_or_order_mismatch"}
+            order["status"] = "paid"
+            order["provider_payment_id"] = kwargs["provider_payment_id"] or kwargs["session_id"]
+            order["provider_customer_id"] = kwargs["provider_customer_id"]
+            if order["payment_type"] == "topup":
+                from app.billing.service import TOP_UP_PACKS
+                pack = next(item for item in TOP_UP_PACKS if item["id"] == order["plan_id"])
+                wallet = _MEM_WALLETS.setdefault(order["user_id"], {
+                    "user_id": order["user_id"], "remaining_credits": 100.0,
+                    "used_this_month": 0.0, "estimated_cost_usd": 0.0, "estimated_cost_pkr": 0.0,
+                })
+                wallet["remaining_credits"] += float(pack["credits"])
+                if order["currency"] == "USD":
+                    wallet["estimated_cost_usd"] += order["amount"]
+                else:
+                    wallet["estimated_cost_pkr"] += order["amount"]
+            else:
+                from app.billing.service import PLANS
+                plan = next(item for item in PLANS if item["id"] == order["plan_id"])
+                next_date = datetime.now(UTC) + timedelta(days=30)
+                _MEM_SUBSCRIPTIONS[order["user_id"]] = {
+                    "plan": {
+                        "id": plan["id"], "name": plan["name"], "provider": provider,
+                        "status": "active", "price_usd": plan["price_usd"], "price_pkr": plan["price_pkr"],
+                        "next_billing_date": next_date.isoformat(), "cancel_at_period_end": False,
+                    },
+                    "payment_method": None,
+                }
+            plan_name = order["plan_id"]
+            if order["payment_type"] == "subscription":
+                from app.billing.service import PLANS
+                plan_name = next(item["name"] for item in PLANS if item["id"] == order["plan_id"])
+                description = f"Roxy-AI {plan_name} Subscription ({provider.title()})"
+            else:
+                description = f"Credit Top-Up ({order['plan_id']}) ({provider.title()})"
+            _MEM_INVOICES.setdefault(order["user_id"], []).insert(0, {
+                "id": order["id"], "date": datetime.now(UTC).strftime("%b %d, %Y"),
+                "description": description,
+                "amount_usd": order["amount"] if order["currency"] == "USD" else 0.0,
+                "amount_pkr": order["amount"] if order["currency"] == "PKR" else 0.0,
+                "currency": order["currency"], "status": "Paid", "invoice_pdf_url": "#",
+            })
+            _MEM_EVENTS.add(event_key)
+            return {"status": "success", "event_id": event_id}
 
     async def add_invoice(self, user_id: str, invoice_data: dict[str, Any]) -> dict[str, Any]:
         """Add an invoice for user."""
@@ -541,9 +942,10 @@ class BillingRepository:
                         res = await db_retry.execute(stmt)
                         existing = res.scalars().first()
                         if existing:
-                            if existing.processed or (existing.payload and existing.payload.get("wallet_credited") is True):
-                                return False
-                            return True
+                            return not (
+                                existing.processed
+                                or (existing.payload and existing.payload.get("wallet_credited") is True)
+                            )
                 except Exception as check_exc:
                     logger.error(f"Failed to check existing event after IntegrityError: {check_exc}")
                     return False

@@ -15,7 +15,7 @@ from pydantic import BaseModel
 
 from app.auth.dependencies import get_current_user
 from app.auth.models import User
-from app.billing.providers.base import is_production_environment
+from app.billing.providers.base import is_billing_test_mode
 from app.billing.service import PLANS, TOP_UP_PACKS, PaymentService
 
 router = APIRouter(prefix="/billing", tags=["billing"])
@@ -157,8 +157,21 @@ async def verify_payment_session(
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Verify payment status server-side."""
-    res = await _service.verify_payment(session_id=session_id, provider_name=provider)
-    return res.to_dict()
+    try:
+        res = await _service.verify_payment(
+            session_id=session_id,
+            provider_name=provider,
+            user_id=str(user.id),
+        )
+    except PermissionError as exc:
+        raise HTTPException(status_code=404, detail="Payment order not found.") from exc
+    return {
+        "payment_id": res.payment_id,
+        "status": res.status,
+        "amount": res.amount,
+        "currency": res.currency,
+        "provider": res.provider,
+    }
 
 
 @router.post("/subscribe")
@@ -166,16 +179,16 @@ async def subscribe_plan(
     req: SubscribeRequest,
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
-    """Direct subscription upgrade (mock/elements flow)."""
+    """Activate free tier or allow explicit non-production billing test fixtures."""
     user_id = str(user.id)
     matched = next((p for p in PLANS if p["id"] == req.plan_id), None)
     if not matched:
         raise HTTPException(status_code=400, detail="Invalid plan selected.")
 
-    if is_production_environment() and (matched["price_usd"] > 0 or matched["price_pkr"] > 0):
+    if (matched["price_usd"] > 0 or matched["price_pkr"] > 0) and not is_billing_test_mode():
         raise HTTPException(
-            status_code=400,
-            detail="Direct subscription for paid plans is disabled in production. Use /billing/checkout with server-side payment verification.",
+            status_code=403,
+            detail="Paid plans require a verified provider checkout. Direct subscription changes are available only in explicit non-production billing test mode.",
         )
 
     now = datetime.now(UTC)
@@ -275,10 +288,10 @@ async def topup_credits(
     if not matched:
         raise HTTPException(status_code=400, detail="Invalid top-up pack.")
 
-    if is_production_environment():
+    if not is_billing_test_mode():
         raise HTTPException(
-            status_code=400,
-            detail="Direct credit top-up without payment verification is disabled in production. Use /billing/topup-checkout.",
+            status_code=403,
+            detail="Credits require a verified provider checkout. Direct top-ups are available only in explicit non-production billing test mode.",
         )
 
     now = datetime.now(UTC)

@@ -83,6 +83,13 @@ def test_production_rejects_simulated_checkout() -> None:
     assert "BILLING_SIMULATE_CHECKOUT is enabled in production" in err_msg
 
 
+def test_production_rejects_direct_billing_test_mode() -> None:
+    env = {"ENVIRONMENT": "production", "ROXY_BILLING_TEST_MODE": "true"}
+    with pytest.raises(BillingConfigurationError) as exc_info:
+        BillingConfigValidator.validate(env)
+    assert "ROXY_BILLING_TEST_MODE is enabled in a production environment" in str(exc_info.value)
+
+
 def test_production_billing_requires_durable_database() -> None:
     """Active payment gateway in production requires PostgreSQL DATABASE_URL."""
     env = {

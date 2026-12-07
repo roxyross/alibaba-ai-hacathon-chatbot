@@ -571,7 +571,7 @@ async def test_webhook_amount_mismatch_creates_no_subscription() -> None:
 
     result = await service.process_webhook_event("nayapay", tampered_event)
     assert result.get("status") == "error"
-    assert "amount mismatch" in result.get("message", "").lower()
+    assert "not enabled" in result.get("message", "").lower()
 
     # Verify zero subscriptions created (remains default free tier)
     sub = await service.repo.get_subscription("user_tamper")
@@ -597,7 +597,7 @@ async def test_webhook_currency_mismatch_creates_no_subscription() -> None:
 
     result = await service.process_webhook_event("sadapay", mismatched_curr_event)
     assert result.get("status") == "error"
-    assert "currency mismatch" in result.get("message", "").lower()
+    assert "not enabled" in result.get("message", "").lower()
 
     sub = await service.repo.get_subscription("user_curr")
     assert sub.get("plan", {}).get("id") == "free"

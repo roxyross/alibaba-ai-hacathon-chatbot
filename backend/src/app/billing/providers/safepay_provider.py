@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 import hmac
 import json
 import os
 import uuid
+from datetime import UTC, datetime, timedelta
 from typing import Any
-
-import httpx
 
 from app.billing.providers.base import (
     CheckoutSessionResult,
@@ -47,7 +48,7 @@ class SafepayProvider(PaymentProvider):
 
     @property
     def secret_key(self) -> str:
-        return getattr(self, "_explicit_secret_key", None) or os.getenv("SAFEPAY_SECRET_KEY", "")
+        return getattr(self, "_explicit_secret_key", None) or os.getenv("SAFEPAY_SECRET_KEY") or ""
 
     @secret_key.setter
     def secret_key(self, value: str) -> None:
@@ -105,144 +106,23 @@ class SafepayProvider(PaymentProvider):
         cancel_url: str = "",
         metadata: dict[str, Any] | None = None,
     ) -> CheckoutSessionResult:
-        """Initialize an Order Tracker with Safepay and build hosted checkout URL."""
-        is_prod = is_production_environment()
-
-        # Validate currency support
-        curr = currency.upper()
-        if curr not in ("PKR", "USD"):
-            raise ValueError(f"Currency '{currency}' is not supported by Safepay provider. Supported: PKR, USD.")
-
-        # In production, check prerequisites strictly and fail closed
-        if is_prod and not self.is_configured():
-            raise RuntimeError("Safepay API key is not configured in production environment.")
-
-        meta = metadata.copy() if metadata else {}
-        meta.setdefault("user_id", user_id)
-        meta.setdefault("plan_id", plan_id)
-
-        # Real Safepay API call if configured
-        if self.is_configured():
-            try:
-                async with httpx.AsyncClient(timeout=10.0) as client:
-                    payload = {
-                        "client": self.api_key,
-                        "amount": float(amount),
-                        "currency": curr,
-                        "environment": self.environment,
-                    }
-                    resp = await client.post(
-                        f"{self.api_base_url}/order/v1/init",
-                        json=payload,
-                        headers={"Content-Type": "application/json"},
-                    )
-                    if resp.status_code == 200:
-                        try:
-                            data = resp.json()
-                        except Exception as exc:
-                            raise RuntimeError("Safepay returned a malformed response.") from exc
-
-                        token = data.get("data", {}).get("token") if isinstance(data, dict) and isinstance(data.get("data"), dict) else None
-                        if not token or not isinstance(token, str) or not token.strip():
-                            raise RuntimeError("Safepay returned an invalid or empty tracker token.")
-
-                        checkout_url = (
-                            f"{self.checkout_base_url}?env={self.environment}"
-                            f"&beacon={token}&source=custom"
-                        )
-                        return CheckoutSessionResult(
-                            session_id=token,
-                            checkout_url=checkout_url,
-                            provider=self.name,
-                            amount=amount,
-                            currency=curr,
-                            status="pending",
-                            client_secret=token,
-                            metadata=meta,
-                        )
-                    else:
-                        raise RuntimeError(f"Safepay order init failed with status {resp.status_code}: {resp.text[:200]}")
-            except Exception as exc:
-                if is_prod:
-                    raise RuntimeError(f"Safepay checkout session creation failed: {exc}") from exc
-
-        if is_prod:
-            raise RuntimeError("Safepay checkout failed to initialize in production environment.")
-
-        # Simulated Tracker for test / development mode (non-production only)
-        tracker_token = f"track_test_{uuid.uuid4().hex[:16]}"
-        checkout_url = (
-            f"{self.checkout_base_url}?env={self.environment}&beacon={tracker_token}&source=custom"
-        )
-        return CheckoutSessionResult(
-            session_id=tracker_token,
-            checkout_url=checkout_url,
-            provider=self.name,
-            amount=amount,
-            currency=curr,
-            status="pending",
-            client_secret=tracker_token,
-            metadata=meta,
+        """Safepay checkout is disabled until its live API contract is verified."""
+        raise RuntimeError(
+            "Safepay checkout is temporarily disabled pending verification of the merchant API contract."
         )
 
     async def verify_payment(
         self,
         session_or_tracker_id: str,
     ) -> PaymentVerificationResult:
-        """Verify tracker status with Safepay API."""
-        if self.is_configured():
-            try:
-                headers = {"X-SFPY-API-KEY": self.api_key} if self.api_key else {}
-                async with httpx.AsyncClient(timeout=10.0) as client:
-                    resp = await client.get(
-                        f"{self.api_base_url}/order/v1/{session_or_tracker_id}",
-                        headers=headers,
-                    )
-                    if resp.status_code == 200:
-                        data = resp.json().get("data", {})
-                        state = data.get("state", "").lower()
-                        status = "paid" if state in ("paid", "completed") else "pending"
-                        amount = float(data.get("amount", 0.0))
-                        currency = data.get("currency", "PKR").upper()
-                        return PaymentVerificationResult(
-                            payment_id=session_or_tracker_id,
-                            status=status,
-                            amount=amount,
-                            currency=currency,
-                            provider=self.name,
-                            customer_id=data.get("customer", {}).get("token"),
-                            metadata={"tracker": session_or_tracker_id},
-                        )
-            except Exception as exc:
-                return PaymentVerificationResult(
-                    payment_id=session_or_tracker_id,
-                    status="failed",
-                    amount=0.0,
-                    currency="PKR",
-                    provider=self.name,
-                    error_message=str(exc),
-                )
-
-        # In production, unconfigured provider must never return simulated payment success
-        if is_production_environment():
-            return PaymentVerificationResult(
-                payment_id=session_or_tracker_id,
-                status="failed",
-                amount=0.0,
-                currency="PKR",
-                provider=self.name,
-                error_message="Safepay provider is not configured for payment verification in production.",
-            )
-
-        # Mock / Test verification fallback
+        """Fail closed until the server-side tracker verification contract is confirmed."""
         return PaymentVerificationResult(
             payment_id=session_or_tracker_id,
-            status="paid",
-            amount=5700.0,
+            status="failed",
+            amount=0.0,
             currency="PKR",
             provider=self.name,
-            customer_id=f"sfpy_cus_{uuid.uuid4().hex[:8]}",
-            subscription_id=None,
+            error_message="Safepay server-side payment verification is temporarily disabled.",
         )
 
     def verify_webhook_signature(
@@ -250,7 +130,7 @@ class SafepayProvider(PaymentProvider):
         headers: dict[str, str],
         raw_body: bytes,
     ) -> bool:
-        """Validate HMAC-SHA256 signature from Safepay webhook headers."""
+        """Validate Safepay's timestamped HMAC-SHA256 signature over the raw body."""
         signature = (
             headers.get("x-sfpy-signature")
             or headers.get("X-SFPY-SIGNATURE")
@@ -262,24 +142,21 @@ class SafepayProvider(PaymentProvider):
             or headers.get("x-safepay-timestamp")
         )
 
-        if not signature:
-            return False
-
-        if not self.webhook_secret:
+        if not signature or not timestamp or not self.webhook_secret:
             return False
 
         try:
-            # Safepay computes HMAC over `timestamp.body` (or body directly if no timestamp)
-            payload_to_sign = f"{timestamp}.".encode() + raw_body if timestamp else raw_body
-
-            expected_sig = hmac.new(
-                self.webhook_secret.encode(),
-                payload_to_sign,
-                hashlib.sha256,
-            ).hexdigest()
-
-            return hmac.compare_digest(expected_sig.lower(), signature.lower())
-        except Exception:
+            timestamp_value = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+            if timestamp_value.tzinfo is None or abs(datetime.now(UTC) - timestamp_value.astimezone(UTC)) > timedelta(minutes=5):
+                return False
+            secret = base64.b64decode(self.webhook_secret, validate=True)
+            supplied = signature.removeprefix("sha256=").strip().lower()
+            if len(supplied) != 64:
+                return False
+            signed = timestamp.encode("utf-8") + b"." + raw_body
+            expected = hmac.new(secret, signed, hashlib.sha256).hexdigest()
+            return hmac.compare_digest(expected, supplied)
+        except (ValueError, TypeError, binascii.Error):
             return False
 
     def parse_webhook_event(

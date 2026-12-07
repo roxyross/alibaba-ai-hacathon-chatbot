@@ -256,25 +256,23 @@ async def test_safepay_production_missing_credentials_fails_closed(monkeypatch: 
 
 
 @pytest.mark.anyio
-async def test_safepay_unsupported_currency_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Safepay must reject unsupported currencies with ValueError."""
+async def test_safepay_checkout_is_disabled_even_for_supported_currency(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Safepay checkout remains unavailable until its authoritative contract is confirmed."""
     provider = SafepayProvider(api_key="sec_test_key")
 
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(RuntimeError, match="temporarily disabled"):
         await provider.create_checkout_session(
             user_id="user_123",
             email="user@roxy.ai",
             plan_id="pro",
             amount=19.0,
-            currency="EUR",
+            currency="PKR",
         )
-
-    assert "not supported" in str(exc_info.value).lower()
 
 
 @pytest.mark.anyio
-async def test_safepay_production_api_error_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
-    """In production, Safepay API HTTP 500 error must fail closed and raise RuntimeError."""
+async def test_safepay_checkout_fails_closed_despite_configured_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Configured credentials cannot enable an unverified Safepay checkout contract."""
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("SAFEPAY_API_KEY", "sec_live_dummy_safepay_key")
 
@@ -308,51 +306,24 @@ async def test_safepay_production_api_error_fails_closed(monkeypatch: pytest.Mon
             currency="PKR",
         )
 
-    assert "failed with status 500" in str(exc_info.value) or "creation failed" in str(exc_info.value).lower()
+    assert "temporarily disabled" in str(exc_info.value).lower()
 
 
 @pytest.mark.anyio
-async def test_safepay_production_empty_token_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
-    """In production, Safepay returning an empty token must fail closed."""
+async def test_safepay_verification_never_claims_success(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An unverified/legacy API response cannot be represented as a successful payment."""
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("SAFEPAY_API_KEY", "sec_live_dummy_safepay_key")
 
     provider = SafepayProvider(api_key="sec_live_dummy_safepay_key")
 
-    class MockResp:
-        status_code = 200
-        text = '{"data": {"token": ""}}'
-
-        def json(self) -> dict[str, Any]:
-            return {"data": {"token": ""}}
-
-    class MockClient:
-        async def __aenter__(self) -> MockClient:
-            return self
-
-        async def __aexit__(self, *a: Any) -> None:
-            pass
-
-        async def post(self, *a: Any, **kw: Any) -> MockResp:
-            return MockResp()
-
-    monkeypatch.setattr(httpx, "AsyncClient", MockClient)
-
-    with pytest.raises(RuntimeError) as exc_info:
-        await provider.create_checkout_session(
-            user_id="user_123",
-            email="user@roxy.ai",
-            plan_id="pro",
-            amount=5700.0,
-            currency="PKR",
-        )
-
-    assert "empty tracker token" in str(exc_info.value).lower() or "creation failed" in str(exc_info.value).lower()
+    result = await provider.verify_payment("tracker-unverified")
+    assert result.status == "failed"
 
 
 @pytest.mark.anyio
-async def test_safepay_non_production_simulation_permitted(monkeypatch: pytest.MonkeyPatch) -> None:
-    """In development/test mode, simulated Safepay tracker tokens are permitted when unconfigured."""
+async def test_safepay_non_production_simulation_is_disabled(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Development mode cannot create a simulated token that could be mistaken for a payment."""
     monkeypatch.delenv("APP_ENV", raising=False)
     monkeypatch.delenv("ENV", raising=False)
     monkeypatch.delenv("ENVIRONMENT", raising=False)
@@ -362,17 +333,14 @@ async def test_safepay_non_production_simulation_permitted(monkeypatch: pytest.M
     provider = SafepayProvider(api_key="")
     assert not provider.is_configured()
 
-    res = await provider.create_checkout_session(
-        user_id="user_dev",
-        email="dev@roxy.ai",
-        plan_id="pro",
-        amount=5700.0,
-        currency="PKR",
-    )
-    assert res.session_id.startswith("track_test_")
-    assert "safepay" in res.checkout_url
-    assert res.amount == 5700.0
-    assert res.currency == "PKR"
+    with pytest.raises(RuntimeError, match="temporarily disabled"):
+        await provider.create_checkout_session(
+            user_id="user_dev",
+            email="dev@roxy.ai",
+            plan_id="pro",
+            amount=5700.0,
+            currency="PKR",
+        )
 
 
 # =============================================================================

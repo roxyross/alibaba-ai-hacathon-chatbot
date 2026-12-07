@@ -13,8 +13,6 @@ Verifies:
 
 from __future__ import annotations
 
-import hashlib
-import hmac
 import json
 import sys
 import uuid
@@ -49,8 +47,12 @@ async def client() -> AsyncIterator[httpx.AsyncClient]:
 
 
 @pytest.fixture(autouse=True)
-def _clean_billing() -> None:
+def _clean_billing(monkeypatch: pytest.MonkeyPatch) -> None:
     clear_in_memory_stores()
+    monkeypatch.setenv("ROXY_BILLING_TEST_MODE", "true")
+    monkeypatch.setenv("APP_ENV", "test")
+    monkeypatch.setenv("STRIPE_SECRET_KEY", "")
+    monkeypatch.setenv("SAFEPAY_API_KEY", "")
 
 
 async def _get_auth(client: httpx.AsyncClient, email: str) -> tuple[dict[str, str], str]:
@@ -94,7 +96,7 @@ async def test_billing_config_endpoint(client: httpx.AsyncClient) -> None:
 
 @pytest.mark.anyio
 async def test_checkout_session_routing(client: httpx.AsyncClient) -> None:
-    """Verify Stripe routes for USD and Safepay routes for PKR transactions."""
+    """Verify Stripe is available and unverified Safepay checkout fails closed."""
     auth, user_id = await _get_auth(client, f"user_checkout_{uuid.uuid4().hex[:6]}@roxy.ai")
 
     # A. USD Checkout routes to Stripe
@@ -117,13 +119,8 @@ async def test_checkout_session_routing(client: httpx.AsyncClient) -> None:
         headers=auth,
         json={"plan_id": "pro", "currency": "pkr"},
     )
-    assert resp_pkr.status_code == 200
-    data_pkr = resp_pkr.json()
-    assert data_pkr["status"] == "success"
-    assert data_pkr["provider"] == "safepay"
-    assert "safepay" in data_pkr["checkout_url"]
-    assert data_pkr["session"]["amount"] == 5700.0
-    assert data_pkr["session"]["currency"] == "PKR"
+    assert resp_pkr.status_code == 500
+    assert "contract is verified" in resp_pkr.json()["detail"]
 
 
 @pytest.mark.anyio
@@ -189,6 +186,7 @@ async def test_stripe_webhook_processing_and_idempotency(client: httpx.AsyncClie
                 "subscription": f"sub_{uuid.uuid4().hex[:8]}",
                 "amount_total": 1900,
                 "currency": "usd",
+                "payment_status": "paid",
                 "metadata": {
                     "user_id": user_id,
                     "plan_id": "pro",
@@ -198,24 +196,21 @@ async def test_stripe_webhook_processing_and_idempotency(client: httpx.AsyncClie
     }
     raw_bytes = json.dumps(stripe_payload).encode("utf-8")
 
-    # 1. First delivery of webhook
+    # The payload alone cannot prove a server-created order or provider payment.
     resp1 = await client.post(
         "/api/v1/billing/webhook/stripe",
         content=raw_bytes,
         headers={"Content-Type": "application/json", "x-roxy-test": "true"},
     )
-    assert resp1.status_code == 200
-    assert resp1.json()["status"] == "success"
+    assert resp1.status_code == 400
 
     # Verify user subscription upgraded to Pro
     sub_after = (await client.get("/api/v1/billing/subscription", headers=auth)).json()
-    assert sub_after["plan"]["id"] == "pro"
-    assert sub_after["plan"]["status"] == "active"
+    assert sub_after["plan"]["id"] == "free"
 
     # Verify invoice was created
     invoices1 = (await client.get("/api/v1/billing/invoices", headers=auth)).json()["invoices"]
-    assert len(invoices1) == 1
-    assert invoices1[0]["amount_usd"] == 19.0
+    assert invoices1 == []
 
     # 2. Duplicate webhook replay with exact same event_id
     resp2 = await client.post(
@@ -223,12 +218,78 @@ async def test_stripe_webhook_processing_and_idempotency(client: httpx.AsyncClie
         content=raw_bytes,
         headers={"Content-Type": "application/json", "x-roxy-test": "true"},
     )
-    assert resp2.status_code == 200
-    assert resp2.json()["status"] == "already_processed"
+    assert resp2.status_code == 400
 
     # Confirm invoice count DID NOT double
     invoices2 = (await client.get("/api/v1/billing/invoices", headers=auth)).json()["invoices"]
-    assert len(invoices2) == 1
+    assert invoices2 == []
+
+
+@pytest.mark.anyio
+async def test_unpaid_stripe_checkout_completion_does_not_grant_paid_entitlement(
+    client: httpx.AsyncClient,
+) -> None:
+    auth, user_id = await _get_auth(client, f"unpaid_checkout_{uuid.uuid4().hex[:6]}@roxy.ai")
+    payload = {
+        "id": f"evt_{uuid.uuid4().hex[:12]}",
+        "type": "checkout.session.completed",
+        "data": {
+            "object": {
+                "id": f"cs_{uuid.uuid4().hex[:12]}",
+                "amount_total": 1900,
+                "currency": "usd",
+                "payment_status": "unpaid",
+                "metadata": {"user_id": user_id, "plan_id": "pro"},
+            }
+        },
+    }
+    response = await client.post(
+        "/api/v1/billing/webhook/stripe",
+        content=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-roxy-test": "true"},
+    )
+    assert response.status_code == 200
+    assert response.json()["event_type"] == "payment.pending"
+    subscription = await client.get("/api/v1/billing/subscription", headers=auth)
+    invoices = await client.get("/api/v1/billing/invoices", headers=auth)
+    assert subscription.json()["plan"]["id"] == "free"
+    assert invoices.json()["invoices"] == []
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("amount_total", "currency"),
+    [(1800, "usd"), (1900, "eur")],
+)
+async def test_paid_checkout_with_wrong_amount_or_currency_does_not_grant_entitlement(
+    client: httpx.AsyncClient,
+    amount_total: int,
+    currency: str,
+) -> None:
+    auth, user_id = await _get_auth(client, f"mismatch_checkout_{uuid.uuid4().hex[:6]}@roxy.ai")
+    payload = {
+        "id": f"evt_{uuid.uuid4().hex[:12]}",
+        "type": "checkout.session.completed",
+        "data": {
+            "object": {
+                "id": f"cs_{uuid.uuid4().hex[:12]}",
+                "amount_total": amount_total,
+                "currency": currency,
+                "payment_status": "paid",
+                "metadata": {"user_id": user_id, "plan_id": "pro"},
+            }
+        },
+    }
+    response = await client.post(
+        "/api/v1/billing/webhook/stripe",
+        content=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-roxy-test": "true"},
+    )
+    assert response.status_code == 400
+    subscription = await client.get("/api/v1/billing/subscription", headers=auth)
+    invoices = await client.get("/api/v1/billing/invoices", headers=auth)
+    assert subscription.json()["plan"]["id"] == "free"
+    assert invoices.json()["invoices"] == []
 
 
 # -----------------------------------------------------------------------------
@@ -237,7 +298,7 @@ async def test_stripe_webhook_processing_and_idempotency(client: httpx.AsyncClie
 
 @pytest.mark.anyio
 async def test_safepay_webhook_processing_and_idempotency(client: httpx.AsyncClient) -> None:
-    """Verify wallet credits via Safepay webhook and idempotency on duplicate events."""
+    """Verify a legacy Safepay event cannot grant credits without the verified flow."""
     auth, user_id = await _get_auth(client, f"user_wallet_{uuid.uuid4().hex[:6]}@roxy.ai")
 
     # Check baseline wallet
@@ -266,12 +327,11 @@ async def test_safepay_webhook_processing_and_idempotency(client: httpx.AsyncCli
         content=raw_bytes,
         headers={"Content-Type": "application/json", "x-roxy-test": "true"},
     )
-    assert resp1.status_code == 200
-    assert resp1.json()["status"] == "success"
+    assert resp1.status_code == 400
 
     # Verify wallet credits granted
     wallet_after = (await client.get("/api/v1/billing/wallet", headers=auth)).json()
-    assert wallet_after["remaining_credits"] == initial_credits + 500000
+    assert wallet_after["remaining_credits"] == initial_credits
 
     # 2. Replay duplicate webhook
     resp2 = await client.post(
@@ -279,12 +339,11 @@ async def test_safepay_webhook_processing_and_idempotency(client: httpx.AsyncCli
         content=raw_bytes,
         headers={"Content-Type": "application/json", "x-roxy-test": "true"},
     )
-    assert resp2.status_code == 200
-    assert resp2.json()["status"] == "already_processed"
+    assert resp2.status_code == 400
 
     # Verify wallet credits did not double
     wallet_replay = (await client.get("/api/v1/billing/wallet", headers=auth)).json()
-    assert wallet_replay["remaining_credits"] == initial_credits + 500000
+    assert wallet_replay["remaining_credits"] == initial_credits
 
 
 # -----------------------------------------------------------------------------
@@ -292,32 +351,22 @@ async def test_safepay_webhook_processing_and_idempotency(client: httpx.AsyncCli
 # -----------------------------------------------------------------------------
 
 @pytest.mark.anyio
-async def test_safepay_genuine_hmac_signature_validation(client: httpx.AsyncClient) -> None:
-    """Verify genuine HMAC-SHA256 calculation passes signature verification."""
+async def test_safepay_legacy_webhook_signature_is_rejected(client: httpx.AsyncClient) -> None:
+    """Old epoch timestamp/plain secret format must fail the current signature contract."""
     from app.api.v1.billing import _service
 
-    secret = "test_safepay_secret_key_12345"
-    _service.safepay.webhook_secret = secret
-
-    timestamp = "1726618000"
-    payload = {"event": "payment:completed", "tracker": f"track_{uuid.uuid4().hex[:8]}"}
-    raw_bytes = json.dumps(payload).encode("utf-8")
-
-    # Generate genuine signature
-    payload_to_sign = f"{timestamp}.".encode() + raw_bytes
-    expected_sig = hmac.new(secret.encode(), payload_to_sign, hashlib.sha256).hexdigest()
-
-    resp = await client.post(
+    _service.safepay.webhook_secret = "not-a-base64-secret"
+    response = await client.post(
         "/api/v1/billing/webhook/safepay",
-        content=raw_bytes,
+        content=b'{"event":"payment:completed","tracker":"track_fake"}',
         headers={
             "Content-Type": "application/json",
-            "X-SFPY-SIGNATURE": expected_sig,
-            "X-SFPY-TIMESTAMP": timestamp,
+            "X-SFPY-SIGNATURE": "0" * 64,
+            "X-SFPY-TIMESTAMP": "2026-10-20T00:00:00Z",
         },
     )
-    assert resp.status_code == 200
-    assert resp.json()["status"] == "success"
+    assert response.status_code == 400
+    assert "signature" in response.json()["detail"].lower()
 
 
 # -----------------------------------------------------------------------------
@@ -563,10 +612,8 @@ async def test_billing_tools_direct_execution() -> None:
             user_id=user_id,
         )
     )
-    assert res_checkout_pkr.success is True
-    assert res_checkout_pkr.output["provider"] == "safepay"
-    assert "safepay" in res_checkout_pkr.output["checkout_url"]
-    assert res_checkout_pkr.output["amount"] == 5700.0
+    assert res_checkout_pkr.success is False
+    assert "contract is verified" in str(res_checkout_pkr.error)
 
     # 5. billing_topup_credits
     res_topup = await reg.execute(
@@ -715,6 +762,56 @@ async def test_webhook_test_header_rejected_in_production(client: httpx.AsyncCli
 
 
 @pytest.mark.anyio
+@pytest.mark.parametrize(
+    "production_env",
+    [
+        {"APP_ENV": "production"},
+        {"ENV": "prod"},
+        {"ENVIRONMENT": "production"},
+        {"VERCEL": "1"},
+        {"VERCEL_ENV": "production"},
+        {"VERCEL_URL": "roxy.example"},
+        {"K_SERVICE": "billing-service"},
+        {"NODE_ENV": "production"},
+        {"APP_BASE_URL": "https://roxy.example"},
+    ],
+)
+async def test_webhook_test_header_cannot_bypass_any_production_indicator(
+    client: httpx.AsyncClient,
+    production_env: dict[str, str],
+) -> None:
+    with patch.dict("os.environ", {**production_env, "ROXY_BILLING_TEST_MODE": "true"}, clear=True):
+        payload = {
+            "id": f"evt_{uuid.uuid4().hex[:12]}",
+            "type": "checkout.session.completed",
+            "data": {"object": {"id": "cs_fake"}},
+        }
+        response = await client.post(
+            "/api/v1/billing/webhook/stripe",
+            content=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "x-roxy-test": "true"},
+        )
+    assert response.status_code == 400
+    assert "Invalid webhook signature" in response.json()["detail"]
+
+
+@pytest.mark.anyio
+async def test_direct_paid_mutations_require_explicit_nonproduction_test_mode(
+    client: httpx.AsyncClient,
+) -> None:
+    auth, _user_id = await _get_auth(client, f"direct_mutation_{uuid.uuid4().hex[:6]}@roxy.ai")
+    with patch.dict("os.environ", {"ROXY_BILLING_TEST_MODE": "false"}):
+        subscribe = await client.post("/api/v1/billing/subscribe", headers=auth, json={"plan_id": "pro"})
+        topup = await client.post("/api/v1/billing/topup", headers=auth, json={"pack_id": "pack_5"})
+    assert subscribe.status_code == 403
+    assert topup.status_code == 403
+    subscription = await client.get("/api/v1/billing/subscription", headers=auth)
+    wallet = await client.get("/api/v1/billing/wallet", headers=auth)
+    assert subscription.json()["plan"]["id"] == "free"
+    assert wallet.json()["remaining_credits"] == 100.0
+
+
+@pytest.mark.anyio
 async def test_unconfigured_providers_fail_closed_in_production() -> None:
     """Ensure unconfigured Stripe and Safepay providers fail closed in production without simulating paid status."""
     from app.billing.providers.safepay_provider import SafepayProvider
@@ -730,7 +827,7 @@ async def test_unconfigured_providers_fail_closed_in_production() -> None:
 
         safepay_res = await safepay_prov.verify_payment("track_test_123")
         assert safepay_res.status == "failed"
-        assert "not configured" in (safepay_res.error_message or "").lower()
+        assert "temporarily disabled" in (safepay_res.error_message or "").lower()
 
 
 @pytest.mark.anyio

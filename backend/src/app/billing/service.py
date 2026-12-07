@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import uuid
-from datetime import UTC, datetime
 from typing import Any, ClassVar
 
 from app.billing.providers.base import (
@@ -13,6 +13,7 @@ from app.billing.providers.base import (
     NormalizedWebhookEvent,
     PaymentProvider,
     PaymentVerificationResult,
+    is_billing_test_mode,
 )
 from app.billing.providers.nayapay_provider import NayaPayProvider
 from app.billing.providers.sadapay_provider import SadaPayProvider
@@ -230,22 +231,26 @@ class PaymentService:
         # Calculate amount for currency
         amount = float(matched["price_pkr"]) if curr == "PKR" else float(matched["price_usd"])
 
+        order_id = str(uuid.uuid4())
         metadata = {
+            "roxy_order_id": order_id,
             "user_id": user_id,
             "plan_id": plan_id,
             "type": "subscription",
             "item_name": f"Roxy-AI {matched['name']}",
         }
-
-        return await provider.create_checkout_session(
+        return await self._create_bound_checkout(
+            order_id=order_id,
             user_id=user_id,
             email=email,
+            provider=provider,
             plan_id=plan_id,
             amount=amount,
             currency=curr,
+            payment_type="subscription",
+            metadata=metadata,
             return_url=return_url,
             cancel_url=cancel_url,
-            metadata=metadata,
         )
 
     async def create_topup_checkout_session(
@@ -273,7 +278,9 @@ class PaymentService:
 
         amount = float(matched["pkr"]) if curr == "PKR" else float(matched["usd"])
 
+        order_id = str(uuid.uuid4())
         metadata = {
+            "roxy_order_id": order_id,
             "user_id": user_id,
             "pack_id": pack_id,
             "credits": matched["credits"],
@@ -281,33 +288,97 @@ class PaymentService:
             "item_name": f"Roxy-AI {matched['name']} Top-Up",
         }
 
-        return await provider.create_checkout_session(
+        return await self._create_bound_checkout(
+            order_id=order_id,
             user_id=user_id,
             email=email,
+            provider=provider,
             plan_id=pack_id,
             amount=amount,
             currency=curr,
+            payment_type="topup",
+            metadata=metadata,
+            return_url=return_url,
+            cancel_url=cancel_url,
+        )
+
+    async def _create_bound_checkout(
+        self,
+        *,
+        order_id: str,
+        user_id: str,
+        email: str,
+        provider: PaymentProvider,
+        plan_id: str,
+        amount: float,
+        currency: str,
+        payment_type: str,
+        metadata: dict[str, Any],
+        return_url: str,
+        cancel_url: str,
+    ) -> CheckoutSessionResult:
+        """Persist server-priced order first, then bind exactly one provider session."""
+        if provider.name in ("safepay", "nayapay", "sadapay"):
+            raise RuntimeError(
+                f"{provider.name.title()} checkout is disabled until its authoritative merchant payment contract is verified."
+            )
+        email_hash = hashlib.sha256(email.strip().casefold().encode("utf-8")).hexdigest() if email.strip() else None
+        account_fingerprint = provider.account_fingerprint()
+        description = metadata.get("item_name", f"Roxy-AI {plan_id}")
+        order_metadata = {
+            "account_fingerprint": account_fingerprint,
+            "customer_email_hash": email_hash,
+            "description": description,
+            "environment": os.getenv("SAFEPAY_ENVIRONMENT", "sandbox") if provider.name == "safepay" else ("live" if getattr(provider, "is_live_mode", lambda: False)() else "test"),
+        }
+        await self.repo.create_pending_payment_order(
+            order_id=order_id,
+            user_id=user_id,
+            provider=provider.name,
+            amount=amount,
+            currency=currency,
+            payment_type=payment_type,
+            plan_id=plan_id,
+            metadata=order_metadata,
+        )
+        session = await provider.create_checkout_session(
+            user_id=user_id,
+            email=email,
+            plan_id=plan_id,
+            amount=amount,
+            currency=currency,
             return_url=return_url,
             cancel_url=cancel_url,
             metadata=metadata,
         )
+        if (
+            session.provider != provider.name
+            or abs(float(session.amount) - amount) > 0.01
+            or session.currency.upper() != currency.upper()
+            or session.status.lower() not in ("pending", "open")
+        ):
+            raise RuntimeError("Provider checkout response did not match the server-created payment order.")
+        await self.repo.attach_provider_checkout_session(
+            order_id=order_id,
+            provider=provider.name,
+            session_id=session.session_id,
+        )
+        return session
 
     async def verify_payment(
         self,
         session_id: str,
         provider_name: str | None = None,
+        user_id: str | None = None,
     ) -> PaymentVerificationResult:
         """Verify payment status with the corresponding provider."""
         pname = (provider_name or "").lower()
+        if pname != "stripe" or not user_id or not await self.repo.checkout_order_belongs_to_user(
+            provider="stripe", session_id=session_id, user_id=user_id
+        ):
+            raise PermissionError("Payment order was not found for the authenticated user.")
         provider: PaymentProvider
-        if pname == "safepay":
-            provider = self.safepay
-        elif pname == "nayapay":
-            provider = self.nayapay
-        elif pname == "sadapay":
-            provider = self.sadapay
-        else:
-            provider = self.stripe
+        provider = self.stripe
         return await provider.verify_payment(session_id)
 
     async def process_webhook(
@@ -318,22 +389,17 @@ class PaymentService:
     ) -> dict[str, Any]:
         """Verify, deduplicate, and process a payment webhook."""
         prov_name = provider_name.lower()
-        if prov_name == "safepay":
-            provider: PaymentProvider = self.safepay
-        elif prov_name == "nayapay":
-            provider = self.nayapay
-        elif prov_name == "sadapay":
-            provider = self.sadapay
-        else:
-            provider = self.stripe
+        providers = {"stripe": self.stripe, "safepay": self.safepay}
+        provider = providers.get(prov_name)
+        if provider is None:
+            return {"status": "error", "message": "Unsupported billing provider webhook."}
 
         # 1. Cryptographic signature check
         # In test mode without secrets configured, allow if signature is explicitly provided or mocked
         is_valid = provider.verify_webhook_signature(headers, raw_body)
         if not is_valid:
             # In production, test headers are strictly prohibited from bypassing cryptographic signature checks
-            is_prod = os.getenv("APP_ENV", "").lower() in ("production", "prod") or os.getenv("ENV", "").lower() in ("production", "prod")
-            is_test = headers.get("x-roxy-test") == "true" and not is_prod
+            is_test = headers.get("x-roxy-test", "").lower() == "true" and is_billing_test_mode()
             if not is_test:
                 logger.warning(f"Webhook signature verification failed for {prov_name}")
                 return {"status": "error", "message": "Invalid webhook signature"}
@@ -352,211 +418,72 @@ class PaymentService:
         provider_name: str,
         event: NormalizedWebhookEvent,
     ) -> dict[str, Any]:
-        """Atomically process a parsed normalized webhook event with durable idempotency."""
+        """Finalize a provider-verified payment against its server-created order."""
         prov_name = provider_name.lower()
-        # 3. Idempotent deduplication check & 4. Handle normalized event actions
+        provider = {"stripe": self.stripe}.get(prov_name)
+        if provider is None:
+            return {"status": "error", "message": "Provider is not enabled for paid entitlement fulfillment."}
+        if event.provider != prov_name:
+            return {"status": "error", "message": "Provider event identity mismatch."}
+        if event.event_type != "payment.succeeded":
+            # Pending, failed, cancellation, refund, and unknown events never grant.
+            return {"status": "ignored", "event_id": event.event_id, "event_type": event.event_type}
+        session_id = event.checkout_session_id or event.payment_id
+        if not session_id:
+            return {"status": "error", "message": "Webhook is missing its provider checkout identifier."}
+        if not await self.repo.has_checkout_order(provider=prov_name, session_id=session_id):
+            return {"status": "error", "message": "Unknown provider checkout order."}
+        if prov_name == "stripe" and event.merchant_id:
+            # Connected-account flows are not configured in this application.
+            return {"status": "error", "message": "Connected-account Stripe events are not enabled."}
+        if prov_name == "safepay" and event.merchant_id and (
+            not provider.api_key or event.merchant_id != provider.api_key
+        ):
+            return {"status": "error", "message": "Safepay merchant identity mismatch."}
+
         try:
-            is_new = await self.repo.record_webhook_event(
-                event_id=event.event_id,
-                provider=prov_name,
-                event_type=event.event_type,
-                raw_payload=event.raw_data,
-            )
-            if not is_new:
-                logger.info(f"Duplicate webhook ignored for event_id: {event.event_id}")
-                return {
-                    "status": "already_processed",
-                    "event_id": event.event_id,
-                    "message": "Event already processed (idempotent).",
-                }
-
-            user_id = event.metadata.get("user_id")
-            plan_id = event.metadata.get("plan_id")
-            pack_id = event.metadata.get("pack_id")
-            event_type = event.event_type
-
-            if user_id:
-                now = datetime.now(UTC)
-
-                # Handle successful payment
-                if event_type == "payment.succeeded":
-                    # Mandatory amount check: payment.succeeded requires amount
-                    if event.amount is None:
-                        logger.error("Webhook payment.succeeded missing mandatory amount: %s", event.event_id)
-                        return {"status": "error", "message": "Missing mandatory payment amount"}
-
-                    # A. Subscription checkout
-                    if plan_id and not pack_id:
-                        matched_plan = next((p for p in PLANS if p["id"] == plan_id), None)
-                        if not matched_plan:
-                            logger.error("Webhook referred to unknown plan: %s", plan_id)
-                            return {"status": "error", "message": f"Unknown plan: {plan_id}"}
-
-                        # Validate amount and currency match expected plan pricing
-                        expected_curr = "PKR" if prov_name in ("safepay", "nayapay", "sadapay") or (event.currency or "").upper() == "PKR" else "USD"
-                        expected_amount = float(matched_plan["price_pkr"]) if expected_curr == "PKR" else float(matched_plan["price_usd"])
-
-                        if abs(float(event.amount) - expected_amount) > 0.01:
-                            logger.error(
-                                "Webhook amount mismatch for user %s plan %s: received %s, expected %s",
-                                user_id, plan_id, event.amount, expected_amount,
-                            )
-                            return {"status": "error", "message": "Payment amount mismatch"}
-
-                        if not event.currency or event.currency.upper() != expected_curr:
-                            logger.error(
-                                "Webhook currency mismatch for user %s plan %s: received %s, expected %s",
-                                user_id, plan_id, event.currency, expected_curr,
-                            )
-                            return {"status": "error", "message": "Payment currency mismatch"}
-
-                        # Record payment record as paid only after full validation
-                        await self.repo.record_payment(
-                            user_id=user_id,
-                            payment_data={
-                                "provider": prov_name,
-                                "provider_payment_id": event.payment_id or event.event_id,
-                                "provider_customer_id": event.customer_id,
-                                "amount": event.amount,
-                                "currency": event.currency,
-                                "status": "paid",
-                                "payment_type": "subscription",
-                                "plan_id": plan_id,
-                            },
-                        )
-
-                        name = matched_plan["name"]
-                        p_usd = float(matched_plan["price_usd"])
-                        p_pkr = float(matched_plan["price_pkr"])
-
-                        await self.repo.update_or_create_subscription(
-                            user_id=user_id,
-                            plan_id=plan_id,
-                            provider=prov_name,
-                            status="active",
-                            amount_usd=p_usd,
-                            amount_pkr=p_pkr,
-                            provider_customer_id=event.customer_id,
-                            provider_subscription_id=event.subscription_id,
-                        )
-
-                        await self.repo.add_invoice(
-                            user_id=user_id,
-                            invoice_data={
-                                "id": f"inv_{uuid.uuid4().hex[:8]}",
-                                "date": now.strftime("%b %d, %Y"),
-                                "description": f"Roxy-AI {name} Subscription ({prov_name.title()})",
-                                "amount_usd": p_usd,
-                                "amount_pkr": p_pkr,
-                                "status": "Paid",
-                                "invoice_pdf_url": "#",
-                            },
-                        )
-
-                    # B. Credit Top-Up checkout
-                    elif pack_id:
-                        matched_pack = next((p for p in TOP_UP_PACKS if p["id"] == pack_id), None)
-                        if not matched_pack:
-                            logger.error("Webhook referred to unknown pack: %s", pack_id)
-                            return {"status": "error", "message": f"Unknown pack: {pack_id}"}
-
-                        expected_curr = "PKR" if prov_name in ("safepay", "nayapay", "sadapay") or (event.currency or "").upper() == "PKR" else "USD"
-                        expected_amount = float(matched_pack["pkr"]) if expected_curr == "PKR" else float(matched_pack["usd"])
-
-                        if abs(float(event.amount) - expected_amount) > 0.01:
-                            logger.error(
-                                "Webhook amount mismatch for user %s pack %s: received %s, expected %s",
-                                user_id, pack_id, event.amount, expected_amount,
-                            )
-                            return {"status": "error", "message": "Top-up amount mismatch"}
-
-                        if not event.currency or event.currency.upper() != expected_curr:
-                            logger.error(
-                                "Webhook currency mismatch for user %s pack %s: received %s, expected %s",
-                                user_id, pack_id, event.currency, expected_curr,
-                            )
-                            return {"status": "error", "message": "Top-up currency mismatch"}
-
-                        # Record payment record as paid only after full validation
-                        await self.repo.record_payment(
-                            user_id=user_id,
-                            payment_data={
-                                "provider": prov_name,
-                                "provider_payment_id": event.payment_id or event.event_id,
-                                "provider_customer_id": event.customer_id,
-                                "amount": event.amount,
-                                "currency": event.currency,
-                                "status": "paid",
-                                "payment_type": "topup",
-                                "plan_id": pack_id,
-                            },
-                        )
-
-                        credits = float(matched_pack["credits"])
-                        cost_usd = expected_amount if expected_curr == "USD" else 0.0
-                        cost_pkr = expected_amount if expected_curr == "PKR" else 0.0
-
-                        await self.repo.credit_wallet(
-                            user_id=user_id,
-                            credits=credits,
-                            cost_usd=cost_usd or 0.0,
-                            cost_pkr=cost_pkr or 0.0,
-                            event_id=event.event_id,
-                            provider=prov_name,
-                        )
-
-                        await self.repo.add_invoice(
-                            user_id=user_id,
-                            invoice_data={
-                                "id": f"inv_{uuid.uuid4().hex[:8]}",
-                                "date": now.strftime("%b %d, %Y"),
-                                "description": f"Credit Top-Up ({pack_id}) ({prov_name.title()})",
-                                "amount_usd": cost_usd or 0.0,
-                                "amount_pkr": cost_pkr or 0.0,
-                                "status": "Paid",
-                                "invoice_pdf_url": "#",
-                            },
-                        )
-
-                # Handle failed payment
-                elif event_type == "payment.failed":
-                    await self.repo.record_payment(
-                        user_id=user_id,
-                        payment_data={
-                            "provider": prov_name,
-                            "provider_payment_id": event.payment_id or event.event_id,
-                            "provider_customer_id": event.customer_id,
-                            "amount": event.amount or 0.0,
-                            "currency": event.currency or ("PKR" if prov_name in ("safepay", "nayapay", "sadapay") else "USD"),
-                            "status": "failed",
-                            "payment_type": "topup" if pack_id else "subscription",
-                            "plan_id": plan_id or pack_id,
-                        },
-                    )
-
-                # Handle subscription cancellation
-                elif event_type == "subscription.deleted":
-                    await self.repo.cancel_subscription(user_id)
-
-            # Atomically mark event processed only after all financial side effects succeed
-            await self.repo.mark_webhook_event_processed(
-                provider=prov_name,
-                event_id=event.event_id,
-            )
-
-            return {
-                "status": "success",
-                "event_id": event.event_id,
-                "event_type": event.event_type,
-                "provider": prov_name,
-            }
+            verified = await provider.verify_payment(session_id)
         except Exception as exc:
-            logger.error(f"Failed to process webhook event {event.event_id}: {exc}")
-            return {
-                "status": "error",
-                "message": f"Webhook processing error: {exc}",
-                "event_id": event.event_id,
-            }
+            logger.warning("Provider payment verification failed for %s: %s", prov_name, exc)
+            return {"status": "error", "message": "Provider payment could not be verified."}
+        if verified.provider != prov_name or verified.payment_id != session_id:
+            return {"status": "error", "message": "Provider verification did not match the checkout session."}
+        if verified.status.lower() != "paid":
+            return {"status": "pending", "event_id": event.event_id, "verified_status": verified.status}
+        if event.amount is not None and abs(float(event.amount) - float(verified.amount)) > 0.01:
+            return {"status": "error", "message": "Webhook amount differs from provider verification."}
+        if event.currency and event.currency.upper() != verified.currency.upper():
+            return {"status": "error", "message": "Webhook currency differs from provider verification."}
+        if event.live_mode is not None and verified.live_mode is not None and event.live_mode != verified.live_mode:
+            return {"status": "error", "message": "Webhook environment differs from provider verification."}
+        if prov_name == "stripe" and verified.live_mode is not None and verified.live_mode != provider.is_live_mode():
+            return {"status": "error", "message": "Stripe test/live mode does not match the configured account."}
+        if prov_name == "safepay" and verified.merchant_id and verified.merchant_id != provider.api_key:
+            return {"status": "error", "message": "Verified Safepay tracker belongs to a different merchant."}
+        email_hash = (
+            hashlib.sha256(verified.customer_email.strip().casefold().encode("utf-8")).hexdigest()
+            if verified.customer_email else None
+        )
+        result = await self.repo.finalize_verified_payment(
+            provider=prov_name,
+            event_id=event.event_id,
+            event_type=event.event_type,
+            raw_payload=event.raw_data,
+            session_id=session_id,
+            provider_payment_id=verified.payment_id,
+            provider_customer_id=verified.customer_id,
+            amount=verified.amount,
+            currency=verified.currency,
+            actual_account_fingerprint=provider.account_fingerprint(),
+            verified_order_id=verified.checkout_order_id,
+            payment_status=verified.status.lower(),
+            checkout_status=(verified.checkout_status or "").lower(),
+            checkout_mode=verified.checkout_mode,
+            customer_email_hash=email_hash,
+        )
+        if result["status"] in ("rejected", "unknown_order"):
+            return {"status": "error", "message": f"Payment order rejected ({result.get('reason', 'unknown')})."}
+        return {**result, "event_type": event.event_type, "provider": prov_name}
 
     def register_billing_tools(self) -> None:
         """Register billing, wallet, and checkout tools into the Central ToolRegistry."""

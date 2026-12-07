@@ -2,26 +2,42 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
 
-def is_production_environment() -> bool:
+def is_production_environment(env: Mapping[str, str] | None = None) -> bool:
     """Detect production environment including Vercel indicators."""
-    app_env = os.environ.get("APP_ENV", "").lower()
-    env = os.environ.get("ENV", "").lower()
-    environment = os.environ.get("ENVIRONMENT", "").lower()
+    source = env if env is not None else os.environ
+    app_env = source.get("APP_ENV", "").strip().lower()
+    env_name = source.get("ENV", "").strip().lower()
+    environment = source.get("ENVIRONMENT", "").strip().lower()
+    node_env = source.get("NODE_ENV", "").strip().lower()
     return (
         app_env in ("production", "prod")
-        or env in ("production", "prod")
+        or env_name in ("production", "prod")
         or environment in ("production", "prod")
-        or bool(os.environ.get("VERCEL"))
-        or bool(os.environ.get("VERCEL_ENV"))
-        or bool(os.environ.get("VERCEL_URL"))
-        or os.environ.get("APP_BASE_URL", "").startswith("https://")
+        or node_env in ("production", "prod")
+        or bool(source.get("VERCEL"))
+        or bool(source.get("VERCEL_ENV"))
+        or bool(source.get("VERCEL_URL"))
+        or bool(source.get("K_SERVICE"))
+        or source.get("APP_BASE_URL", "").strip().lower().startswith("https://")
     )
+
+
+def is_billing_test_mode() -> bool:
+    """Allow explicit billing simulations only outside every production environment."""
+    test_mode = os.environ.get("ROXY_BILLING_TEST_MODE", "").strip().lower() in ("1", "true")
+    explicit_nonproduction = any(
+        os.environ.get(name, "").strip().lower() in ("dev", "development", "local", "test", "testing")
+        for name in ("APP_ENV", "ENV", "ENVIRONMENT", "NODE_ENV")
+    )
+    return test_mode and explicit_nonproduction and not is_production_environment()
 
 
 @dataclass
@@ -63,6 +79,12 @@ class PaymentVerificationResult:
     subscription_id: str | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
     error_message: str | None = None
+    checkout_status: str | None = None
+    checkout_mode: str | None = None
+    live_mode: bool | None = None
+    customer_email: str | None = None
+    merchant_id: str | None = None
+    checkout_order_id: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -92,12 +114,24 @@ class NormalizedWebhookEvent:
     currency: str | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
     raw_data: dict[str, Any] = field(default_factory=dict)
+    checkout_session_id: str | None = None
+    merchant_id: str | None = None
+    live_mode: bool | None = None
 
 
 class PaymentProvider(ABC):
     """Abstract base payment provider interface."""
 
     name: str
+
+    def account_fingerprint(self) -> str:
+        """Non-reversible binding to the provider credentials used for an order."""
+        identity = [self.name]
+        for attribute in ("api_key", "client_id", "merchant_id", "environment"):
+            value = getattr(self, attribute, "")
+            if value:
+                identity.append(str(value).strip().lower() if attribute == "environment" else str(value).strip())
+        return hashlib.sha256("\0".join(identity).encode("utf-8")).hexdigest()
 
     @abstractmethod
     def is_configured(self) -> bool:

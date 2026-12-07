@@ -14,6 +14,8 @@ import os
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from app.billing.providers.base import is_production_environment
+
 
 class BillingConfigurationError(ValueError):
     """Raised when an unsafe or contradictory billing configuration is detected."""
@@ -48,18 +50,7 @@ class BillingConfigValidator:
         """
         source = env if env is not None else os.environ
 
-        app_env = source.get("APP_ENV", "").lower()
-        env_var = source.get("ENV", "").lower()
-        environment = source.get("ENVIRONMENT", "").lower()
-
-        is_prod = (
-            app_env in ("production", "prod")
-            or env_var in ("production", "prod")
-            or environment in ("production", "prod")
-            or bool(source.get("VERCEL"))
-            or bool(source.get("VERCEL_ENV") in ("production", "prod"))
-            or bool(source.get("K_SERVICE"))
-        )
+        is_prod = is_production_environment(source)
 
         errors: list[str] = []
         warnings: list[str] = []
@@ -84,6 +75,7 @@ class BillingConfigValidator:
 
         db_url = source.get("DATABASE_URL", "").strip()
         sim_checkout = source.get("BILLING_SIMULATE_CHECKOUT", "").lower().strip() in ("1", "true", "yes")
+        billing_test_mode = source.get("ROXY_BILLING_TEST_MODE", "").lower().strip() in ("1", "true", "yes")
 
         # Provider identification
         if stripe_key:
@@ -159,6 +151,12 @@ class BillingConfigValidator:
                 errors.append(
                     "CRITICAL_CONFIGURATION_ERROR: BILLING_SIMULATE_CHECKOUT is enabled in production. "
                     "Simulated transactions are strictly prohibited in production mode."
+                )
+
+            if billing_test_mode:
+                errors.append(
+                    "CRITICAL_CONFIGURATION_ERROR: ROXY_BILLING_TEST_MODE is enabled in a production environment. "
+                    "Direct entitlement mutations and webhook signature test bypasses are prohibited."
                 )
 
             # 4. Production billing + Missing durable PostgreSQL database
